@@ -16,5 +16,5 @@ Repo này tách riêng mã nguồn của hướng **MNG** (`ProtoTail` bản `v1
 
 - Môi trường Python vẫn dùng ở chỗ cũ: `D:\gcd-hosts\venv-hosts\Scripts\python.exe`.
 - Dữ liệu ảnh, checkpoint và kết quả cũ vẫn đọc ở `D:\gcd-hosts` (chỉ đọc).
-- Từ giờ mọi chỉnh sửa code của hướng MNG chỉ thực hiện trong repo `D:\gcd-huong\gcd-mng`.
-- Xem mốc commit gốc chung tại [BASELINE.md](BASELINE.md) và `D:\gcd-huong\BASELINE_CHUNG.md`.
+- Từ giờ mọi chỉnh sửa code của hướng MNG chỉ thực hiện trong repo `D:\gcd-hosts\gcd-mng`.
+- Xem mốc commit gốc chung tại [BASELINE.md](BASELINE.md) và `D:\gcd-hosts\BASELINE_CHUNG.md`.

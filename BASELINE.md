@@ -7,4 +7,4 @@
 | **Alo_SelEx** | `Alo_SelEx/` | `D:\gcd-hosts\Alo_SelEx` | `d8107b5` | `upstream/main` (`SarahRastegar/SelEx`, tag `v2.0`) |
 | **Alo_SEAL** | `Alo_SEAL/` | `D:\gcd-hosts\Alo_SEAL` | `d49f3c5` | `upstream/main` (`Visual-AI/seal`, trước commit PLDA/CW/SW-GCD). **Hướng MNG chưa chạy trên SEAL.** |
 
-Nền trainer lịch sử tạo ra `chung/v14/worktree_v8`: repo `SimGCD`, nhánh `sowf-a6000-v1`, commit `81d6093` (cùng 2 file sửa chưa commit ở `D:\gcd-hosts\research_redesign\a6000_worktree`: `sowf_a6000/modal_sowf_t4.py`, `sowf_a6000/train_simgcd_killtest.py`). Xem thêm `D:\gcd-huong\BASELINE_CHUNG.md`.
+Nền trainer lịch sử tạo ra `chung/v14/worktree_v8`: repo `SimGCD`, nhánh `sowf-a6000-v1`, commit `81d6093` (cùng 2 file sửa chưa commit ở `D:\gcd-hosts\research_redesign\a6000_worktree`: `sowf_a6000/modal_sowf_t4.py`, `sowf_a6000/train_simgcd_killtest.py`). Xem thêm `D:\gcd-hosts\BASELINE_CHUNG.md`.

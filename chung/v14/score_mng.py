@@ -50,7 +50,7 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-GCD = Path(r"D:\gcd-hosts")  # updated from HERE.parent.parent after moving to D:\gcd-huong\gcd-mng\chung\v14
+GCD = Path(r"D:\gcd-hosts")  # updated from HERE.parent.parent after moving to D:\gcd-hosts\gcd-mng\chung\v14
 TIERS = ["Many", "Med", "Few", "Std"]  # thirds of all classes
 PUB = ["kMany", "kMed", "kFew", "kStd", "uMany", "uMed", "uFew", "uStd"]  # as in the papers: thirds of the Known (k) and of the Novel (u) classes, Std over the three
 COLS = ["All", "Old", "New"] + PUB + TIERS + ["N->K", "N->N'", "K->N", "share N->K", "share N->N'", "share Known", "starved", "micro All"]
