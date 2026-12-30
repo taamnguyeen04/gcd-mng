@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-31 06:25:34 +0700",
+  "gcd_mng_git_commit": "bc55f45",
+  "merge_logs_count": 36,
+  "e6b_fetched_complete_runs": [
+    "e6b_c100_s0_bacon",
+    "e6b_c100_s0_simgcd",
+    "e6b_c100_s1_bacon",
+    "e6b_cars_s0_bacon",
+    "e6b_cars_s0_simgcd",
+    "e6b_cars_s1_bacon",
+    "e6b_cars_s1_simgcd",
+    "e6b_cars_s2_bacon",
+    "e6b_cars_s2_simgcd",
+    "e6b_cub_s0_bacon",
+    "e6b_cub_s0_simgcd",
+    "e6b_herb_s0_simgcd",
+    "e6b_in100_s0_bacon",
+    "e6b_in100_s0_simgcd",
+    "e6b_in100_s2_bacon",
+    "e6b_in100_s2_simgcd"
+  ],
+  "e6b_fetched_count": 16,
+  "files": [
+    {
+      "path": "data/e1_uniform_effect.csv",
+      "bytes": 117229,
+      "rows": 266,
+      "sha256": "e43d0abc35de93d4dca332bf67985849d44f444da7824613ff7065232c3eb88d"
+    },
+    {
+      "path": "data/e2_graph_ablation.csv",
+      "bytes": 122667,
+      "rows": 272,
+      "sha256": "fb3de50e0dbfb02539c1e23e3fe90da2740520c6bb57e04b2fd2984a2543fe77"
+    },
+    {
+      "path": "data/e3_controlled_ir_sweep.csv",
+      "bytes": 246151,
+      "rows": 540,
+      "sha256": "e0bdb28fe15ead10899f10c1092f35d8ed758b096e2d86d11665c5113943a6d9"
+    },
+    {
+      "path": "data/e4_candidate_edge_scores.csv",
+      "bytes": 393269,
+      "rows": 8901,
+      "sha256": "c8b1f3fb3dc7aabe541d882dc70e2eae4e398031d09f7784d904c2521a08a29d"
+    },
+    {
+      "path": "data/e4_volume_ablation.csv",
+      "bytes": 46507,
+      "rows": 108,
+      "sha256": "cfb0fa5b2127e2b252db9d644b7ef9454bb93505f23ab2bab1db4ccb92274360"
+    },
+    {
+      "path": "data/e5a_anchor_isolation.csv",
+      "bytes": 44932,
+      "rows": 105,
+      "sha256": "f1b84f651433779d364b3ab5d094aeacd20f5628c83757d05823fc5945e03061"
+    },
+    {
+      "path": "data/e5b_room_sensitivity.csv",
+      "bytes": 117725,
+      "rows": 288,
+      "sha256": "e9870f2b5e8e22cc04ee5750f224988ad0306491a5e390f373a7bd675f5100ce"
+    },
+    {
+      "path": "data/e5c_stress_all_hosts.csv",
+      "bytes": 325971,
+      "rows": 768,
+      "sha256": "fce5dd7ebe1a3f2105c6ab6c8bf00b0129954779b59b302e54a36ea738ec906f"
+    },
+    {
+      "path": "data/e6a_audit_checks.json",
+      "bytes": 3637,
+      "rows": null,
+      "sha256": "ce8b0818862b97730eb5046954f4505c798cf0f5613da4921034d1539f4716c1"
+    },
+    {
+      "path": "data/e6a_table_f1.csv",
+      "bytes": 2500,
+      "rows": 29,
+      "sha256": "1c55c907acd00893604446ac2243527aaf87d3ced19da6f20e3e85a4b6b20bad"
+    },
+    {
+      "path": "data/e6b_trajectory_scores.csv",
+      "bytes": 25046,
+      "rows": 104,
+      "sha256": "9a21f6a8812237671a174522207a84026d0581c06a2d56975e7b0328dbd5dea1"
+    },
+    {
+      "path": "data/e6c_geometry_ep0_vs_final.csv",
+      "bytes": 12766,
+      "rows": 75,
+      "sha256": "1ed23bf53fad1d4e7127867d548e0e15f07e99b88c751e02a94bbe44dcf8db33"
+    },
+    {
+      "path": "figures/figA_e1_sorted_sizes.png",
+      "bytes": 304543,
+      "rows": null,
+      "sha256": "ea26fc48da3fbab5ca602759f2c9a61b93e90106e5e738eb85efeb854604df5d"
+    },
+    {
+      "path": "figures/figC_e3_ir_sweep.png",
+      "bytes": 425424,
+      "rows": null,
+      "sha256": "94e3b135e5d010bcd695f74c0188088c4be38ed7abe568507e9513090ae4acc2"
+    },
+    {
+      "path": "figures/figD_e4_volume_mechanism.png",
+      "bytes": 183991,
+      "rows": null,
+      "sha256": "c5e5fce30994d74c7d465374558f195099b7cc1e13c75ddb873f773ebda62769"
+    },
+    {
+      "path": "figures/figE_e5bc_sensitivity_stress.png",
+      "bytes": 249055,
+      "rows": null,
+      "sha256": "ba589ddc0db5420d3f3214e53098e0f2ea1c379da425876ff99b87a3b7ababe7"
+    },
+    {
+      "path": "figures/figF2_e6b_trajectories.png",
+      "bytes": 763332,
+      "rows": null,
+      "sha256": "4132fcbf3990ef215f5865d4b9885d23d673a67a9ac825327c2278ca3af60f75"
+    },
+    {
+      "path": "tables.md",
+      "bytes": 44073,
+      "rows": null,
+      "sha256": "0c495d90a5590295fabc9119d39329e1f040d05dbc3a215d852c7441d5b64aa0"
+    },
+    {
+      "path": "claim_evidence_matrix.md",
+      "bytes": 7143,
+      "rows": null,
+      "sha256": "b225e8e6a3f845f3f138fe408c3f3fa6067e8fe42ba1b44c8a7f0827d016bc0f"
+    },
+    {
+      "path": "paper_revision_notes.md",
+      "bytes": 4586,
+      "rows": null,
+      "sha256": "5c653b9c981a60d291e719f96d94178db5cfec0e3423e87dc6281062bd794937"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3262,
+      "rows": null,
+      "sha256": "1c2092621c7b16332bd380cc78992a04401abe3e008ca856de7a1a9a5452f93e"
+    }
+  ]
+}
