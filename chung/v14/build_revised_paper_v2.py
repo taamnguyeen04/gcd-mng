@@ -39,15 +39,15 @@ DS_MAIN_6 = [
     ("air", "Aircraft (10)"),
     ("cub", "CUB-200 (10)"),
 ]
-HOSTS_4 = ("BaCon", "SimGCD", "SelEx", "DINOv2 frozen")
-HOST_SHORT = {"BaCon": "BaCon", "SimGCD": "SimGCD", "SelEx": "SelEx", "DINOv2 frozen": "DINOv2 (0ep)"}
+HOSTS_4 = ("BaCon", "SimGCD", "SelEx", "RLCD", "DINOv2 frozen")
+HOST_SHORT = {"BaCon": "BaCon", "SimGCD": "SimGCD", "SelEx": "SelEx", "RLCD": "RLCD", "DINOv2 frozen": "DINOv2 (0ep)"}
 HOST_EP = {
-    ("in100", "BaCon"): "100", ("in100", "SimGCD"): "100", ("in100", "SelEx"): "20", ("in100", "DINOv2 frozen"): "0",
-    ("c100ir100", "BaCon"): "100", ("c100ir100", "SimGCD"): "100", ("c100ir100", "SelEx"): "20", ("c100ir100", "DINOv2 frozen"): "0",
-    ("herb", "BaCon"): "50", ("herb", "SimGCD"): "50", ("herb", "SelEx"): "50", ("herb", "DINOv2 frozen"): "0",
-    ("cars", "BaCon"): "100", ("cars", "SimGCD"): "100", ("cars", "SelEx"): "50", ("cars", "DINOv2 frozen"): "0",
-    ("air", "BaCon"): "100", ("air", "SimGCD"): "100", ("air", "SelEx"): "50", ("air", "DINOv2 frozen"): "0",
-    ("cub", "BaCon"): "100", ("cub", "SimGCD"): "100", ("cub", "SelEx"): "50", ("cub", "DINOv2 frozen"): "0",
+    ("in100", "BaCon"): "100", ("in100", "SimGCD"): "100", ("in100", "SelEx"): "20", ("in100", "RLCD"): "100", ("in100", "DINOv2 frozen"): "0",
+    ("c100ir100", "BaCon"): "100", ("c100ir100", "SimGCD"): "100", ("c100ir100", "SelEx"): "20", ("c100ir100", "RLCD"): "100", ("c100ir100", "DINOv2 frozen"): "0",
+    ("herb", "BaCon"): "50", ("herb", "SimGCD"): "50", ("herb", "SelEx"): "50", ("herb", "RLCD"): "200", ("herb", "DINOv2 frozen"): "0",
+    ("cars", "BaCon"): "100", ("cars", "SimGCD"): "100", ("cars", "SelEx"): "50", ("cars", "RLCD"): "100", ("cars", "DINOv2 frozen"): "0",
+    ("air", "BaCon"): "100", ("air", "SimGCD"): "100", ("air", "SelEx"): "50", ("air", "RLCD"): "100", ("air", "DINOv2 frozen"): "0",
+    ("cub", "BaCon"): "100", ("cub", "SimGCD"): "100", ("cub", "SelEx"): "50", ("cub", "RLCD"): "100", ("cub", "DINOv2 frozen"): "0",
 }
 
 
@@ -191,9 +191,9 @@ def plot_error_mechanism_v2():
 
 
 def build_all_tables():
-    # Load all_scores.csv (+ optional frozen_air_cub_classic.csv) and part_b_scores.csv
+    # Load all_scores.csv (+ frozen_air_cub_classic.csv + rlcd_classic_scores.csv) and part_b_scores.csv (+ rlcd_part_b_scores.csv)
     sc = defaultdict(list)
-    for csv_p in (ALL_CSV, PACK_V2 / "frozen_air_cub_classic.csv"):
+    for csv_p in (ALL_CSV, PACK_V2 / "frozen_air_cub_classic.csv", PACK_V2 / "rlcd_classic_scores.csv"):
         if not csv_p.is_file():
             continue
         with open(csv_p, encoding="utf-8-sig") as f:
@@ -202,9 +202,12 @@ def build_all_tables():
                 sc[(r["split"], r["set"], host, r["scorer"])].append(r)
 
     pb = defaultdict(list)
-    with open(PB_CSV, encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
-            pb[(r["split"], r["set"], r["features of"], r["method"])].append(r)
+    for csv_p in (PB_CSV, PACK_V2 / "rlcd_part_b_scores.csv"):
+        if not csv_p.is_file():
+            continue
+        with open(csv_p, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                pb[(r["split"], r["set"], r["features of"], r["method"])].append(r)
 
     def get_ms(src, split, ds, arm, meth, col="All"):
         rs = src.get((split, ds, arm, meth), [])
@@ -220,7 +223,7 @@ def build_all_tables():
         "\\begin{table*}[t]",
         "    \\centering",
         "    \\scriptsize",
-        "    \\renewcommand{\\arraystretch}{0.86}",
+        "    \\renewcommand{\\arraystretch}{0.82}",
         "    \\setlength{\\tabcolsep}{3.0pt}",
         "    \\begin{tabular}{llrrrrrrrrrrr}",
         "        \\toprule",
@@ -270,7 +273,7 @@ def build_all_tables():
         "\\begin{table*}[t]",
         "    \\centering",
         "    \\scriptsize",
-        "    \\renewcommand{\\arraystretch}{0.86}",
+        "    \\renewcommand{\\arraystretch}{0.82}",
         "    \\setlength{\\tabcolsep}{3.4pt}",
         "    \\begin{tabular}{llrrrrrrrrrr}",
         "        \\toprule",
@@ -325,7 +328,10 @@ def build_all_tables():
         "        RLCD~\\cite{liu2025rlcd} & Published~\\cite{liu2025rlcd} & \\underline{60.2} \\\\",
         "        \\midrule",
     ]
-    for arm, lbl in (("SimGCD, 200 epochs", "SimGCD (repro)"), ("BaCon, 200 epochs", "BaCon (repro)")):
+    herb_arms = [("SimGCD, 200 epochs", "SimGCD (repro)"), ("BaCon, 200 epochs", "BaCon (repro)")]
+    if ("D_U", "herb", "RLCD, 200 epochs", "MNG") in sc:
+        herb_arms.append(("RLCD, 200 epochs", "RLCD (repro)"))
+    for ai, (arm, lbl) in enumerate(herb_arms):
         entries = [
             ("HEAD", get_ms(sc, "D_U", "herb", arm, "HEAD", "micro All")),
             ("CW-5C", get_ms(pb, "D_U", "herb", arm, "CW-5C", "micro All")),
@@ -335,11 +341,13 @@ def build_all_tables():
             ("MNG (50/50)", get_ms(sc, "D_U", "herb", arm, "MNG", "micro All")),
         ]
         for sc_lbl, (m, sd, _) in entries:
+            if m is None:
+                continue
             s = f"{m:.1f}$\\pm${sd:.1f}" if sd is not None else f"{m:.1f}"
             if arm.startswith("BaCon") and sc_lbl.startswith("MNG (50/50)"):
                 s = f"\\textbf{{{s}}}"
             lines.append(f"        {lbl} & {sc_lbl} & {s} \\\\")
-        if arm.startswith("SimGCD"):
+        if ai < len(herb_arms) - 1:
             lines.append("        \\midrule")
     lines += [
         "        \\bottomrule",
@@ -357,6 +365,8 @@ def build_all_tables():
     c100_100 = {m: get_ms(sc, "Test", "c100ir100", "BaCon, DINO ViT-B/16", m, "All") for m in ("RAW+KM", "RAW+CW", "MNG-", "MNG")}
     in100_200 = {m: get_ms(sc, "Test", "in100", "BaCon, DINO ViT-B/16, authors' settings", m, "All") for m in ("RAW+KM", "MNG-", "MNG")}
     c100_200 = {m: get_ms(sc, "Test", "c100ir100", "BaCon, DINO ViT-B/16, authors' settings", m, "All") for m in ("RAW+KM", "MNG-", "MNG")}
+    in100_rlcd = {m: get_ms(sc, "Test", "in100", "RLCD, DINO ViT-B/16", m, "All") for m in ("HEAD", "RAW+KM", "MNG-", "MNG")}
+    c100_rlcd = {m: get_ms(sc, "Test", "c100ir100", "RLCD, DINO ViT-B/16", m, "All") for m in ("HEAD", "RAW+KM", "MNG-", "MNG")}
 
     def fms(t):
         m, sd, _ = t
@@ -366,7 +376,7 @@ def build_all_tables():
         "\\begin{table}[tb]",
         "    \\centering",
         "    \\scriptsize",
-        "    \\renewcommand{\\arraystretch}{0.90}",
+        "    \\renewcommand{\\arraystretch}{0.88}",
         "    \\setlength{\\tabcolsep}{3.5pt}",
         "    \\begin{tabular}{llrr}",
         "        \\toprule",
@@ -382,9 +392,17 @@ def build_all_tables():
         "        \\midrule",
         f"        BaCon author cfg (200ep, 1s) & $k$-means (last ep) & {fms(in100_200['RAW+KM'])} & {fms(c100_200['RAW+KM'])} \\\\",
         f"        BaCon author cfg + MNG & Full (transductive) & {fms(in100_200['MNG'])} & \\underline{{{fms(c100_200['MNG'])}}} \\\\",
+    ]
+    if in100_rlcd["MNG"][0] is not None:
+        lines += [
+            "        \\midrule",
+            f"        RLCD repro (200ep, 3s) & HEAD (last ep) & {fms(in100_rlcd['HEAD'])} & {fms(c100_rlcd['HEAD'])} \\\\",
+            f"        RLCD repro + MNG & Full (transductive) & {fms(in100_rlcd['MNG'])} & {fms(c100_rlcd['MNG'])} \\\\",
+        ]
+    lines += [
         "        \\bottomrule",
         "    \\end{tabular}",
-        "    \\caption{Controlled DINO ViT-B/16 comparison on Test (All \\%, $\\mathrm{ddof}{=}1$). \\textbf{Bold}/\\underline{underline} rank across all rows: LTL remains highest overall, and our reproduced BaCon starts below published BaCon-S even at 200ep (last-epoch reporting vs.\\ authors' test-selected best epoch). Plugging MNG onto reproduced BaCon adds $+4.1$ to $+6.7$ pp on the same features.}",
+        "    \\caption{Controlled DINO ViT-B/16 comparison on Test (All \\%, $\\mathrm{ddof}{=}1$). \\textbf{Bold}/\\underline{underline} rank across all rows: LTL remains highest overall, and our reproduced BaCon/RLCD runs report last-epoch accuracy without test-based selection. Plugging MNG adds $+4.1$ to $+6.7$ pp on BaCon and $+3.4$ to $+4.6$ pp over RLCD HEAD.}",
         "    \\label{tab:sota_ltgcd}",
         "\\end{table}",
     ]
