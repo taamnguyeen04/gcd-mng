@@ -63,6 +63,8 @@ print('FOUND', sum(os.path.isfile(x) for x in p), len(p))
 
 
 def find_in100():
+    if os.path.isfile(f"{OUT_MNT}/imagenet100_256.tar"):
+        return f"{OUT_MNT}/imagenet100_256.tar"
     for d in (f"{DATA}/imagenet100_256", f"{DATA}/imagenet", f"{DATA}/imagenet100"):
         if os.path.isdir(d):
             r = subprocess.run([sys.executable, "-c", FIND_IN100, d], cwd=REPO, capture_output=True, text=True)
@@ -99,6 +101,15 @@ def stage_herb_local(kind, src, dst="/tmp/herb"):
 
 
 def stage_in100_local(src, dst="/tmp/in100"):
+    if src.endswith(".tar"):
+        if not os.path.isfile(f"{dst}/.ok"):
+            t0 = time.time()
+            shutil.rmtree(dst, ignore_errors=True)
+            os.makedirs(dst, exist_ok=True)
+            subprocess.run(["tar", "-xf", src, "-C", dst], check=True)
+            Path(f"{dst}/.ok").touch()
+            print(f"[DATA] Unpacked IN100 tar -> {dst} in {time.time() - t0:.1f}s", flush=True)
+        return dst
     if src.endswith("imagenet100_256") and not os.path.isfile(f"{dst}/.ok"):
         t0 = time.time()
         shutil.rmtree(dst, ignore_errors=True)
