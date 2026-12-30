@@ -1,6 +1,6 @@
 # Tiến độ chạy qua đêm — MNG Validation Campaign (`NCD_GCD (2).docx`)
-- **Cập nhật lần cuối:** `2026-12-31 05:22:25` (GMT+7)
-- **Tổng tiến độ Modal:** **21/32** lượt đã xong
+- **Cập nhật lần cuối:** `2026-12-31 05:52:16` (GMT+7)
+- **Tổng tiến độ Modal:** **22/32** lượt đã xong
 
 ## 1. Số dư & trạng thái các tài khoản Modal
 | Profile | Đã tiêu | Còn lại ($30) | Active apps | Cảnh báo |
@@ -8,10 +8,10 @@
 | `aloalo01` | $20.10 | **$9.90** | — |  |
 | `cyclegan` | $27.73 | **$2.27** | — |  |
 | `hieuphanle04-one` | $20.97 | **$9.03** | — |  |
-| `nguyentranminhtam04` | $17.02 | **$12.98** | mng-e6b-tr…(2t) |  |
-| `tam01` | $24.76 | **$5.24** | mng-e6b-tr…(2t) |  |
+| `nguyentranminhtam04` | $17.55 | **$12.45** | mng-e6b-tr…(2t) |  |
+| `tam01` | $25.30 | **$4.70** | mng-e6b-tr…(2t) |  |
 | `tam03` | $21.28 | **$8.72** | — |  |
-| `tam05` | $22.61 | **$7.39** | mng-e6b-tr…(2t) |  |
+| `tam05` | $23.14 | **$6.86** | mng-e6b-tr…(2t) |  |
 | `wsthreeplh10` | $28.44 | **$1.56** | — |  |
 
 ## 2. Chi tiết từng batch đang chạy trên Modal
@@ -45,7 +45,7 @@
 ### `tam01` (`e6b-traj-outputs`) — 2/4 xong
 - `e6b_in100_s0_bacon`: **DONE**
 - `e6b_in100_s0_simgcd`: **DONE**
-- `e6b_in100_s1_bacon`: ep 040/100 | loss=3.827 (ce=0.300 cl=3.527 srd=0.000 pe=0.000) | 74. (ckpt✓)
+- `e6b_in100_s1_bacon`: ep 060/100 | loss=3.848 (ce=0.306 cl=3.543 srd=0.000 pe=0.000) | 75. (ckpt✓)
 - `e6b_in100_s1_simgcd`: queued
 
 ### `cyclegan` (`e6b-traj-outputs`) — 1/1 xong
@@ -56,11 +56,11 @@
 - `e6b_cub_s0_simgcd`: **DONE**
 - `e6b_cub_s0_bacon`: **DONE**
 
-### `nguyentranminhtam04` (`e6b-traj-outputs`) — 2/10 xong
+### `nguyentranminhtam04` (`e6b-traj-outputs`) — 3/10 xong
 - `e6b_c100_s0_bacon`: **DONE**
 - `e6b_c100_s0_simgcd`: **DONE**
-- `e6b_c100_s1_bacon`: ep 090/100 | loss=3.755 (ce=0.267 cl=3.488 srd=0.000 pe=0.000) | 59. (ckpt✓)
-- `e6b_c100_s1_simgcd`: queued
+- `e6b_c100_s1_bacon`: **DONE**
+- `e6b_c100_s1_simgcd`: ep 030/100 | loss=4.492 (cls=0.442 clu=1.401 srd=0.000 pe=0.000) | 4 (ckpt✓)
 - `e6b_c100_s2_bacon`: queued
 - `e6b_c100_s2_simgcd`: queued
 - `e6b_cub_s1_bacon`: queued
