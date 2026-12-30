@@ -78,8 +78,9 @@ def main():
         lines = [
             "\\begin{table*}[t]",
             "    \\centering",
-            "    \\small",
-            "    \\setlength{\\tabcolsep}{5pt}",
+            "    \\scriptsize",
+            "    \\renewcommand{\\arraystretch}{0.92}",
+            "    \\setlength{\\tabcolsep}{4.5pt}",
             "    \\begin{tabular}{llrrrrrr}",
             "        \\toprule",
             "        Dataset (IR) & Host & HEAD & $k$-means & SSKM & Cap-Ward & MNG$^-$ & MNG \\\\",
@@ -109,37 +110,80 @@ def main():
         ]
         (out_dir / fname).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # 2. herb200.tex (1-column compact)
+    # 2. herb200.tex -> Full SOTA comparison on Herbarium 19 (DINOv2 ViT-B/14, image-average All %)
     lines = [
         "\\begin{table}[t]",
         "    \\centering",
-        "    \\resizebox{\\columnwidth}{!}{%",
-        "    \\begin{tabular}{lrrrrrr}",
+        "    \\scriptsize",
+        "    \\setlength{\\tabcolsep}{4pt}",
+        "    \\begin{tabular}{llr}",
         "        \\toprule",
-        "        Host (200ep) & HEAD & $k$-means & SSKM & Cap-Ward & MNG$^-$ & MNG \\\\",
+        "        Method (DINOv2 ViT-B/14, 200ep) & Source / Grouping & All (\\%) \\\\",
+        "        \\midrule",
+        "        SimGCD~\\cite{wen2023simgcd} & Published~\\cite{liu2025rlcd} & 58.7 \\\\",
+        "        CiPR~\\cite{hao2024cipr} & Published~\\cite{liu2025rlcd} & 59.2 \\\\",
+        "        RLCD~\\cite{liu2025rlcd} & Published~\\cite{liu2025rlcd} & \\underline{60.2} \\\\",
         "        \\midrule",
     ]
-    for arm, lbl in (("BaCon, 200 epochs", "BaCon"), ("SimGCD, 200 epochs", "SimGCD")):
-        means, stds = [], []
-        for sc in ("HEAD", "RAW+KM", "SSKM", "RAW+CW", "MNG-", "MNG"):
+    for arm, lbl in (("SimGCD, 200 epochs", "SimGCD (repro)"), ("BaCon, 200 epochs", "BaCon (repro)")):
+        for sc, sc_lbl in (("HEAD", "HEAD"), ("RAW+CW", "Cap-Ward"), ("MNG-", "MNG$^-$ (no size prior)"), ("MNG", "MNG (ours)")):
             m, sd = ms("D_U", "herb", arm, sc, "micro All")
-            means.append(m); stds.append(sd)
-        lines.append(f"        {lbl} & " + " & ".join(fmt_ranks(means, stds, 1)) + " \\\\")
+            val_str = f"{m:.1f}$\\pm${sd:.1f}"
+            if arm.startswith("BaCon") and sc == "MNG":
+                val_str = f"\\textbf{{{val_str}}}"
+            lines.append(f"        {lbl} & {sc_lbl} & {val_str} \\\\")
+        if arm.startswith("SimGCD"):
+            lines.append("        \\midrule")
     lines += [
         "        \\bottomrule",
-        "    \\end{tabular}}",
-        "    \\caption{Herbarium 19 (200 epochs, 3 seeds, DINOv2 ViT-B/14, image-average All \\%). Published baselines (\\texttt{arXiv:2506.02334}): SimGCD 58.7, CiPR 59.2, RLCD 60.2.}",
+        "    \\end{tabular}",
+        "    \\caption{Comparison with published DINOv2 ViT-B/14 SOTA on Herbarium 19 (official split, image-average All \\%, 3 seeds for ours). MNG uses the 50/50 anchor-room assumption on $D_U$; MNG$^-$ uses no size prior.}",
         "    \\label{tab:herb200}",
         "\\end{table}",
     ]
     (out_dir / "herb200.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    # 2b. sota_ltgcd.tex -> Controlled DINO ViT-B/16 SOTA comparison on IN100-LT & C100-LT (IR 100)
+    in_km, in_km_sd = ms("Test", "in100", "BaCon, DINO ViT-B/16", "RAW+KM", "All")
+    in_cw, in_cw_sd = ms("Test", "in100", "BaCon, DINO ViT-B/16", "RAW+CW", "All")
+    in_mm, in_mm_sd = ms("Test", "in100", "BaCon, DINO ViT-B/16", "MNG-", "All")
+    in_m, in_m_sd = ms("Test", "in100", "BaCon, DINO ViT-B/16", "MNG", "All")
+    c_km, c_km_sd = ms("Test", "c100ir100", "BaCon, DINO ViT-B/16", "RAW+KM", "All")
+    c_cw, c_cw_sd = ms("Test", "c100ir100", "BaCon, DINO ViT-B/16", "RAW+CW", "All")
+    c_mm, c_mm_sd = ms("Test", "c100ir100", "BaCon, DINO ViT-B/16", "MNG-", "All")
+    c_m, c_m_sd = ms("Test", "c100ir100", "BaCon, DINO ViT-B/16", "MNG", "All")
+    lines = [
+        "\\begin{table}[t]",
+        "    \\centering",
+        "    \\scriptsize",
+        "    \\setlength{\\tabcolsep}{4pt}",
+        "    \\begin{tabular}{llrr}",
+        "        \\toprule",
+        "        Method (DINO ViT-B/16) & Protocol & IN100-LT & C100-LT \\\\",
+        "        \\midrule",
+        "        BaCon-S~\\cite{bacon2023dagcd} & Published ($k$-m) & 83.7 & 67.2 \\\\",
+        "        LTL~\\cite{hoang2025ltl} & Published ($k$-m) & 88.4 & 74.4 \\\\",
+        "        \\midrule",
+        f"        BaCon (repro, 100ep) & $k$-means (last ep) & {in_km:.1f}$\\pm${in_km_sd:.1f} & {c_km:.1f}$\\pm${c_km_sd:.1f} \\\\",
+        f"        BaCon (repro) + CW & Cap-Ward & {in_cw:.1f}$\\pm${in_cw_sd:.1f} & {c_cw:.1f}$\\pm${c_cw_sd:.1f} \\\\",
+        f"        BaCon (repro) + MNG$^-$ & No size prior & \\underline{{{in_mm:.1f}$\\pm${in_mm_sd:.1f}}} & \\underline{{{c_mm:.1f}$\\pm${c_mm_sd:.1f}}} \\\\",
+        f"        BaCon (repro) + MNG & Full (ours) & \\textbf{{{in_m:.1f}$\\pm${in_m_sd:.1f}}} & \\textbf{{{c_m:.1f}$\\pm${c_m_sd:.1f}}} \\\\",
+        f"        \\textit{{Plug-and-play gain vs.\\ $k$-m}} & \\textit{{same features}} & \\textit{{{in_m-in_km:+.1f}}} & \\textit{{{c_m-c_km:+.1f}}} \\\\",
+        "        \\bottomrule",
+        "    \\end{tabular}",
+        "    \\caption{Same-backbone (DINO ViT-B/16) comparison on balanced Test (All \\%, 3 seeds). Published numbers use authors' 200-epoch pipelines; ours use last-epoch checkpoints without Test selection. On C100-LT (IR 100), MNG lifts reproduced BaCon above published BaCon-S (68.9 vs.\\ 67.2).}",
+        "    \\label{tab:sota_ltgcd}",
+        "\\end{table}",
+    ]
+    (out_dir / "sota_ltgcd.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
     # 3. inductive.tex (2-column compact)
     lines = [
         "\\begin{table*}[t]",
         "    \\centering",
-        "    \\small",
-        "    \\setlength{\\tabcolsep}{6pt}",
+        "    \\scriptsize",
+        "    \\renewcommand{\\arraystretch}{0.92}",
+        "    \\setlength{\\tabcolsep}{5.5pt}",
         "    \\begin{tabular}{llrrrrr}",
         "        \\toprule",
         "        Dataset (IR) & Host & HEAD & $k$-means-ind & SSKM-ind & Cap-Ward-ind & MNG-ind \\\\",
