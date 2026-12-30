@@ -1,62 +1,62 @@
 # Tiến độ chạy qua đêm — MNG Validation Campaign (`NCD_GCD (2).docx`)
-- **Cập nhật lần cuối:** `2026-12-31 03:22:16` (GMT+7)
-- **Tổng tiến độ Modal:** **11/31** lượt đã xong
+- **Cập nhật lần cuối:** `2026-12-31 03:52:17` (GMT+7)
+- **Tổng tiến độ Modal:** **17/31** lượt đã xong
 
 ## 1. Số dư & trạng thái các tài khoản Modal
 | Profile | Đã tiêu | Còn lại ($30) | Active apps | Cảnh báo |
 |---|---:|---:|---|---|
-| `aloalo01` | $17.56 | **$12.44** | mng-e6b-tr…(2t), mng-e6b-re…(1t) |  |
+| `aloalo01` | $18.61 | **$11.39** | mng-e6b-tr…(2t), mng-e6b-re…(1t) |  |
 | `cyclegan` | $27.73 | **$2.27** | — |  |
-| `hieuphanle04-one` | $20.82 | **$9.18** | mng-rlcd-i…(1t) |  |
-| `nguyentranminhtam04` | $14.89 | **$15.11** | mng-e6b-tr…(2t) |  |
-| `tam01` | $22.63 | **$7.37** | mng-e6b-tr…(2t) |  |
-| `tam03` | $21.16 | **$8.84** | mng-rlcd-i…(1t) |  |
-| `tam05` | $20.70 | **$9.30** | mng-rlcd-i…(1t) |  |
-| `wsthreeplh10` | $27.67 | **$2.33** | mng-e6b-tr…(2t) | 🔴 LOW CREDIT |
+| `hieuphanle04-one` | $20.97 | **$9.03** | — |  |
+| `nguyentranminhtam04` | $15.41 | **$14.59** | mng-e6b-tr…(2t) |  |
+| `tam01` | $23.15 | **$6.85** | mng-e6b-tr…(2t) |  |
+| `tam03` | $21.28 | **$8.72** | — |  |
+| `tam05` | $21.06 | **$8.94** | — |  |
+| `wsthreeplh10` | $28.19 | **$1.81** | mng-e6b-tr…(2t) | 🔴 LOW CREDIT |
 
 ## 2. Chi tiết từng batch đang chạy trên Modal
 
-### `tam05` (`rlcd-outputs`) — 0/1 xong
-- `rlcd_herb_s0_200ep_dinov2`: [EP 190/200] loss=2.0592 ce=0.5340 lr=0.00071 (172.4s) (ckpt✓)
+### `tam05` (`rlcd-outputs`) — 1/1 xong
+- `rlcd_herb_s0_200ep_dinov2`: **DONE**
 
-### `hieuphanle04-one` (`rlcd-outputs`) — 0/1 xong
-- `rlcd_herb_s1_200ep_dinov2`: [EP 195/200] loss=2.0705 ce=0.5353 lr=0.00025 (172.9s) (ckpt✓)
+### `hieuphanle04-one` (`rlcd-outputs`) — 1/1 xong
+- `rlcd_herb_s1_200ep_dinov2`: **DONE**
 
-### `tam03` (`rlcd-outputs`) — 0/1 xong
-- `rlcd_herb_s2_200ep_dinov2`: [EP 195/200] loss=2.0625 ce=0.5356 lr=0.00025 (171.9s) (ckpt✓)
+### `tam03` (`rlcd-outputs`) — 1/1 xong
+- `rlcd_herb_s2_200ep_dinov2`: **DONE**
 
 ### `aloalo01` (`rlcd-outputs`) — 3/3 xong
 - `rlcd_in100_s0_200ep_dino1_dlr`: **DONE**
 - `rlcd_in100_s1_200ep_dino1_dlr`: **DONE**
 - `rlcd_in100_s2_200ep_dino1_dlr`: **DONE**
 
-### `aloalo01` (`e6b-traj-outputs`) — 4/7 xong
+### `aloalo01` (`e6b-traj-outputs`) — 5/7 xong
 - `e6b_cars_s0_bacon`: **DONE**
 - `e6b_cars_s0_simgcd`: **DONE**
 - `e6b_cars_s1_bacon`: **DONE**
 - `e6b_cars_s1_simgcd`: **DONE**
-- `e6b_cars_s2_bacon`: ep 020/100 | loss=4.103 (ce=0.624 cl=3.480 srd=0.000 pe=0.000) | 20. (ckpt✓)
+- `e6b_cars_s2_bacon`: **DONE**
 - `e6b_cars_s2_simgcd`: queued
-- `e6b_in100_s2_bacon`: ep 040/100 | loss=3.858 (ce=0.313 cl=3.545 srd=0.000 pe=0.000) | 75. (ckpt✓)
+- `e6b_in100_s2_bacon`: ep 060/100 | loss=3.826 (ce=0.301 cl=3.525 srd=0.000 pe=0.000) | 75. (ckpt✓)
 
 ### `tam01` (`e6b-traj-outputs`) — 1/4 xong
 - `e6b_in100_s0_bacon`: **DONE**
-- `e6b_in100_s0_simgcd`: ep 030/100 | loss=3.918 (cls=0.072 clu=0.648 srd=0.000 pe=0.000) | 5 (ckpt✓)
+- `e6b_in100_s0_simgcd`: ep 060/100 | loss=3.858 (cls=0.049 clu=0.589 srd=0.000 pe=0.000) | 5 (ckpt✓)
 - `e6b_in100_s1_bacon`: queued
 - `e6b_in100_s1_simgcd`: queued
 
 ### `cyclegan` (`e6b-traj-outputs`) — 1/1 xong
 - `e6b_in100_s2_simgcd`: **DONE**
 
-### `wsthreeplh10` (`e6b-traj-outputs`) — 1/3 xong
+### `wsthreeplh10` (`e6b-traj-outputs`) — 2/3 xong
 - `e6b_herb_s0_simgcd`: **DONE**
-- `e6b_cub_s0_simgcd`: ep 060/100 | loss=4.076 (cls=0.243 clu=1.193 srd=0.000 pe=0.000) | 1 (ckpt✓)
-- `e6b_cub_s0_bacon`: queued
+- `e6b_cub_s0_simgcd`: **DONE**
+- `e6b_cub_s0_bacon`: ep 050/100 | loss=3.849 (ce=0.491 cl=3.358 srd=0.000 pe=0.000) | 15. (ckpt✓)
 
-### `nguyentranminhtam04` (`e6b-traj-outputs`) — 1/10 xong
+### `nguyentranminhtam04` (`e6b-traj-outputs`) — 2/10 xong
 - `e6b_c100_s0_bacon`: **DONE**
-- `e6b_c100_s0_simgcd`: ep 080/100 | loss=4.331 (cls=0.355 clu=1.216 srd=0.000 pe=0.000) | 4 (ckpt✓)
-- `e6b_c100_s1_bacon`: queued
+- `e6b_c100_s0_simgcd`: **DONE**
+- `e6b_c100_s1_bacon`: ep 010/100 | loss=4.004 (ce=0.437 cl=3.567 srd=0.000 pe=0.000) | 59. (ckpt✓)
 - `e6b_c100_s1_simgcd`: queued
 - `e6b_c100_s2_bacon`: queued
 - `e6b_c100_s2_simgcd`: queued
@@ -80,4 +80,4 @@
 - `merge_logs/`: 36 file nén
 
 ## 4. Cảnh báo
-- LOW_CREDIT wsthreeplh10: $2.33 left while running ['mng-e6b-tr…(2t)']
+- LOW_CREDIT wsthreeplh10: $1.81 left while running ['mng-e6b-tr…(2t)']
