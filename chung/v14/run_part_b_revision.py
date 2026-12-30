@@ -547,6 +547,7 @@ def main():
     ap.add_argument("--out", default=r"D:\gcd-hosts\Tong_hop_3_huong\Huong_2_ProtoTail_MNG\ket_qua_khong_train\paper_pack_v2")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--only-stress", action="store_true")
+    ap.add_argument("--skip-stress", action="store_true")
     a = ap.parse_args()
 
     out_dir = Path(a.out).resolve()
@@ -559,12 +560,14 @@ def main():
     roots = [Path(r"D:\gcd-hosts\Ke_hoach_y_tuong_1_2"), Path(r"D:\gcd-hosts\research_redesign\evidence")]
     hit = score_mng.find(roots, score_mng.registry())
 
-    # Add the 4 frozen DINOv2 ep0 npz files directly
+    # Add ALL 6 frozen DINOv2 ep0 npz files directly
     frozen_map = {
         ("in100", "DINOv2 frozen", 0): ("frozen_in100_ep0", Path(r"D:\gcd-hosts\research_redesign\scratch\ijcai_audit\ep0_cache\in100_ep0_dinov2.npz")),
-        ("c100ir100", "DINOv2 frozen", 0): ("frozen_c100ir100_ep0", Path(r"D:\gcd-hosts\Ke_hoach_y_tuong_1_2\v10\cifar100_cache\c100_ir100_ep0_dinov2.npz")),
+        ("c100ir100", "DINOv2 frozen", 0): ("frozen_c100ir100_ep0", Path(r"D:\gcd-hosts\research_parallel_neurips\experiments\rtx4050_suite\cifar100_cache\cifar100_ep0_ir100.npz")),
         ("herb", "DINOv2 frozen", 0): ("frozen_herb_ep0", Path(r"D:\gcd-hosts\research_redesign\scratch\ijcai_audit\ep0_cache\herb19_ep0_dinov2.npz")),
         ("cars", "DINOv2 frozen", 0): ("frozen_cars_ep0", Path(r"D:\gcd-hosts\research_redesign\scratch\ijcai_audit\ep0_cache\cars_ir10_ep0_dinov2.npz")),
+        ("air", "DINOv2 frozen", 0): ("frozen_air_ep0", Path(r"D:\gcd-hosts\Tong_hop_3_huong\Huong_2_ProtoTail_MNG\ket_qua_khong_train\paper_pack_v2\ep0_cache\air_ir10_ep0_dinov2.npz")),
+        ("cub", "DINOv2 frozen", 0): ("frozen_cub_ep0", Path(r"D:\gcd-hosts\Tong_hop_3_huong\Huong_2_ProtoTail_MNG\ket_qua_khong_train\paper_pack_v2\ep0_cache\cub_ir10_ep0_dinov2.npz")),
     }
     for fk, (fn, fp) in frozen_map.items():
         if fp.is_file():
@@ -592,7 +595,8 @@ def main():
             with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
                 csv.writer(f).writerows([header] + all_rows)
 
-    run_stress_test_with_est(hit, ev, ebp, metrics, dev, out_dir)
+    if not a.skip_stress:
+        run_stress_test_with_est(hit, ev, ebp, metrics, dev, out_dir)
     print(f"\n[PART B DONE] -> {out_dir}", flush=True)
 
 

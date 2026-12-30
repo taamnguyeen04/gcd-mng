@@ -46,8 +46,8 @@ HOST_EP = {
     ("c100ir100", "BaCon"): "100", ("c100ir100", "SimGCD"): "100", ("c100ir100", "SelEx"): "20", ("c100ir100", "DINOv2 frozen"): "0",
     ("herb", "BaCon"): "50", ("herb", "SimGCD"): "50", ("herb", "SelEx"): "50", ("herb", "DINOv2 frozen"): "0",
     ("cars", "BaCon"): "100", ("cars", "SimGCD"): "100", ("cars", "SelEx"): "50", ("cars", "DINOv2 frozen"): "0",
-    ("air", "BaCon"): "100", ("air", "SimGCD"): "100", ("air", "SelEx"): "50",
-    ("cub", "BaCon"): "100", ("cub", "SimGCD"): "100", ("cub", "SelEx"): "50",
+    ("air", "BaCon"): "100", ("air", "SimGCD"): "100", ("air", "SelEx"): "50", ("air", "DINOv2 frozen"): "0",
+    ("cub", "BaCon"): "100", ("cub", "SimGCD"): "100", ("cub", "SelEx"): "50", ("cub", "DINOv2 frozen"): "0",
 }
 
 
@@ -191,12 +191,15 @@ def plot_error_mechanism_v2():
 
 
 def build_all_tables():
-    # Load all_scores.csv and part_b_scores.csv
+    # Load all_scores.csv (+ optional frozen_air_cub_classic.csv) and part_b_scores.csv
     sc = defaultdict(list)
-    with open(ALL_CSV, encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
-            host = r.get("features of") or r.get("arm")
-            sc[(r["split"], r["set"], host, r["scorer"])].append(r)
+    for csv_p in (ALL_CSV, PACK_V2 / "frozen_air_cub_classic.csv"):
+        if not csv_p.is_file():
+            continue
+        with open(csv_p, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                host = r.get("features of") or r.get("arm")
+                sc[(r["split"], r["set"], host, r["scorer"])].append(r)
 
     pb = defaultdict(list)
     with open(PB_CSV, encoding="utf-8-sig") as f:
@@ -210,14 +213,14 @@ def build_all_tables():
     TAB_DIR.mkdir(parents=True, exist_ok=True)
 
     # =========================================================================
-    # TABLE 1: Main D_U (6 datasets x 3 plain hosts + 4 Frozen DINOv2 rows!)
+    # TABLE 1: Main D_U (6 datasets x 3 plain hosts + 6 Frozen DINOv2 rows!)
     # Includes HEAD, k-m, SSKM, CW-2C, CW-5C, Avg-5C, FINCH, MNG-, MNG-est, MNG + Old/New of MNG
     # =========================================================================
     lines = [
         "\\begin{table*}[t]",
         "    \\centering",
         "    \\scriptsize",
-        "    \\renewcommand{\\arraystretch}{0.90}",
+        "    \\renewcommand{\\arraystretch}{0.86}",
         "    \\setlength{\\tabcolsep}{3.0pt}",
         "    \\begin{tabular}{llrrrrrrrrrrr}",
         "        \\toprule",
@@ -267,7 +270,7 @@ def build_all_tables():
         "\\begin{table*}[t]",
         "    \\centering",
         "    \\scriptsize",
-        "    \\renewcommand{\\arraystretch}{0.90}",
+        "    \\renewcommand{\\arraystretch}{0.86}",
         "    \\setlength{\\tabcolsep}{3.4pt}",
         "    \\begin{tabular}{llrrrrrrrrrr}",
         "        \\toprule",
