@@ -1,5 +1,5 @@
 # Tiến độ chạy qua đêm — MNG Validation Campaign (`NCD_GCD (2).docx`)
-- **Cập nhật lần cuối:** `2026-12-31 04:52:16` (GMT+7)
+- **Cập nhật lần cuối:** `2026-12-31 05:22:25` (GMT+7)
 - **Tổng tiến độ Modal:** **21/32** lượt đã xong
 
 ## 1. Số dư & trạng thái các tài khoản Modal
@@ -8,10 +8,10 @@
 | `aloalo01` | $20.10 | **$9.90** | — |  |
 | `cyclegan` | $27.73 | **$2.27** | — |  |
 | `hieuphanle04-one` | $20.97 | **$9.03** | — |  |
-| `nguyentranminhtam04` | $16.49 | **$13.51** | mng-e6b-tr…(2t) |  |
-| `tam01` | $24.23 | **$5.77** | mng-e6b-tr…(2t) |  |
+| `nguyentranminhtam04` | $17.02 | **$12.98** | mng-e6b-tr…(2t) |  |
+| `tam01` | $24.76 | **$5.24** | mng-e6b-tr…(2t) |  |
 | `tam03` | $21.28 | **$8.72** | — |  |
-| `tam05` | $22.08 | **$7.92** | mng-e6b-tr…(2t) |  |
+| `tam05` | $22.61 | **$7.39** | mng-e6b-tr…(2t) |  |
 | `wsthreeplh10` | $28.44 | **$1.56** | — |  |
 
 ## 2. Chi tiết từng batch đang chạy trên Modal
@@ -20,7 +20,7 @@
 - `rlcd_herb_s0_200ep_dinov2`: **DONE**
 
 ### `tam05` (`e6b-traj-outputs`) — 0/1 xong
-- `e6b_herb_s0_bacon`: ep 010/050 | loss=4.681 (ce=1.191 cl=3.489 srd=0.000 pe=0.000) | 209 (ckpt✓)
+- `e6b_herb_s0_bacon`: ep 020/050 | loss=4.403 (ce=0.990 cl=3.414 srd=0.000 pe=0.000) | 210 (ckpt✓)
 
 ### `hieuphanle04-one` (`rlcd-outputs`) — 1/1 xong
 - `rlcd_herb_s1_200ep_dinov2`: **DONE**
@@ -45,7 +45,7 @@
 ### `tam01` (`e6b-traj-outputs`) — 2/4 xong
 - `e6b_in100_s0_bacon`: **DONE**
 - `e6b_in100_s0_simgcd`: **DONE**
-- `e6b_in100_s1_bacon`: ep 010/100 | loss=3.992 (ce=0.422 cl=3.570 srd=0.000 pe=0.000) | 75. (ckpt✓)
+- `e6b_in100_s1_bacon`: ep 040/100 | loss=3.827 (ce=0.300 cl=3.527 srd=0.000 pe=0.000) | 74. (ckpt✓)
 - `e6b_in100_s1_simgcd`: queued
 
 ### `cyclegan` (`e6b-traj-outputs`) — 1/1 xong
@@ -59,7 +59,7 @@
 ### `nguyentranminhtam04` (`e6b-traj-outputs`) — 2/10 xong
 - `e6b_c100_s0_bacon`: **DONE**
 - `e6b_c100_s0_simgcd`: **DONE**
-- `e6b_c100_s1_bacon`: ep 070/100 | loss=3.753 (ce=0.270 cl=3.484 srd=0.000 pe=0.000) | 59. (ckpt✓)
+- `e6b_c100_s1_bacon`: ep 090/100 | loss=3.755 (ce=0.267 cl=3.488 srd=0.000 pe=0.000) | 59. (ckpt✓)
 - `e6b_c100_s1_simgcd`: queued
 - `e6b_c100_s2_bacon`: queued
 - `e6b_c100_s2_simgcd`: queued
@@ -79,6 +79,7 @@
 - `e5c_stress_all_hosts.csv` (318.3 KB)
 - `e6a_audit_checks.json` (3.6 KB)
 - `e6a_table_f1.csv` (2.4 KB)
+- `e6b_trajectory_scores.csv` (24.5 KB)
 - `e6c_geometry_ep0_vs_final.csv` (12.5 KB)
 - `merge_logs/`: 36 file nén
 
