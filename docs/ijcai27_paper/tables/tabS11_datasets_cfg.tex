@@ -1,0 +1,21 @@
+% Auto-generated directly from final_features.npz files (Phase 5 B3)
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrrrrrrrrrll}
+\toprule
+Set & $K$ & $C$ & $|D_L|$ & $|D_U|$ & $|\text{Test}|$ & Max & Min & IR & ${<}3$ & Epochs (Ba/Si/Se/RL) & Seeds \\
+\midrule
+IN100 & 50 & 100 & 3166 & 9039 & 5000 & 1280 & 6 & 213.3 & 0 & 100 / 100 / 20 / 100 & 3 (all); held-out \\
+C100 & 80 & 100 & 3788 & 5966 & 10000 & 450 & 4 & 112.5 & 3 & 100 / 100 / 20 / 100 & 3 (all); BaCon dev \\
+Herb & 341 & 683 & 8869 & 25356 & --- & 646 & 14 & 46.1 & 0 & 50 / 50 / 50 / 200* & 3 (all); held-out \\
+Cars & 98 & 196 & 767 & 2303 & 8041 & 40 & 4 & 10.0 & 10 & 100 / 100 / 50 / 100 & 5 BaCon (dev), 3 rest \\
+Air & 50 & 100 & 645 & 1948 & 3333 & 66 & 7 & 9.4 & 0 & 100 / 100 / 50 / 100 & 5 BaCon (dev), 3 rest \\
+CUB & 100 & 200 & 571 & 1698 & 5794 & 29 & 3 & 9.7 & 23 & 100 / 100 / 50 / 100 & 5 BaCon (dev), 3 rest \\
+\bottomrule
+\end{tabular}
+% TODO (Chú thích Bảng Dữ liệu & Cấu hình): PHIEU_DU_KIEN Mục 0.1. Max/Min/True IR đo trực tiếp trên D_L+D_U (IN100-LT đạt IR thật 213.3; C100-LT thường gọi IR 100 nhưng IR thật 112.5). *Trên Herbarium, bản 200ep của BaCon & SimGCD nằm ở Bảng 5. Bốn hàng dev = BaCon trên C100/Cars/Air/CUB.
+\caption{\textbf{[TODO: Dataset statistics (measured on $D_L \cup D_U$) and per-host training epochs, seed counts, and dev/held-out split.]}}
+\label{tab:supp_datasets}
+\end{table*}

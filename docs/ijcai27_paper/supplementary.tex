@@ -1,5 +1,5 @@
-%%%% Supplementary Material Skeleton for IJCAI--27 Submission
-%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs (ZERO PNGs), NO AI-written prose.
+%%%% Supplementary Material Skeleton for IJCAI--27 Submission (Phase 5)
+%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs, Table S1..S16 / Figure S1..S4, ZERO author name.
 
 \documentclass{article}
 \pdfpagewidth=8.5in
@@ -21,11 +21,16 @@
 \linenumbers
 \urlstyle{same}
 
+% Correct S-prefix numbering (Phase 5 A8)
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
 \pdfinfo{
 /TemplateVersion (IJCAI.2027.1)
 }
 
-\title{Supplementary Material: Volume-Normalized Mutual-Neighbour Grouping with Dispersion-Adaptive Anchor Rooms for Long-Tail Generalized Category Discovery}
+% TODO (Tiêu đề Phụ lục --- tác giả đồng bộ với tiêu đề chính sau khi tự đặt):
+\title{Supplementary Material: [TODO: Author Title]}
 
 \author{
     Anonymous Submission
@@ -37,112 +42,112 @@
 \maketitle
 \appendix
 
-\section{Full 12-Baseline Comparisons, Keep-Known, and Image-Average Micro Accuracy}
-% TAM VIẾT (Phụ lục A, 4-6 dòng): dẫn Bảng S1 (D_U đủ 12 baseline + hạng trung bình + Wilcoxon-Holm), Bảng S2 (Test quy nạp đủ 12 baseline), Bảng S3 (Keep-Known đầy đủ, n/a cho 4 phương pháp không neo), và Bảng S4 (Micro All trên D_U). Nhấn mạnh cảnh báo tương quan p-value và HEAD ^\dagger trên 18/15 hàng khác SelEx.
-\noindent\textbf{[TAM VIET --- Phu luc A: dan Bang~\ref{tab:supp_full12_du}, \ref{tab:supp_full12_test}, \ref{tab:supp_keep_known}, va \ref{tab:supp_micro}.]}
+\section{Full Room-Free and Room-Augmented Comparisons, Keep-Known, and Micro Accuracy}
+% TODO (Phụ lục A, 5-7 dòng):
+% - Dẫn Bảng S1 (D_U 11 baseline KHÔNG room, gồm CW-2C, FINCH, Sparse-AvgLink vắng ở Bảng 1), Bảng S2 (D_U các bản +R + MNG-2p cũ + hạng trung bình & p_Holm), Bảng S3 (Test quy nạp 11 baseline không room), Bảng S4 (Test quy nạp các bản +R + MNG-2p cũ), Bảng S5 (Keep-Known đầy đủ), Bảng S6 (Micro All trên D_U).
+% - Bắt buộc nhắc lý do KHÔNG chọn MNG-2p (cao nhất ở đa số hàng chuẩn nhưng sụp đổ ở lệch IR/tỷ lệ), cảnh báo tương quan p-value, và HEAD ^\dagger trên 18/15 hàng khác SelEx.
+\noindent\textbf{[TODO --- Appendix A: introduce Tables~\ref{tab:supp_s1a_du_nor}, \ref{tab:supp_s1b_du_plusr}, \ref{tab:supp_s2a_test_nor}, \ref{tab:supp_s2b_test_plusr}, \ref{tab:supp_keep_known}, and \ref{tab:supp_micro}.]}
 
-\input{tables/tabS1_full12_du}
-\input{tables/tabS2_full12_test}
+\input{tables/tabS1a_noR_du}
+\input{tables/tabS1b_plusR_du}
+\input{tables/tabS2a_noR_test}
+\input{tables/tabS2b_plusR_test}
 \input{tables/tabS3_keep_known}
 \input{tables/tabS4_micro_all_du}
 
 \clearpage
-\section{Self-Estimated Anchor Room and Matched 4-Room AvgLink Comparison}
-% TAM VIẾT (Phụ lục B, 4-6 dòng): dẫn Bảng S5 (Suite 9: mỗi luật tự ước lượng room từ Pass 1 của chính nó, không luật nào vượt MNG-2p-s, SharedR thực tế giúp nhẹ baseline) và Bảng S6 (Suite 8 & 10: so cùng 4 kiểu room giữa MNG và AvgLink-5C trên đủ 4 host gồm RLCD).
-\noindent\textbf{[TAM VIET --- Phu luc B: dan Bang~\ref{tab:supp_self_room} va \ref{tab:supp_matched_4room}.]}
+\section{Self-Estimated Room and Matched 4-Room AvgLink Comparison}
+% TODO (Phụ lục B, 4-5 dòng): dẫn Bảng S7 (SelfR vs SharedR trên 6 luật) và Bảng S8 (so cùng 4 kiểu room MNG vs AvgLink trên đủ 4 host gồm RLCD).
+\noindent\textbf{[TODO --- Appendix B: introduce Tables~\ref{tab:supp_self_room} and \ref{tab:supp_matched_4room}.]}
 
 \input{tables/tabS5_self_room}
 \input{tables/tabS6_matched_4room}
 
 \clearpage
 \section{Complete DINO ViT-B/16 and Frozen DINOv2 Results}
-% TAM VIẾT (Phụ lục C, 4-6 dòng): dẫn Bảng S7 (DINO ViT-B/16 đủ Test_trans, Test_ind, D_U) và Bảng S8 (DINOv2 đóng băng 6 tập, cả không room và có room; nói thẳng AvgLink-5C-s & GDL cao hơn trên IN100 đóng băng, GDL cao hơn trên C100 đóng băng).
-\noindent\textbf{[TAM VIET --- Phu luc C: dan Bang~\ref{tab:supp_dino_full} va \ref{tab:supp_frozen}.]}
+% TODO (Phụ lục C, 4-5 dòng): dẫn Bảng S9 (DINO đủ Test_trans, Test_ind, D_U) và Bảng S10 (DINOv2 đóng băng 6 tập, cả không room và +R).
+\noindent\textbf{[TODO --- Appendix C: introduce Tables~\ref{tab:supp_dino_full} and \ref{tab:supp_frozen}.]}
 
 \input{tables/tabS7_dino_full}
 \input{tables/tabS8_frozen_dinov2}
 
 \clearpage
-\section{Room-Overflow Audit and Stage-by-Stage Runtime / Memory Breakdown}
-% TAM VIẾT (Phụ lục D, 4-6 dòng): dẫn Bảng S9 (kiểm toán gán lại tâm cosin & tràn room R_a trên 24 hàng D_U: đổi 7.04% nhãn, tăng All +1.53 pp, chỉ 3.3% neo tràn) và Bảng S10 (thời gian tách từng pha & đỉnh RAM/VRAM: 0.95 s CUB đến 12.19 s Herbarium 19).
-\noindent\textbf{[TAM VIET --- Phu luc D: dan Bang~\ref{tab:supp_overflow} va \ref{tab:supp_runtime}.]}
+\section{Room-Overflow Audit, Runtime/Memory, Datasets, and Seed-Level Variance}
+% TODO (Phụ lục D, 5-6 dòng): dẫn Bảng S11 (kiểm toán tràn room & gán lại cosin), Bảng S12 (thời gian tách pha & RAM/VRAM, bỏ cột FB vì toàn 0), Bảng S13 (thống kê 6 tập dữ liệu đo từ D_L+D_U, số epoch & seed từng host), và Bảng S14 (hiệu số ghép cặp theo từng seed train + ghi chú rlcd_cars seed 0 mất ổn định sớm ở epoch 3 & 7).
+\noindent\textbf{[TODO --- Appendix D: introduce Tables~\ref{tab:supp_overflow}, \ref{tab:supp_runtime}, \ref{tab:supp_datasets}, and \ref{tab:supp_seed_deltas}.]}
 
 \input{tables/tabS9_overflow_audit}
 \input{tables/tabS10_runtime_memory}
+\input{tables/tabS11_datasets_cfg}
+\input{tables/tabS12_seed_deltas}
 
 \clearpage
-\section{Per-Pool Imbalance Sweeps, Per-Setting Split-Ratio Stress, and CUB Low-Label Case}
-% TAM VIẾT (Phụ lục E, 3-5 dòng): dẫn Hình S1 (từng tổ hợp riêng cho quét IR 1..200, từng cấu hình riêng cho tỷ lệ thật 0.33..17.8x, và ô riêng cho CUB tại 7.4x & 10.2x nơi n_val=0 kích hoạt fallback về MNG^- và GANC-5C nhỉnh hơn MNG-2p-s).
-\noindent\textbf{[TAM VIET --- Phu luc E: dan Hinh~\ref{fig:supp_per_pool}.]}
+\section{Baseline Formulations and Hyperparameters}
+\label{app:baselines}
+% TODO (Phụ lục E --- Công thức & tham số từng baseline, tác giả viết lời dẫn ngắn cho từng mục bên dưới):
+% - Đặc biệt bắt buộc có công thức đầy đủ cho Cap-Ward (2C & 5C) vì không có nguồn trích xuất bản.
+% - Tất cả các baseline dùng cùng đặc trưng chuẩn hóa L2 và cùng hạt giống gom cụm (0, 1, 2); các phương pháp 5C chia sẻ cùng tập micro-prototype 5C và khóa neo Known.
+\noindent\textbf{[TODO --- Appendix E prose: briefly introduce the exact baseline formulations and fixed hyperparameters below.]}
+
+\begin{itemize}
+    \item \textbf{$k$-means:} $\arg\min_{\{\mu_g\}} \sum_{i=1}^N \|x_i - \mu_{y_i}\|_2^2$ on $\ell_2$-normalized $X_U$ (greedy $k$-means++, $C$ clusters, 100 iterations; does not use $D_L$).
+    \item \textbf{SSKM:} Semi-supervised $k$-means initialized with $K$ fixed known centroids from $D_L$ and $C{-}K$ novel centroids via $k$-means++ on $X_U$; labelled points stay fixed to $y_i \in \{0,\dots,K{-}1\}$.
+    \item \textbf{Cap-Ward (CW-2C, CW-5C):} Over-cluster $X_U$ into $M_U = \min(N, mC)$ micro-prototypes ($m \in \{2, 5\}$), add $K$ locked known anchors ($a{<}K$ never merge), and greedily merge pairs $(a,b)$ minimizing:
+    \begin{align}
+        d_{\mathrm{CW}}(a,b) &= \frac{n_{\mathrm{eff}}(a)\,n_{\mathrm{eff}}(b)}{n_{\mathrm{eff}}(a)+n_{\mathrm{eff}}(b)}\,\|\mu_a - \mu_b\|_2^2, \\
+        n_{\mathrm{eff}}(a) &= \min\!\big(|a|,\; N/C\big).
+    \end{align}
+    \item \textbf{AvgLink / AvgLink+R:} On identical $5C$ micro-prototypes and $K$ locked anchors, greedily merge active pairs $(a,b)$ maximizing mean cosine similarity $\langle \mu_a, \mu_b \rangle$ (dense over all active pairs), without room (\texttt{AvgLink}) or subject to anchor room $R_a$ (\texttt{AvgLink+R}).
+    \item \textbf{Sparse-AvgLink / Sparse-AvgLink+R:} Restricts AvgLink candidate merges strictly to active edges of MNG's sparse mutual $k$-NN graph $W$, ranking pairs by $\langle \mu_a, \mu_b \rangle$, without or with room $R_a$.
+    \item \textbf{GDL / GDL+R:} Graph Degree Linkage on directed $k$-NN cosine graph $A_{\mathrm{dir}}$ ($k$ from Eq.~(1)), identical $5C$ micro-prototypes and locked anchors, merging pairs maximizing:
+    \begin{equation}
+        s_{\mathrm{GDL}}(a,b) = \frac{W^{\mathrm{dir}}_{ab}\, W^{\mathrm{dir}}_{ba}}{|a|\,|b|},
+    \end{equation}
+    without or with room $R_a$.
+    \item \textbf{GCA-Agg / GCA-Agg+R:} Directed $k$-NN adjacency $A_5$ ($k=5$, following official GCA aggregation), symmetrized node link matrix $W_{\mathrm{GCA}} = Q^\top (A_5 + A_5^\top) Q$ on identical $5C$ micro-prototypes and locked anchors, merging by raw cut weight $(W_{\mathrm{GCA}})_{ab}$, without or with room $R_a$.
+    \item \textbf{GANC / GANC+R:} Exact greedy agglomerative normalized-cut criterion on identical mutual $k$-NN graph $W$ (retaining $W_{aa}$), $5C$ micro-prototypes, and locked anchors, maximizing:
+    \begin{align}
+        \Delta\mathrm{NAssoc}(a,b) &= \frac{W_{aa}{+}W_{bb}{+}2W_{ab}}{\mathrm{vol}(a){+}\mathrm{vol}(b)} \nonumber \\
+        &\quad - \frac{W_{aa}}{\mathrm{vol}(a)} - \frac{W_{bb}}{\mathrm{vol}(b)},
+    \end{align}
+    without or with room $R_a$.
+    \item \textbf{FINCH:} Parameter-free 1-NN adjacency $A_1 + A_1^\top + A_1 A_1^\top$ iterated via connected components until $\le C$ clusters, followed by greedy cosine centroid merging from the last partition $> C$ down to exactly $C$ clusters.
+\end{itemize}
+
+\clearpage
+\section{Per-Pool Sweeps, Volume Diagnostic, Sensitivity, and Mis-Estimated \texorpdfstring{$\hat{C}/C$}{C-hat/C}}
+% TODO (Phụ lục F, 5-6 dòng): dẫn Hình S1 (từng tổ hợp quét IR & stress tỷ lệ + CUB 7.4x/10.2x), Hình S2 (cơ chế thể tích nội bộ W_{aa}), Bảng S15 & Hình S3 (độ nhạy 6 hằng số của MNG-2p-s), Bảng S16 & Hình S4 (sai số số lớp \hat{C}/C \in [0.8, 1.2] cho 7 phương pháp). Ghi rõ nếu có giá trị hằng số khác mặc định cho điểm cao hơn, và gắn nhãn AI hỗ trợ vẽ hình.
+\noindent\textbf{[TODO --- Appendix F: introduce Figs.~\ref{fig:supp_per_pool}--\ref{fig:supp_chat} and Tables~\ref{tab:supp_sens}--\ref{tab:supp_chat}; include in-place AI-assistance note for figure/analysis scripts.]}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/figS1_per_pool_ir_and_ratio.pdf}
-    % TAM VIẾT (Chú thích Hình S1): từng tổ hợp quét IR, từng cấu hình stress-test tỷ lệ thật, và kết quả CUB BaCon (7.4x, 10.2x).
-    \caption{\textbf{[TAM VIET: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon low-label ratios (7.4$\times$, 10.2$\times$).]}}
+    \caption{\textbf{[TODO: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon low-label ratios (7.4$\times$, 10.2$\times$).]}}
     \label{fig:supp_per_pool}
 \end{figure*}
-
-\clearpage
-\section{Diagnostic Analyses: Internal Volume, Cluster Sizes, Sensitivity, Shapley, Qualitative t-SNE, and Fine-Tuning Trajectories}
-% TAM VIẾT (Phụ lục F, 6-8 dòng):
-% - Dẫn Hình S2 (cơ chế thể tích nội bộ W_{aa}: điểm cạnh cùng lớp đuôi vs chéo lớp và ablation 3x2), Hình S3 (phân bố kích thước cụm), Hình S4 (độ nhạy siêu tham số & ước lượng số lớp \hat{C}/C), Hình S5 (Shapley 8 liên minh), Hình S6--S7 (t-SNE định tính & ca lỗi CUB), và Hình S8 (quan sát quỹ đạo huấn luyện 0..100 epoch --- lưu ý CHỈ nêu như quan sát chẩn đoán, KHÔNG kết luận nhân quả về learning rate hay giải thích DINOv2 đóng băng, và nói rõ C100 BaCon hồi phục 69.4 -> 46.8 -> 71.1).
-\noindent\textbf{[TAM VIET --- Phu luc F: dan Hinh~\ref{fig:supp_vol}--\ref{fig:supp_traj}.]}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/figS2_volume_mechanism.pdf}
-    \caption{\textbf{[TAM VIET: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnostic ($W_{aa}$).]}}
+    \caption{\textbf{[TODO: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnostic ($W_{aa}$).]}}
     \label{fig:supp_vol}
 \end{figure*}
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.92\textwidth]{figures/fig1_rank_size_teaser.pdf}
-    \caption{\textbf{[TAM VIET: Figure S3 caption --- predicted cluster size distributions versus ground truth on long-tailed benchmarks.]}}
-    \label{fig:supp_sizes}
-\end{figure*}
+\input{tables/tabS13a_sensitivity}
+\input{tables/tabS13b_chat_sweep}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/fig2_hyperparam_sensitivity.pdf}
-    \caption{\textbf{[TAM VIET: Figure S4a caption --- hyperparameter sensitivity around defaults ($\text{MICRO}=5, \alpha=2.5, \beta=1.5, d=4$).]}}
+    \includegraphics[width=\textwidth]{figures/figS3_sensitivity.pdf}
+    \caption{\textbf{[TODO: Figure S3 caption --- one-at-a-time hyperparameter sensitivity of locked MNG-2p-s (BaCon, mean of IN100, C100, CUB, 3 seeds).]}}
     \label{fig:supp_sens}
 \end{figure*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/fig3_unknown_c.pdf}
-    \caption{\textbf{[TAM VIET: Figure S4b caption --- sensitivity to estimated class count $\hat{C}/C \in [0.8, 1.2]$.]}}
-    \label{fig:supp_unkc}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.95\textwidth]{figures/shapley_mng_main_D_U.pdf}
-    \caption{\textbf{[TAM VIET: Figure S5 caption --- exact 8-coalition Shapley attribution over $(M, T, K)$ on $D_U$.]}}
-    \label{fig:supp_shap}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.95\textwidth]{figures/fig6_qualitative_tsne.pdf}
-    \caption{\textbf{[TAM VIET: Figure S6 caption --- qualitative t-SNE comparison on long-tailed embeddings.]}}
-    \label{fig:supp_tsne}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.95\textwidth]{figures/fig7_qualitative_cub_failure.pdf}
-    \caption{\textbf{[TAM VIET: Figure S7 caption --- qualitative CUB-200 analysis showing rescued tail species and residual fine-grained confusions.]}}
-    \label{fig:supp_cub_qual}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{figures/figS3_training_trajectories.pdf}
-    \caption{\textbf{[TAM VIET: Figure S8 caption --- observational fine-tuning trajectories (epochs 0--100) across five benchmarks (diagnostic observation only; C100 BaCon recovers 69.4 $\to$ 46.8 $\to$ 71.1).]}}
-    \label{fig:supp_traj}
+    \includegraphics[width=\textwidth]{figures/figS4_chat_sweep.pdf}
+    \caption{\textbf{[TODO: Figure S4 caption --- robustness to mis-estimated class count $\hat{C}/C \in [0.8, 1.2]$ across seven grouping methods (BaCon, mean of 3 sets, 3 seeds).]}}
+    \label{fig:supp_chat}
 \end{figure*}
 
 \end{document}

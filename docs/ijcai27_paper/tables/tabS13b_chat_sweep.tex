@@ -1,0 +1,24 @@
+% Auto-generated from suite11b_chat_sweep.csv (Phase 5 B2)
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{$D_U$ (mean of IN100/C100/CUB, All \%)} & \multicolumn{5}{c}{Inductive Test (mean of 3 sets, All \%)} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Method & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ \\
+\midrule
+$k$-means & 54.87 & 57.89 & 59.46 & 60.44 & 61.24 & 55.93 & 58.50 & 59.84 & 60.76 & 61.52 \\
+SSKM & 57.51 & 60.26 & 61.94 & 62.86 & 63.25 & 58.63 & 61.01 & 62.62 & 63.54 & 63.91 \\
+CW-5C & 60.44 & 63.45 & 65.26 & 66.37 & 67.19 & 61.05 & 63.52 & 65.43 & 66.56 & 67.00 \\
+GANC & \textbf{63.24} & 66.22 & 67.87 & 68.83 & 69.14 & \textbf{64.44} & 67.02 & 68.52 & 69.15 & 69.20 \\
+GANC+R & 61.84 & 66.66 & 69.40 & 70.17 & \textbf{70.26} & 64.01 & 68.19 & 70.27 & 70.59 & \textbf{70.41} \\
+MNG$^-$ & 62.67 & 66.37 & 68.01 & 68.65 & 68.61 & 64.18 & 67.52 & 68.75 & 69.11 & 68.71 \\
+MNG-2p-s & 62.06 & \textbf{66.95} & \textbf{70.37} & \textbf{70.33} & 70.17 & 64.23 & \textbf{68.56} & \textbf{70.88} & \textbf{70.74} & 70.03 \\
+\bottomrule
+\end{tabular}
+% TODO (Chú thích Bảng Sai số số lớp C_hat/C): BaCon trên IN100, C100, CUB (3 seed), so sánh 7 phương pháp khi số lớp ước lượng lệch +-20%.
+\caption{\textbf{[TODO: Robustness to mis-estimated class count $\hat{C}/C \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$ (BaCon, mean of IN100, C100, CUB, 3 seeds).]}}
+\label{tab:supp_chat}
+\end{table*}

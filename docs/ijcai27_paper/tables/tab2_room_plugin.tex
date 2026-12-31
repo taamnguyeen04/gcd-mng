@@ -1,8 +1,8 @@
-% Auto-generated from suite6_room_plugin.csv by generate_ijcai_tables.py
+% Auto-generated from suite6_room_plugin.csv
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.9pt}
 \begin{tabular}{llrrrrrr}
 \toprule
  & & \multicolumn{3}{c}{$D_U$ (24)} & \multicolumn{3}{c}{Test (20)} \\
@@ -21,17 +21,14 @@ GDL & no & 54.4 & 49.0 & 32.0 & 57.6 & 45.8 & 35.4 \\
 Sp-Avg & no & 53.8 & 47.0 & 30.5 & 56.8 & 43.7 & 33.5 \\
  & +R & 55.7 & 46.8 & 37.2 & 58.9 & 46.5 & 41.3 \\
 \midrule
-Avg-5C & no & 53.5 & 46.6 & 29.8 & 56.4 & 43.3 & 32.6 \\
+AvgLink & no & 53.5 & 46.6 & 29.8 & 56.4 & 43.3 & 32.6 \\
  & +R & 55.5 & 46.5 & 37.0 & 58.7 & 46.2 & 41.1 \\
 \midrule
 GCA-Agg & no & 53.7 & 46.1 & 29.6 & 57.1 & 43.7 & 32.9 \\
  & +R & 55.3 & 46.1 & 35.6 & 58.9 & 45.5 & 40.2 \\
 \bottomrule
 \end{tabular}
-% TAM VIẾT (Chú thích Bảng 2, 3-4 dòng):
-% - Mục 1.2 & 3.4 của PHIEU_DU_KIEN.md: 6 luật gộp trên cùng 5C micro, cùng neo khóa, cùng 1 trần R_a từ Pass 1 của MNG^-.
-% - Ghi rõ: thêm +R tăng All ở cả 6/6 luật (+1.02 đến +2.03 pp D_U; +1.22 đến +2.28 pp Test), trên 6/6 tập D_U và 5/5 tập Test (riêng CUB tăng ~0.06 pp ở AvgLink/SpAvg/GCA).
-% - Ghi rõ cả 2 cách chấm: trên D_U, New theo Hungarian gần như không tăng (-0.46 đến +0.04 pp), trong khi New_kp (giữ ID Known) tăng mạnh (+4.71 đến +7.23 pp D_U; +5.71 đến +8.50 pp Test). Bản tự ước lượng room (Suite 9) ở Bảng S5.
-\caption{\textbf{[TAM VIET: Table 2 caption --- plug-in anchor room gate across 6 merge rules on $D_U$ (24) and inductive Test (20), reporting Macro All, Hungarian New, and Keep-Known $\text{New}_{\text{kp}}$.]}}
+% TODO (Chú thích Bảng 2, 3-4 dòng): PHIEU_DU_KIEN Mục 1.2 & 3.5. Cùng 5C micro, neo khóa và 1 trần R_a từ Pass 1 của MNG^-. Thêm +R tăng All ở 6/6 luật, 6/6 tập D_U và 5/5 tập Test (riêng CUB tăng ~0.06 pp ở AvgLink/Sp-Avg/GCA). Nêu cả 2 cách chấm: D_U Hungarian New gần không đổi (-0.46 đến +0.04) trong khi New_kp tăng +4.7 đến +7.2 pp (+5.7 đến +8.5 Test). Bản tự ước lượng room ở Bảng S7.
+\caption{\textbf{[TODO: Table 2 caption --- plug-in anchor room gate (+R) across 6 merge rules on $D_U$ (24) and inductive Test (20).]}}
 \label{tab:room_plugin}
 \end{table}

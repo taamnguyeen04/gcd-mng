@@ -1,28 +1,30 @@
 \section{Method}
 \label{sec:method}
 
-% TAM VIẾT (Mục 3 --- Method, gợi ý ~1.3--1.5 trang gồm các công thức + Hình 1 + Thuật toán 1 đã dựng sẵn):
-% - Giải thích ký hiệu đầu vào: D_L = {(x_i, y_i)}_{i=1}^{N_L} (K lớp Known), X_U = {x_j}_{j=1}^N (C tổng số lớp), vector chuẩn hóa L2. Khẳng định lúc chạy suy luận không đọc nhãn D_U/Test (và lưu ý ở mục thực nghiệm về việc chọn 4 hằng số trên tập phát triển và chỉnh công thức room hậu nghiệm --- PHIEU_DU_KIEN Mục 1.1).
-% - Bố cục công thức & thuật toán dưới đây đã khóa khớp 100% với mng_v3_core.py (không thu nhỏ công thức bằng \small).
-\noindent\textbf{[TAM VIET --- Mo dau Muc 3 (Problem Setup, 4--6 dong): gioi thieu ky hieu $D_L, X_U, K, C$, dan Hinh~\ref{fig:arch} va Thuat toan~\ref{alg:mng}.]}
+% TODO (Mở đầu Mục 3 --- Problem Setup, 4-6 dòng):
+% - Giới thiệu ký hiệu D_L = {(x_i, y_i)}_{i=1}^{N_L} (K lớp Known), X_U = {x_j}_{j=1}^N (C tổng số lớp), vector chuẩn hóa L2.
+% - Nói rõ lúc chạy suy luận không đọc nhãn D_U/Test (và dẫn Mục 4.1 về việc chọn 4 hằng số trên tập phát triển và chỉnh công thức room hậu nghiệm). Dẫn Hình \ref{fig:arch} và Thuật toán \ref{alg:mng}.
+\noindent\textbf{[TODO --- Section 3 intro (Problem Setup, 4--6 lines): define $D_L, X_U, K, C$, reference Fig.~\ref{fig:arch} and Alg.~\ref{alg:mng}.]}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig1_method_architecture.pdf}
-    % TAM VIẾT (Chú thích Hình 1, 3-4 dòng): mô tả 4 bước (5C micro + K neo -> đồ thị mutual k-NN Jaccard W giữ W_{aa} -> Pass 1 MNG^- ước lượng r_hat và s -> Pass 2 MNG-2p-s với trần R_a và quy tắc quay về MNG^- khi |A_val|<5 -> cắt cây & gán cosin), nhấn mạnh cổng room cắm được cho 6 luật (Bảng 2).
-    \caption{\textbf{[TAM VIET: Figure 1 caption --- overview of MNG-2p-s and the plug-in dispersion-adaptive anchor room gate.]}}
+    % TODO (Chú thích Hình 1, 3-4 dòng + gắn nhãn AI hỗ trợ vẽ hình theo quy định IJCAI):
+    % - Mô tả 4 bước (5C micro + K neo -> đồ thị mutual k-NN Jaccard W giữ W_{aa} -> Pass 1 MNG^- ước lượng r_hat, s -> Pass 2 MNG-2p-s với trần R_a và quy tắc quay về MNG^- khi |A_val|<5 -> cắt cây & gán cosin), nhấn mạnh cổng room cắm được cho 6 luật (Bảng 2).
+    % - Nhắc quy định IJCAI (C2): ghi nhãn ngắn tại chỗ cho phần hình vẽ có hỗ trợ script AI.
+    \caption{\textbf{[TODO: Figure 1 caption --- overview of MNG-2p-s and the plug-in room gate; include in-place AI-assistance note for figure script.]}}
     \label{fig:arch}
 \end{figure*}
 
 \subsection{Micro-Prototypes, Mutual \texorpdfstring{$k$}{k}-NN Graph, and Volume-Normalized Affinity}
 \label{sec:method_graph}
 
-% TAM VIẾT (Mục 3.1, ~10-12 dòng giải thích các công thức (1)-(5) bên dưới):
-% - Khởi tạo M = K + M_U nút trên X_A = [X_L; X_U], với M_U = min(N, 5C) micro-prototype từ greedy cosine k-means và K neo Known từ D_L.
-% - Đồ thị k-NN hai chiều M_mut = A \odot A^\top trọng số Jaccard (3), ma trận kề nút W = Q^\top w Q.
-% - Thể tích vol(a) (4) bao gồm cả liên kết nội bộ W_{aa}, cập nhật cộng dồn vol(a) <- vol(a) + vol(b). NHẮC: KHÔNG nhận W_{aa} là ý tưởng mới (chuẩn hóa cắt Shi & Malik / GANC vốn dùng); chỉ giải thích vai trò tránh trường hợp cạnh đi ra duy nhất có tỷ số bằng 1 và dẫn Bảng \ref{tab:ablation}.
-% - Điểm gộp MNG s(a,b) (5) so với các luật khác trên cùng đồ thị (GANC, GDL, Sparse-AvgLink, GCA-Agg).
-\noindent\textbf{[TAM VIET --- Giai thich Muc 3.1 quanh cac phuong trinh (1)--(5).]}
+% TODO (Mục 3.1, ~10-12 dòng giải thích các công thức (1)-(5) bên dưới):
+% - Khởi tạo M = K + M_U nút trên X_A = [X_L; X_U], M_U = min(N, 5C) micro-prototype từ greedy cosine k-means và K neo Known từ D_L.
+% - Đồ thị k-NN hai chiều M_mut = A \odot A^\top, B = A + I, trọng số Jaccard (3), ma trận kề nút W = Q^\top w Q với ma trận chỉ thị Q \in {0,1}^{(N_L+N) x M}.
+% - Thể tích vol(a) (4) bao gồm W_{aa}, cập nhật cộng dồn vol(a) <- vol(a) + vol(b). NHẮC: KHÔNG nhận W_{aa} là ý tưởng mới (Normalized Cut / GANC vốn dùng); chỉ giải thích vai trò tránh cạnh đi ra duy nhất có tỷ số bằng 1 và dẫn Bảng \ref{tab:ablation}.
+% - Điểm gộp MNG s(a,b) (5) so với các luật khác trên cùng đồ thị (GANC, GDL, Sparse-AvgLink, GCA-Agg; công thức đầy đủ ở Phụ lục).
+\noindent\textbf{[TODO --- Section 3.1 prose explaining Eqs.~(1)--(5).]}
 
 \begin{align}
     k &= \max\!\big(4,\; \mathrm{round}(2.5\sqrt{N/C})\big), \\
@@ -32,7 +34,8 @@
     w_{ij} = \frac{(B B^\top)_{ij}}{2(k+1) - (B B^\top)_{ij}} \quad \text{if } (M_{\mathrm{mut}})_{ij} = 1, \text{ else } 0,
     \label{eq:jaccard}
 \end{equation}
-where $B = A + I$ and $M_{\mathrm{mut}} = A \odot A^\top$ for directed $k$-NN adjacency $A$. With node assignment matrix $Q \in \{0,1\}^{(N_L+N)\times M}$ and $W = Q^\top w Q$,
+% TODO (Tác giả viết lại câu nối giữa Eq. (3) và Eq. (4) định nghĩa B = A + I, M_mut = A \odot A^\top, Q \in {0,1}^{(N_L+N)xM}, W = Q^\top w Q):
+\noindent\textbf{[TODO: Define $B = A + I$, $M_{\mathrm{mut}} = A \odot A^\top$, $Q \in \{0,1\}^{(N_L+N)\times M}$, and $W = Q^\top w Q$.]}
 \begin{equation}
     \mathrm{vol}(a) = \sum_{b=0}^{M-1} W_{ab} = W_{aa} + \sum_{b \neq a} W_{ab},
     \label{eq:vol}
@@ -45,19 +48,15 @@ where $B = A + I$ and $M_{\mathrm{mut}} = A \odot A^\top$ for directed $k$-NN ad
 \subsection{Dispersion-Adaptive Two-Pass Anchor Room Gate}
 \label{sec:method_room}
 
-% TAM VIẾT (Mục 3.2, ~14-18 dòng giải thích rõ ràng các chi tiết phản biện 2 hỏi):
+% TODO (Mục 3.2, ~14-18 dòng giải thích rõ các công thức (6)-(9) và chi tiết kỹ thuật):
 % - Hai ràng buộc khi gộp heap: (1) Anchor Lock cấm gộp a<K với b<K; (2) Anchor Room chặn gộp neo a<K với nút tự do b>=K nếu size(a) + size(b) - n_{L,a} > R_a.
-% - Trình bày rõ cách ước lượng 2 lượt (6)-(8):
-%   + Pass 1 chạy chính thuật toán với R_a = +\infty (cùng cơ chế dự phòng cosin, cắt cây và gán tâm gần nhất như Pass 2) để thu nhãn sơ bộ \hat{y}^{(1)}.
-%   + Tập neo hợp lệ A_val = {a < K : n_{L,a} >= 3}. Nếu |A_val| < 5, trả về luôn phân vùng Pass 1 (MNG^-).
-%   + Ngược lại tính r_a (làm trơn tử số bằng max(..., 0.5)), trung vị \hat{r} = max(0.1, med r_a) KHÔNG kẹp trần trên 10, độ phân tán s = 1.4826 * MAD(log r_a), và trần R_a = \hat{r} n_{L,a} max(1.5, e^{2s}) + 5.
-%   + Giải thích trực giác: khi D_L và D_U đồng dạng (s nhỏ), hệ số gần 1.5 bảo vệ cụm Novel khỏi bị neo Known nuốt; khi hai tập lệch phân bố (s lớn), e^{2s} tự nới trần để không bị trần sai cắt hỏng lớp đầu.
-% - Nêu rõ 3 chi tiết kỹ thuật Phản biện 2 yêu cầu:
-%   (i) Cơ chế dự phòng cosin (fallback) khi heap cạn mà số nhóm tự do >= m_min vẫn > C-K: KHÔNG kiểm tra room R_a, chỉ giữ Anchor Lock.
-%   (ii) Quy tắc cắt cây: cắt tại bước cuối còn >= C-K nhóm tự do hợp lệ (>= m_min); nếu không bước nào đạt C-K thì cắt tại bước cuối có số nhóm tự do hợp lệ lớn nhất.
-%   (iii) Bước gán lại tâm cosin cuối cùng KHÔNG áp trần R_a; kiểm toán tràn room ở Bảng S9 cho thấy chỉ 3.3% neo vượt R_a sau gán lại và độ chính xác tăng +1.53 pp.
-% - Nêu rõ cổng room này là mô-đun độc lập, cắm trực tiếp được vào 6 luật gộp khác nhau (Bảng \ref{tab:room_plugin} & Bảng S5).
-\noindent\textbf{[TAM VIET --- Giai thich Muc 3.2 quanh cac phuong trinh (6)--(8), co che fallback/cat cay/gan lai, va tinh cam them cua cong room.]}
+% - Ước lượng 2 lượt (6)-(9): Pass 1 chạy MNG^- (R_a = +\infty, dùng chung fallback/cắt cây/gán tâm gần nhất như Pass 2) -> \hat{y}^{(1)}. Nếu |A_val| < 5 (A_val = {a<K: n_{L,a}>=3}) trả về luôn Pass 1. Ngược lại tính r_a, \hat{r} không kẹp trần 10, s = 1.4826 MAD(log r_a), R_a = \hat{r} n_{L,a} max(1.5, e^{2s}) + 5.
+% - Giải thích rõ 3 chi tiết Phản biện 2 hỏi:
+%   (i) Dự phòng cosin (fallback) khi heap cạn mà nhóm tự do >= m_min vẫn > C-K: KHÔNG kiểm tra room R_a, chỉ giữ Anchor Lock.
+%   (ii) Cắt cây tại bước cuối có >= C-K nhóm tự do hợp lệ (>= m_min); nếu không đạt thì bước cuối tại cực đại số nhóm tự do.
+%   (iii) Gán lại tâm cosin cuối cùng KHÔNG áp trần R_a; kiểm toán ở Bảng S11 cho thấy chỉ 3.3% neo vượt R_a và All tăng +1.53 pp.
+% - Nhấn mạnh cổng room cắm được vào 6 luật gộp khác nhau (Bảng \ref{tab:room_plugin} & Bảng S7).
+\noindent\textbf{[TODO --- Section 3.2 prose explaining Eqs.~(6)--(9), fallback/cut/reassignment rules, and plug-in room gate.]}
 
 \begin{align}
     A_{\mathrm{val}} &= \{a < K : n_{L,a} \ge 3\}, \quad
@@ -74,20 +73,30 @@ where $B = A + I$ and $M_{\mathrm{mut}} = A \odot A^\top$ for directed $k$-NN ad
     \label{eq:room_s}
 \end{equation}
 
+% TODO (Thuật toán 1 --- tác giả tự viết lại chú thích và lời từng bước 1--9, giữ đúng logic công thức (1)--(9)):
+% - Input: (X_L, Y_L), X_U, K, C; Output: \hat{y}, P.
+% - Bước 1: tính k, m_min (1)-(2); gom min(N, 5C) micro + K neo D_L.
+% - Bước 2: dựng đồ thị W (3) và vol(a) gồm W_{aa} (4).
+% - Bước 3: Pass 1 (MNG^-) với R_a = +\infty (khóa neo, fallback cosin không kiểm room, cắt cây, gán cosin) -> (\hat{y}^{(1)}, P^{(1)}).
+% - Bước 4: tính A_val (6); nếu |A_val| < 5 trả về (\hat{y}^{(1)}, P^{(1)}).
+% - Bước 5: tính \hat{r}, s, R_a (7)-(9).
+% - Bước 6: Pass 2 chạy lại heap merge trên W đã lưu, chặn gộp neo a<K khi size(a)+size(b)-n_{L,a} > R_a.
+% - Bước 7: fallback gộp cặp tâm cosin gần nhất (cấm neo-neo, không kiểm room) khi nhóm tự do >= m_min còn > C-K.
+% - Bước 8: cắt cây tại bước cuối còn >= C-K nhóm tự do hợp lệ (hoặc cực đại); chuẩn hóa L2 tâm P.
+% - Bước 9: trả về \hat{y}_i = argmax_g <x_i, P_g> và P.
 \begin{algorithm}[tb]
-    \caption{Dispersion-Adaptive Two-Pass MNG (\texttt{MNG-2p-s})}
+    \caption{[TODO: Algorithm 1 caption --- Dispersion-Adaptive Two-Pass MNG (\texttt{MNG-2p-s})]}
     \label{alg:mng}
-    \textbf{Input}: $\ell_2$-normed $(X_L, Y_L)$ ($K$ known), $X_U$ ($N$ images), total $C$\\
-    \textbf{Output}: Predictions $\hat{y} \in \{0,\dots,C{-}1\}^N$ and unit centres $P$
+    \textbf{Input}: $(X_L, Y_L)$, $X_U$, $K$, $C$ \quad \textbf{Output}: $\hat{y}$, $P$
     \begin{algorithmic}[1]
-        \STATE Compute $k, m_{\min}$ via Eqs.~(1)--(2); over-cluster $X_U$ into $\min(N, 5C)$ micros; add $K$ labelled anchors from $D_L$
-        \STATE Build mutual $k$-NN Jaccard graph $W$ via Eq.~\eqref{eq:jaccard}; initialize $\mathrm{vol}(a) \leftarrow \sum_b W_{ab}$ (Eq.~\eqref{eq:vol})
-        \STATE \textbf{Pass 1 ($\mathrm{MNG}^-$):} Run heap merge by Eq.~\eqref{eq:ratio} with $R_a{=}+\infty$ (anchor--anchor lock), cosine fallback (no room check), tree cut, and nearest-cosine assignment $\to (\hat{y}^{(1)}, P^{(1)})$
-        \STATE Compute $A_{\mathrm{val}}$ via Eq.~\eqref{eq:ra}; \textbf{if} $|A_{\mathrm{val}}| < 5$ \textbf{then return} $(\hat{y}^{(1)}, P^{(1)})$
-        \STATE Compute $\hat{r}, s, R_a$ via Eqs.~\eqref{eq:rhat}--\eqref{eq:room_s}
-        \STATE \textbf{Pass 2:} Re-run heap merge on cached $W$ blocking anchor merges ($a{<}K$) whenever $\mathrm{size}(a)+\mathrm{size}(b)-n_{L,a} > R_a$
-        \STATE While eligible free groups ($\ge m_{\min}$) $> C{-}K$: merge closest active cosine centres (forbidding $a{<}K, b{<}K$; ignoring $R_a$)
-        \STATE Cut at last step with $\ge C{-}K$ eligible free groups (else last step at max count); compute $\ell_2$-normalized centres $P$
+        \STATE [TODO: Eqs.~(1)--(2), $\min(N,5C)$ micros + $K$ anchors]
+        \STATE [TODO: Build $W$ via Eq.~\eqref{eq:jaccard}; $\mathrm{vol}(a)$ via Eq.~\eqref{eq:vol}]
+        \STATE [TODO: Pass 1 ($\mathrm{MNG}^-$, $R_a{=}+\infty$) $\to (\hat{y}^{(1)}, P^{(1)})$]
+        \STATE [TODO: Eq.~\eqref{eq:ra}; if $|A_{\mathrm{val}}| < 5$ return $(\hat{y}^{(1)}, P^{(1)})$]
+        \STATE [TODO: Compute $\hat{r}, s, R_a$ via Eqs.~\eqref{eq:rhat}--\eqref{eq:room_s}]
+        \STATE [TODO: Pass 2 heap merge on $W$ with room check $R_a$]
+        \STATE [TODO: Cosine fallback while free groups $> C{-}K$ (no room check)]
+        \STATE [TODO: Tree cut at last step with $\ge C{-}K$ free groups; unit centres $P$]
         \STATE \textbf{return} $\hat{y}_i = \arg\max_g \langle x_i, P_g \rangle$ and $P$
     \end{algorithmic}
 \end{algorithm}

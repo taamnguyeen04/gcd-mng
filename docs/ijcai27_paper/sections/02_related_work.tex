@@ -1,16 +1,16 @@
 \section{Related Work}
 \label{sec:related}
 
-% TAM VIẾT (Mục 2 --- Related Work, gợi ý ~0.45--0.55 trang, 3 đoạn ngắn):
-% - Đoạn 1 (Generalized Category Discovery & Long-Tail GCD):
-%   + Nền tảng GCD: Vaze et al. \cite{vaze2022gcd}, SimGCD \cite{wen2023simgcd}, PromptCAL \cite{zhang2023promptcal}, InfoSieve \cite{rastegar2023infosieve}, SelEx \cite{rastegar2024selex}, CiPR \cite{hao2024cipr}, SPTNet \cite{wang2024sptnet}, CMS \cite{choi2024cms}.
-%   + Long-Tail GCD (chủ yếu can thiệp pha huấn luyện): BaCon \cite{bacon2023dagcd}, Li et al. \cite{li2024ltgcd}, LTL \cite{hoang2025ltl}, Zhao & Han \cite{zhao2025ltgcd}, RLCD \cite{liu2025rlcd}. Khác biệt: các phương pháp trên huấn luyện biểu diễn/đầu phân loại, còn MNG là lớp gom cụm hậu xử lý cắm trực tiếp lên đặc trưng của mọi host (hoặc DINO/DINOv2 đóng băng \cite{caron2021dino,oquab2024dinov2}).
-%   + Ước lượng số lớp chưa biết (unknown C): SEE-K \cite{yan2026seek} và các phương pháp ước lượng bậc mô hình; nêu rõ MNG giả sử biết trước C (giới hạn).
-% - Đoạn 2 (Gom cụm đồ thị & phân cấp gần nhất --- BẮT BUỘC đối chiếu đúng bài gốc):
-%   + Normalized Cut \cite{shi2000ncut} & GANC \cite{tabatabaei2011ganc}: lưu ý thể tích đã bao gồm liên kết nội bộ W_{aa} (KHÔNG nhận W_{aa} là ý tưởng mới của bài này!). GANC tối đa hóa Delta-NAssoc, còn MNG dùng tỷ số W_{ab}/min(vol(a), vol(b)).
-%   + Graph Degree Linkage (GDL) \cite{zhang2012gdl}: đồ thị k-NN có hướng, triệt liên kết một chiều bằng tích W_{ab}W_{ba}/(|a||b|) mà không dùng W_{aa}.
-%   + FINCH \cite{sarfraz2019finch}: phân cấp láng giềng 1-NN không tham số; Ward \cite{ward1963hierarchical} & Cap-Ward (giảm phạt cỡ cụm chứ không chặn trần cứng N/C).
-%   + GCA \cite{otholt2024gca}: sửa lỗi bản cũ! GCA gốc CÓ HUẤN LUYỆN (phân cụm mịn kiểu SCAN rồi học đầu gộp cụm trên ViT), dùng tổng số cạnh thô cộng ràng buộc nhãn Known, và chỉ đánh giá trên benchmark cân bằng. Trong bài ta đánh giá phép gộp đồ thị kiểu GCA (GCA-Agg) trên cùng đặc trưng và cùng 5C micro-prototype.
-% - Đoạn 3 (Tách biệt vị trí của bài): MNG tách rõ hai thành phần (khung gộp 5C + đồ thị thưa và cổng room hai lượt thích nghi độ phân tán) và kiểm chứng độc lập tác động của cổng room trên cả 6 luật gộp.
-\noindent\textbf{[TAM VIET --- Section 2 (Related Work, $\sim 0.5$ trang): xem gach dau dong va cac khoa trich dan trong \texttt{sections/02\_related\_work.tex}.]}
-\nocite{zhang2023promptcal,rastegar2023infosieve,rastegar2024selex,hao2024cipr,wang2024sptnet,choi2024cms,li2024ltgcd,hoang2025ltl,zhao2025ltgcd,caron2021dino,oquab2024dinov2,shi2000ncut,tabatabaei2011ganc,zhang2012gdl,sarfraz2019finch,ward1963hierarchical,otholt2024gca,yan2026seek,kuhn1955hungarian}
+% TODO (Mục 2 --- Related Work, gợi ý ~0.45--0.55 trang, 3 đoạn ngắn):
+% - Đoạn 1 (GCD & Long-Tail GCD):
+%   + Nền tảng GCD: \cite{vaze2022gcd,wen2023simgcd,zhang2023promptcal,rastegar2023infosieve,rastegar2024selex,hao2024cipr,wang2024sptnet,choi2024cms}.
+%   + Long-Tail GCD (chủ yếu pha huấn luyện): \cite{bacon2023dagcd,li2024ltgcd,hoang2025ltl,zhao2025ltgcd,liu2025rlcd}. Khác biệt: MNG là lớp hậu xử lý cắm trực tiếp lên đặc trưng của mọi host hoặc DINO/DINOv2 đóng băng \cite{caron2021dino,oquab2024dinov2}.
+%   + Ước lượng số lớp chưa biết: SEE-K \cite{yan2026seek}; nêu rõ MNG giả sử biết trước C (giới hạn).
+% - Đoạn 2 (Gom cụm đồ thị & phân cấp gần nhất):
+%   + Normalized Cut \cite{shi2000ncut} & GANC \cite{tabatabaei2012ganc} (Pattern Recognition 2012, vol. 45, no. 2, pp. 831-843): thể tích vốn đã gồm liên kết nội bộ W_{aa} (KHÔNG nhận W_{aa} là ý tưởng mới!). GANC tối đa hóa Delta-NAssoc, còn MNG dùng W_{ab}/min(vol(a), vol(b)).
+%   + Graph Degree Linkage (GDL) \cite{zhang2012gdl}: đồ thị k-NN có hướng, triệt liên kết một chiều bằng W_{ab}W_{ba}/(|a||b|) mà không dùng W_{aa}.
+%   + FINCH \cite{sarfraz2019finch}; Ward \cite{ward1963hierarchical} & Cap-Ward (giảm phạt cỡ cụm chứ không chặn trần cứng N/C; công thức đầy đủ ở Phụ lục).
+%   + GCA \cite{otholt2024gca}: GCA gốc CÓ HUẤN LUYỆN (phân cụm mịn kiểu SCAN rồi học đầu gộp cụm trên ViT), dùng số cạnh thô + nhãn Known, và chỉ thử trên dữ liệu cân bằng. Trong bài ta đánh giá phép gộp kiểu GCA (GCA-Agg) trên cùng 5C micro.
+% - Đoạn 3 (Vị trí của bài): tách rõ hai phần (khung gộp 5C + đồ thị thưa và cổng room hai lượt thích nghi độ phân tán) và kiểm chứng độc lập trên cả 6 luật gộp.
+\noindent\textbf{[TODO --- Section 2 (Related Work, $\sim 0.5$ page): see bullet checklist and citation keys in \texttt{sections/02\_related\_work.tex}.]}
+\nocite{zhang2023promptcal,rastegar2023infosieve,rastegar2024selex,hao2024cipr,wang2024sptnet,choi2024cms,li2024ltgcd,hoang2025ltl,zhao2025ltgcd,caron2021dino,oquab2024dinov2,shi2000ncut,tabatabaei2012ganc,zhang2012gdl,sarfraz2019finch,ward1963hierarchical,otholt2024gca,yan2026seek,kuhn1955hungarian}

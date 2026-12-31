@@ -4,71 +4,82 @@
 \subsection{Experimental Setup and Evaluation Protocol}
 \label{sec:exp_setup}
 
-% TAM VIẾT (Mục 4.1 --- Setup, gợi ý ~0.45 trang):
-% - 6 benchmark: IN100-LT (IR 100, C=100), C100-LT (IR 100, C=100), Herbarium 19 (C=683, tự nhiên dài đuôi, không có Test riêng), Cars / Aircraft / CUB (IR 10, tinh tế).
-% - 4 host (BaCon, SimGCD, SelEx, RLCD) trên 2 backbone (DINOv2 chính; DINO ViT-B/16 ở Bảng \ref{tab:dino_trans}); ghi rõ BaCon trên Cars/Air/CUB dùng 5 seed train, 21 hàng còn lại dùng 3 seed train (tổng 78 lượt train cho 24 hàng D_U & 20 hàng Test quy nạp; mỗi lượt trung bình 3 seed gom cụm).
-% - Ghi rõ giao thức đánh giá:
-%   + Strictly inductive Test: mọi phương pháp đều khớp 100% trên D_U rồi gán cosin gần nhất sang Test.
-%   + Hai cách chấm: Hungarian (All, Old, New) và Keep-Known (All_kp, Old_kp, New_kp, cố định ID 0..K-1; n/a cho k-means, CW-2C, CW-5C, FINCH). Báo cả Macro (theo lớp) và Micro (theo ảnh, Bảng \ref{tab:herb200} & S4).
-%   + SelEx HEAD là n/a vì không có đầu phân loại tuyến tính (file đặc trưng lưu logits toàn 0); trung bình HEAD tính trên 18 hàng D_U / 15 hàng Test.
-% - 12 baseline (chia rõ Nhóm A không room ở Bảng \ref{tab:main_du_test} vs nhóm cắm room ở Bảng \ref{tab:room_plugin} & S1/S2). Ghi chú ngắn gọn cách định nghĩa Cap-Ward, AvgLink-5C, Sparse-AvgLink-5C, GDL-5C, GCA-Agg-5C, GANC-5C.
-% - Trung thực về chọn siêu tham số (PHIEU_DU_KIEN Mục 1.1 & 3.6): 4 hằng số gốc chọn trên 7 lượt phát triển (4 hàng DEV_SET), công thức room e^{2s} chỉnh sau khi xem lỗi E3 & 18x; lưu ý p-value Wilcoxon trên 24/20 hàng không độc lập tuyệt đối nên luôn đọc kèm kết quả theo từng tập (6/6 D_U, 5/5 Test).
-\noindent\textbf{[TAM VIET --- Section 4.1 (Setup \& Protocol, $\sim 0.45$ trang): xem gach dau dong trong \texttt{sections/04\_experiments.tex} \& \texttt{PHIEU\_DU\_KIEN.md}.]}
+% TODO (Mục 4.1 --- Setup, gợi ý ~0.45--0.50 trang):
+% - 6 benchmark (PHIEU_DU_KIEN Mục 0.1 & Bảng S13 --- số thật đo từ D_L + D_U):
+%   + IN100-LT: K=50, C=100, max 1280, min 6, IR thật = 213.3 (không viết IR 100!).
+%   + C100-LT: K=80, C=100, max 450, min 4, tên thường gọi IR 100 (IR thật = 112.5).
+%   + Herbarium 19: K=341, C=683, max 646, min 14, IR thật = 46.1 (dài đuôi tự nhiên, không có Test tách riêng).
+%   + Cars (K=98, C=196, 40/4, IR 10.0), Aircraft (K=50, C=100, 66/7, IR 9.4), CUB (K=100, C=200, 29/3, IR 9.7).
+% - 4 host (BaCon, SimGCD, SelEx, RLCD) trên 2 backbone (DINOv2 chính; DINO ViT-B/16 ở Bảng \ref{tab:dino_trans}).
+%   + Nói rõ số epoch không đồng đều (Bảng S13): BaCon/SimGCD/RLCD 100e; SelEx 20e (IN100, C100) hoặc 50e (Cars, Air, CUB, Herb). Riêng Herbarium trong Bảng 1: BaCon/SimGCD/SelEx 50e, RLCD 200e (bản 200e của BaCon & SimGCD ở Bảng \ref{tab:herb200}).
+%   + Số seed: BaCon trên Cars/Air/CUB có 5 seed train; 21 hàng còn lại 3 seed train (tổng 78 lượt train D_U, 66 lượt Test; mỗi lượt trung bình 3 seed gom cụm). Lưu ý rlcd_cars seed 0 có mất ổn định loss sớm (vẫn giữ nguyên, xem Bảng S14).
+% - Giao thức đánh giá & quy ước tên:
+%   + Tên trơn (AvgLink, Sparse-AvgLink, GDL, GCA-Agg, GANC) = KHÔNG room; gắn thêm +R = CÓ room R_a của MNG-2p-s.
+%   + Strictly inductive Test: mọi phương pháp khớp 100% trên D_U rồi gán cosin gần nhất sang Test.
+%   + Hai cách chấm: Hungarian (All, Old, New) và Keep-Known (All_kp, Old_kp, New_kp; n/a cho k-means, CW-2C, CW-5C, FINCH). Báo cả Macro và Micro.
+%   + SelEx HEAD = n/a (không có đầu phân loại tuyến tính, file đặc trưng lưu logits toàn 0); trung bình HEAD tính trên 18 hàng D_U / 15 hàng Test.
+% - Trung thực về siêu tham số & thống kê: 4 hằng số gốc chọn trên 7 lượt phát triển (4 hàng dev = BaCon trên C100/Cars/Air/CUB), công thức room e^{2s} chỉnh hậu nghiệm sau khi xem kết quả quét IR & 17.5x; lưu ý p-value Wilcoxon trên 24/20 hàng không độc lập tuyệt đối nên luôn đọc kèm kết quả theo từng tập (6/6 D_U, 5/5 Test).
+% - Nhắc quy định IJCAI (C2): gắn nhãn tại chỗ cho phần mã đánh giá/phân tích thống kê có AI hỗ trợ (kèm dẫn mục Use of AI và Phụ lục).
+\noindent\textbf{[TODO --- Section 4.1 (Setup, Protocol \& in-place AI-assistance disclosure for evaluation/analysis scripts, $\sim 0.45$ page): see \texttt{sections/04\_experiments.tex} and \texttt{PHIEU\_DU\_KIEN.md}.]}
 
 \input{tables/tab1_main_du_test}
 
 \subsection{Main Comparison Across Six Benchmarks and Four Hosts}
 \label{sec:exp_main}
 
-% TAM VIẾT (Mục 4.2 --- Kết quả chính Bảng 1 & Bảng 2, gợi ý ~0.65 trang):
+% TODO (Mục 4.2 --- Kết quả chính Bảng 1, gợi ý ~0.65 trang):
 % - Dữ kiện Bảng \ref{tab:main_du_test} (PHIEU_DU_KIEN Mục 1.3 & 1.4):
-%   + So với 11 baseline không room (Nhóm A): MNG-2p-s thắng 18/24 D_U (+1.11 pp, held-out 14/20) và 16/20 Test quy nạp (+1.41 pp, held-out 13/16). So với đầu phân loại HEAD của host: thắng 18/18 D_U (+11.36 pp) và 15/15 Test (+8.99 pp); theo ảnh thắng 16/18 D_U (+6.87 pp; thua Air SimGCD -0.5 và Herb RLCD -6.5) và 15/15 Test (+8.97 pp).
-%   + Hạng trung bình trên 13 phương pháp (Bảng S1/S2): MNG-2p-s đứng #1 (1.71 D_U; 1.45 Test; 1.40 Micro Test; 1.29/9 & 1.20/9 Keep-Known).
-%   + So với đủ 12 baseline (kể cả đã gắn room R_a): thắng từng baseline với p_Holm <= 0.0164 D_U và <= 0.00059 Test; vs GANC-5C: 17/24 (+0.51 pp D_U, held-out 14/20 +0.47) và 17/20 (+0.53 pp Test, held-out 14/16 +0.59). So với max 12 baseline từng hàng: 13/24 (+0.09) D_U và 14/20 (+0.33) Test.
-% - PHẢI NÓI THẲNG ngay tại đây (PHIEU_DU_KIEN Mục 3.1, 3.2, 3.5):
-%   + GANC-noR là đối thủ mạnh nhất của Nhóm A ở 19/24 hàng D_U; 12/24 hàng chênh tuyệt đối < 1 pp; khi bỏ room thì MNG^- và GANC-noR gần hòa trên D_U thường (57.68 vs 57.58, p=0.46), và GANC-5C nhỉnh nhẹ trên CUB (-0.12) & Herb (-0.42).
-%   + Theo ảnh (Micro All, Bảng S4): MNG-2p-s trung bình cao nhất (63.54) nhưng chỉ đứng đầu 9/24 hàng; GCA-Agg+R hơn 5.3 pp trên IN100 BaCon (gần ngang Macro 75.8 vs 76.8 và cao hơn Few/uFew) và 8.3 pp trên IN100 SelEx.
-%   + Nếu đưa AvgLink-5C-50 (dùng tiên nghiệm 50/50) vào Nhóm A thì MNG-2p-s chỉ thắng 13/24 (+0.20) và 12/20 (+0.55); nhưng khi so cùng kiểu room (Bảng S6), MNG thắng AvgLink-5C 22--23/24 (+3.34 đến +4.21 pp) và 18--19/20 (+2.94 đến +3.76 pp).
-\noindent\textbf{[TAM VIET --- Section 4.2 (Main Results, $\sim 0.65$ trang): phan tich Bang~\ref{tab:main_du_test}, dan Bang S1--S4 \& S6, kem day du diem "Phai noi thang".]}
+%   + So với 11 baseline không room (Nhóm A): MNG-2p-s thắng 18/24 D_U (+1.11 pp, held-out 14/20) và 16/20 Test quy nạp (+1.41 pp, held-out 13/16). Ở mức từng lượt train (Bảng S14): thắng GANC không room 64/78 lượt D_U (+1.48 +- 1.92) và 62/66 lượt Test (+1.65 +- 1.85).
+%   + So với HEAD của host (18/15 hàng thật): thắng 18/18 D_U (+11.36 pp) và 15/15 Test (+8.99 pp); theo ảnh thắng 16/18 D_U (+6.87 pp; thua Air SimGCD -0.5 và Herb RLCD -6.5) và 15/15 Test (+8.97 pp).
+%   + Hạng trung bình trên 13 phương pháp (Bảng S2 & S4): MNG-2p-s đứng #1 (1.71 D_U; 1.45 Test; 1.40 Micro Test; 1.29/9 & 1.20/9 Keep-Known ở Bảng S5).
+%   + So với bản có room +R: thắng GANC+R 17/24 (+0.51 pp D_U, 55/78 lượt; held-out 14/20 +0.47) và 17/20 (+0.53 pp Test, 47/66 lượt; held-out 14/16 +0.59). So với max 12 baseline từng hàng: 13/24 (+0.09) D_U và 14/20 (+0.33) Test.
+% - PHẢI NÓI THẲNG (PHIEU_DU_KIEN Mục 3.1, 3.2, 3.6):
+%   + GANC (không room) là baseline mạnh nhất Nhóm A ở 19/24 hàng D_U; 12/24 hàng chênh tuyệt đối < 1 pp; khi bỏ room thì MNG^- và GANC hòa nhau trên D_U thường (57.68 vs 57.58, p=0.46), và GANC+R nhỉnh nhẹ trên CUB (-0.12) & Herb (-0.42).
+%   + Theo ảnh (Micro All, Bảng S6): MNG-2p-s trung bình cao nhất (63.54) nhưng chỉ đứng đầu 9/24 hàng; GCA-Agg+R cao hơn 5.3 pp trên IN100 BaCon (gần ngang Macro 75.8 vs 76.8 và cao hơn Few/uFew) & 8.3 pp trên IN100 SelEx (nguyên nhân chưa được kiểm chứng).
+%   + Nếu đưa AvgLink (50/50) vào Nhóm A thì MNG-2p-s chỉ thắng 13/24 (+0.20) và 12/20 (+0.55); nhưng khi so cùng kiểu room (Bảng S8), MNG thắng AvgLink 22--23/24 (+3.34 đến +4.21 pp) và 18--19/20 (+2.94 đến +3.76 pp).
+\noindent\textbf{[TODO --- Section 4.2 (Main Results, $\sim 0.65$ page): analyze Table~\ref{tab:main_du_test}, Tables S1--S6, S8, S14, with all candid caveats.]}
 
 \input{tables/tab2_room_plugin}
 
 \subsection{Plug-In Room Gate Across Six Merge Rules}
 \label{sec:exp_plugin}
 
-% TAM VIẾT (Mục 4.3 --- Đóng góp 1: Bảng 2, gợi ý ~0.45 trang):
-% - Dữ kiện Bảng \ref{tab:room_plugin} (PHIEU_DU_KIEN Mục 1.2 & 3.4):
-%   + Cắm cùng trần R_a (từ Pass 1 của MNG^-) giúp cả 6/6 luật gộp tăng All: +1.02 đến +2.03 pp D_U (21--24/24 hàng, 6/6 tập) và +1.22 đến +2.28 pp Test quy nạp (18--20/20 hàng, 5/5 tập). Lưu ý trên CUB mức tăng của AvgLink, Sp-Avg và GCA-Agg chỉ ~0.06 pp.
-%   + Báo cả 2 cách chấm (PHIEU_DU_KIEN Mục 3.4): trên D_U, New Hungarian hầu như không tăng (-0.46 đến +0.04 pp; riêng MNG 51.88 -> 51.74, tăng chủ yếu ở Old +2.74 pp), trong khi New_kp (Keep-Known) tăng mạnh ở cả 6 luật (+4.71 đến +7.23 pp D_U; +5.71 đến +8.50 pp Test).
-%   + Dẫn kiểm chứng tự ước lượng (Bảng S5): cả 5 luật tự tính room từ Pass 1 của chính nó đều tăng mạnh, không luật nào vượt MNG-2p-s, và SharedR còn nhỉnh nhẹ hơn SelfR (+0.03 đến +0.39 pp).
-%   + Dẫn kiểm toán tràn room (Bảng S9): gán lại cosin đổi 7.04% nhãn, tăng All +1.53 pp, giữ nhiễm Known 29.9% -> 30.2%, chỉ 3.3% neo vượt R_a.
-\noindent\textbf{[TAM VIET --- Section 4.3 (Plug-In Room Gate, $\sim 0.45$ trang): phan tich Bang~\ref{tab:room_plugin}, dan Bang S5 \& S9.]}
+% TODO (Mục 4.3 --- Đóng góp 1: Bảng 2, gợi ý ~0.45 trang):
+% - Dữ kiện Bảng \ref{tab:room_plugin} (PHIEU_DU_KIEN Mục 1.2 & 3.5):
+%   + Cắm chung trần R_a (từ Pass 1 của MNG^-) giúp cả 6/6 luật tăng All: +1.02 đến +2.03 pp D_U (21--24/24 hàng, 6/6 tập) và +1.22 đến +2.28 pp Test (18--20/20 hàng, 5/5 tập). Riêng CUB: mức tăng của AvgLink, Sparse-AvgLink, GCA-Agg chỉ ~0.06 pp.
+%   + Báo cả 2 cách chấm: trên D_U, New Hungarian hầu như không tăng (-0.46 đến +0.04 pp; riêng MNG 51.88 -> 51.74, tăng chủ yếu ở Old +2.74 pp), trong khi New_kp (Keep-Known) tăng mạnh ở cả 6 luật (+4.71 đến +7.23 pp D_U; +5.71 đến +8.50 pp Test).
+%   + Dẫn kiểm chứng tự ước lượng (Bảng S7): cả 5 luật tự tính room từ Pass 1 của chính nó đều tăng mạnh, không luật nào vượt MNG-2p-s, và SharedR còn nhỉnh nhẹ hơn SelfR (+0.03 đến +0.39 pp).
+%   + Dẫn kiểm toán tràn room (Bảng S11): gán lại cosin đổi 7.04% nhãn, tăng All +1.53 pp, giữ nhiễm Known 29.9% -> 30.2%, chỉ 3.3% neo vượt R_a.
+\noindent\textbf{[TODO --- Section 4.3 (Plug-In Room Gate, $\sim 0.45$ page): analyze Table~\ref{tab:room_plugin}, Tables S7 \& S11.]}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig2_ir_and_ratio_stress.pdf}
-    % TAM VIẾT (Chú thích Hình 2, 3-4 dòng): (a) quét lệch hình dạng IR=1..200 (trung bình 4 tổ hợp, D_L cân bằng / D_U lệch): MNG-2p-s tránh sụp đổ của bản 1.5x (-7.33 pp) và thắng GANC 16/16 ô IR>=10 (+4.0 pp), nhưng ở IR 100/200 thì AvgLink-5C-s nhỉnh hơn (74.3/72.8 vs 74.1/72.5). (b) quét tỷ lệ nhãn thật r=0.33..17.6 (trục log, trung bình 4 cấu hình đủ 9 mốc): MNG-2p-s ổn định qua 17.6x trong khi 50/50 gãy tại 2x và bản 1.5x bị clip 10 gãy tại 17.6x. Từng tổ hợp riêng và CUB (7.4x, 10.2x) ở Hình S1.
-    \caption{\textbf{[TAM VIET: Figure 2 caption --- (a) controlled imbalance sweep ($\mathrm{IR}=1$--$200$, mean of 4 pools) and (b) split-ratio stress test ($r=0.33$--$17.6$ on log scale, mean of 4 settings).]}}
+    % TODO (Chú thích Hình 2, 3-4 dòng + gắn nhãn AI hỗ trợ vẽ hình theo C2):
+    % - (a) Quét lệch hình dạng IR=1..200 (trung bình 4 tổ hợp, D_L cân bằng / D_U lệch): từ IR>=10 trở lên MNG-2p-s và MNG^- gần trùng nhau (79.57/79.66, 75.70/75.58, 74.07/74.10, 72.45/72.66); phần hơn GANC+R (+4.0 pp, 16/16 ô) đến từ LUẬT GỘP, còn room chỉ mở ra để tránh sụp đổ của MNG-2p (-7.33 pp). Ở IR 100/200 thì AvgLink+R nhỉnh hơn (74.3/72.8 vs 74.1/72.5).
+    % - (b) Quét tỷ lệ nhãn thật r=0.33..17.5 (trục log, trung bình 4 cấu hình đủ 9 mốc): MNG-2p-s ổn định qua 17.5x trong khi MNG (50/50) gãy tại 2x và MNG-2p (clip 10) gãy tại 17.5x. Từng tổ hợp riêng và CUB (7.4x, 10.2x) ở Hình S1.
+    \caption{\textbf{[TODO: Figure 2 caption --- (a) IR sweep ($1$--$200$) and (b) split-ratio stress ($r=0.33$--$17.5$); include in-place AI-assistance note for plotting script.]}}
     \label{fig:stress}
 \end{figure*}
 
 \subsection{Imbalance Mismatch, Split-Ratio Stress, DINO, Herbarium 200ep, and Ablations}
 \label{sec:exp_stress_ablation}
 
-% TAM VIẾT (Mục 4.4 --- Hình 2 + Bảng 3, 4, 5, gợi ý ~0.85 trang, 4 đoạn ngắn):
-% - Đoạn 1 (Hình \ref{fig:stress}: lệch phân bố IR & tỷ lệ nhãn; PHIEU_DU_KIEN Mục 1.8, 3.7, 3.11, 3.12):
-%   + Hình 2(a) IR>=10: MNG-2p-s cứu sụp đổ của bản 1.5x (0/16 -7.33 -> 9/16 -0.05 so với max 7 baseline), thắng GANC-5C 16/16 ô (+4.00 pp), hơn AvgLink-5C-s ở IR 1/10/50 nhưng thua nhẹ ở IR 100/200 (74.1/72.5 vs 74.3/72.8; riêng IN100 frozen IR>=50 thua AvgLink-5C-s 4.3--6.3 pp). Nói thẳng: ở chế độ này room tự mở ra nên MNG-2p-s gần bằng MNG^- (-0.05 pp).
-%   + Hình 2(b) tỷ lệ 0.33..17.6x: MNG-2p-s tránh gãy tại 17.3--17.8x (+4.8 đến +16.9 pp so với bản clip 10). Thêm 1 câu về CUB (Hình S1): tỷ lệ thật 7.4x và 10.2x (n_val=0 kích hoạt fallback về MNG^- đạt 65.1 vs 50/50 58.8), nhưng GANC-5C nhỉnh hơn MNG-2p-s ở cả hai mức (65.0 vs 64.7; 66.0 vs 65.1).
-% - Đoạn 2 (Bảng \ref{tab:dino_trans}: DINO ViT-B/16; PHIEU_DU_KIEN Mục 1.9, 3.7, 3.9):
-%   + Dùng MNG-2p-s mặc định (không cờ balanced). Trên Test_trans, MNG-2p-s đứng đầu 4/6 hàng; nói thẳng ở IN100 BaCon 100e thì GANC (80.4) & CW2 (80.4) nhỉnh hơn (80.3), ở 200e thì CW2 (82.0) > 2p-s (81.5), và room gần như không tác động (-0.12 đến +0.42 pp vs MNG^-).
-%   + Một câu tóm tắt Test quy nạp DINO (Bảng S7): vượt rõ ở IN100 BaCon 100e (77.2 vs 75.8), hòa trong phạm vi SD ở IN100 RLCD (65.87 vs GANC 65.86) và C100 BaCon 100e (59.86 vs SpAvg 59.76), thua nhẹ ở C100 RLCD (53.3 vs GDL 53.9) và IN100 BaCon 200e (75.7 vs SpAvg 75.9).
-% - Đoạn 3 (Bảng \ref{tab:herb200}: Herbarium 200ep & DINOv2 đóng băng Bảng S8; PHIEU_DU_KIEN Mục 1.9, 3.3, 3.8):
-%   + Herbarium 200ep Micro: BaCon + MNG-2p-s đạt 59.2% (hơn GANC +4.5 pp, ngang CiPR 59.2, vượt SimGCD 58.7, dưới RLCD công bố 60.2). Nói thẳng trên RLCD 200e tái lập: MNG-2p-s chỉ 50.7% Micro, thua HEAD (57.2) và FINCH (56.1).
-%   + DINOv2 đóng băng (Bảng S8, 6 tập, 1 lượt/tập): MNG-2p-s trung bình cao nhất 52.08% (MNG^- hơn GANC-noR +2.28 pp), nhưng trên IN100 đóng băng AvgLink-5C-s (84.9) & GDL (83.7) cao hơn MNG (82.7), và trên C100 đóng băng GDL (74.4) > MNG (73.3).
-% - Đoạn 4 (Bảng \ref{tab:ablation}: Ablation thống nhất & Thời gian Bảng S10; PHIEU_DU_KIEN Mục 1.7, 1.9, 3.5):
-%   + Nêu rõ đóng góp từng thành phần dưới 1 giao thức duy nhất MNG-2p-s (bỏ W_{aa}: -7.12 High-IR / -5.09 FG trên D_U; bỏ Anchors&Room: -6.61 / -4.49; bỏ VolRatio: -5.50 / -4.32; bỏ MultiProto: -3.35 / -2.73; bỏ Room: -2.13 / -0.60; bỏ Jaccard: -0.42 / -0.35). Nói thẳng room 50/50 và 2p không s cao hơn +0.5..+1.2 pp trên phân bố chuẩn nhưng gãy khi lệch phân bố (Hình \ref{fig:stress}).
-%   + Thời gian chạy (Bảng S10): 0.95 s (CUB) đến 12.19 s (Herbarium 19, 367 MB RAM / 1.18 GB VRAM), chậm hơn SSKM/CW-5C/AvgLink nhưng ngang GANC và nhanh hơn GDL.
-\noindent\textbf{[TAM VIET --- Section 4.4 (Stress Tests, DINO, Herbarium 200ep, Ablation \& Runtime, $\sim 0.85$ trang): phan tich Hinh~\ref{fig:stress} va Bang~\ref{tab:dino_trans}--\ref{tab:herb200}.]}
+% TODO (Mục 4.4 --- Hình 2 + Bảng 3, 4, 5, gợi ý ~0.85 trang, 4 đoạn ngắn):
+% - Đoạn 1 (Hình \ref{fig:stress}; PHIEU_DU_KIEN Mục 1.7, 3.8, 3.11):
+%   + Hình 2(a): KHÔNG viết room giúp tăng điểm khi lệch mạnh! Từ IR>=10 trở lên MNG-2p-s gần trùng MNG^- (-0.05 pp); phần hơn GANC+R (16/16 ô, +4.00 pp) là của luật gộp, còn room chỉ tự mở để không phá hỏng như MNG-2p (0/16, -7.33 pp). Nói thẳng: ở IR 100/200 trung bình 4 tổ hợp, AvgLink+R nhỉnh hơn (74.3/72.8 vs 74.1/72.5), và trên IN100 đóng băng IR>=50 thua AvgLink+R 4.3--6.3 pp.
+%   + Hình 2(b): MNG-2p-s tránh sụp đổ tại 17.5x (+4.8 đến +16.9 pp so với MNG-2p). Một câu về CUB (Hình S1): tỷ lệ thật 7.4x và 10.2x (n_val=0 kích hoạt fallback về MNG^- đạt 65.1 vs 50/50 58.8), nhưng GANC+R nhỉnh hơn MNG-2p-s ở cả hai mức (65.0 vs 64.7; 66.0 vs 65.1).
+% - Đoạn 2 (Bảng \ref{tab:dino_trans}: DINO ViT-B/16; PHIEU_DU_KIEN Mục 1.8 & 3.4):
+%   + Mặc định MNG-2p-s (không cờ balanced). Nói thẳng: trên 6 hàng Test_trans room gần như không tác động (-0.12 đến +0.42 pp vs MNG^-); MNG-2p-s đứng đầu 4/6 hàng, còn trên IN100 BaCon 100e thì GANC+R (80.4) & CW-2C (80.4) > 2p-s (80.3), trên 200e thì CW-2C (81.9, gốc 81.9467) > 2p-s (81.5).
+%   + So với số đã công bố: trên IN100 cả BaCon-S (83.7) và LTL (88.4) đều cao hơn số tốt nhất của ta (81.5); trên C100 ta (69.4) hơn BaCon-S (67.2) nhưng thua LTL (74.4).
+%   + Một câu Test quy nạp DINO (Bảng S9): vượt rõ ở IN100 BaCon 100e (77.2 vs 75.8), hòa trong SD ở IN100 RLCD (65.87 vs GANC+R 65.86) và C100 BaCon 100e (59.86 vs Sparse-AvgLink+R 59.76), thua nhẹ ở C100 RLCD (53.3 vs GDL+R 53.9) và IN100 BaCon 200e (75.7 vs Sparse-AvgLink+R 75.9).
+% - Đoạn 3 (Bảng \ref{tab:herb200}: Herbarium 200ep & DINOv2 đóng băng Bảng S10; PHIEU_DU_KIEN Mục 1.8, 3.3, 3.9):
+%   + Herbarium 200ep Micro: Nói thẳng MNG-2p-s CHỈ hơn HEAD trên BaCon (59.2 vs 47.1; hơn GANC+R +4.5 pp; ngang CiPR 59.2, dưới RLCD công bố 60.2). Trên SimGCD thua HEAD 2.6 pp (55.3 vs 57.9), trên RLCD thua HEAD 6.5 pp (50.7 vs 57.2) và thua FINCH (56.1).
+%   + DINOv2 đóng băng (Bảng S10, 6 tập, 1 lượt/tập): MNG-2p-s trung bình cao nhất 52.08% (MNG^- hơn GANC +2.28 pp), nhưng trên IN100 đóng băng AvgLink+R (84.9) & GDL+R (83.7) > MNG-2p-s (82.7), và trên C100 đóng băng GDL+R (74.4) > 2p-s (73.3).
+% - Đoạn 4 (Bảng \ref{tab:ablation}: Ablation thống nhất & Thời gian Bảng S12; PHIEU_DU_KIEN Mục 1.6, 1.8, 3.6):
+%   + Đóng góp từng thành phần dưới giao thức duy nhất MNG-2p-s (bỏ W_{aa}: -7.12 High-IR / -5.09 FG trên D_U; bỏ Anchors&Room: -6.61 / -4.49; bỏ VolRatio: -5.50 / -4.32; bỏ MultiProto: -3.35 / -2.73; bỏ Room: -2.13 / -0.60; bỏ Jaccard: -0.42 / -0.35). Dẫn độ nhạy & \hat{C}/C ở Bảng S15--S16 và Hình S3--S4.
+%   + Thời gian (Bảng S12): 0.95 s (CUB) đến 12.19 s (Herbarium 19, 367 MB RAM / 1.18 GB VRAM); chậm hơn SSKM/CW-5C/AvgLink+R nhưng ngang GANC+R và nhanh hơn GDL+R.
+\noindent\textbf{[TODO --- Section 4.4 (Stress Tests, DINO, Herbarium 200ep, Ablation \& Runtime, $\sim 0.85$ page): analyze Fig.~\ref{fig:stress} and Tables~\ref{tab:dino_trans}--\ref{tab:herb200}.]}
 
 \input{tables/tab3_dino_trans}
 \input{tables/tab4_ablation}

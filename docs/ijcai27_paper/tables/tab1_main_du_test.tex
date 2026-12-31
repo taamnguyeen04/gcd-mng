@@ -1,11 +1,11 @@
-% Auto-generated from suite1_main_98runs.csv + suite6_room_plugin.csv by generate_ijcai_tables.py
+% Auto-generated from suite1_main_98runs.csv + suite6_room_plugin.csv
 \begin{table*}[t]
 \centering
 \small
 \setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{llrrrrrrrr|rr||lrrr}
+\begin{tabular}{llrrrrrrrrrrlrrr}
 \toprule
- & & \multicolumn{10}{c||}{$D_U$ (Class-average All \%, 24 settings)} & \multicolumn{4}{c}{Inductive Test (All \%, 20 settings)} \\
+ & & \multicolumn{10}{c}{$D_U$ (Class-average All \%, 24 settings)} & \multicolumn{4}{c}{Inductive Test (All \%, 20 settings)} \\
 \cmidrule(lr){3-12}\cmidrule(lr){13-16}
 Set & Host & HEAD & $k$-m & SSKM & CW5 & Avg & GDL & GCA & GANC & MNG$^-$ & MNG-2p-s & Best-11 & GANC & MNG$^-$ & MNG-2p-s \\
 \midrule
@@ -40,14 +40,13 @@ CUB & BaCon & 36.1 & 57.9 & 55.6 & 61.2 & 56.0 & 57.5 & 56.2 & 65.2 & 65.1 & \te
  & RLCD & 57.6 & 61.4 & 60.8 & \textbf{66.3} & 57.7 & 63.9 & 57.8 & 63.8 & 64.4 & 65.3 & 65.9 (C5) & 65.3 & 65.8 & \textbf{66.8} \\
 \midrule
 \multicolumn{2}{l}{Mean} & 48.1$^\dagger$ & 51.4 & 53.8 & 55.4 & 53.5 & 54.4 & 53.7 & 57.6 & 57.7 & \textbf{59.1} & 60.3 & 59.9 & 60.2 & \textbf{61.7} \\
-\multicolumn{2}{l}{Wins vs.\ Best-11} & \multicolumn{10}{r||}{MNG-2p-s: \textbf{18/24} (+1.11\,pp; held-out 14/20)} & \multicolumn{4}{r}{\textbf{16/20} (+1.41\,pp; held-out 13/16)} \\
+\multicolumn{2}{l}{Wins vs.\ Best-11} & \multicolumn{10}{r}{MNG-2p-s: \textbf{18/24} (+1.11\,pp; held-out 14/20)} & \multicolumn{4}{r}{\textbf{16/20} (+1.41\,pp; held-out 13/16)} \\
 \bottomrule
 \end{tabular}
-% TAM VIẾT (Chú thích Bảng 1, 3-5 dòng):
-% - Mục 1.3 & 1.4 của PHIEU_DU_KIEN.md: 24 hàng D_U (6 tập x 4 host; BaCon trên Cars/Air/CUB dùng 5 seed, còn lại 3 seed) và 20 hàng Test quy nạp (Herbarium không có Test tách riêng).
-% - Nhóm A gồm các baseline gốc KHÔNG gắn room của MNG (8 cột hiển thị; 3 baseline còn lại CW-2C, FINCH, Sparse-AvgLink không room nằm ở Bảng S1 và không làm đổi tổng thắng 18/24, +1.11 pp trên D_U).
-% - HEAD của SelEx ghi n/a (SelEx không có đầu phân loại tuyến tính, logits lưu toàn 0); trung bình HEAD (dấu \dagger) tính trên 18 hàng D_U (MNG-2p-s thắng 18/18, +11.36 pp).
-% - Viết tắt Best-11 ở cột Test: GA=GANC-noR, C5=CW-5C, C2=CW-2C, Av=AvgLink-noR, SA=Sparse-AvgLink-noR, GD=GDL-noR. Hai số bằng nhau sau làm tròn 1 chữ số thập phân đều in đậm.
-\caption{\textbf{[TAM VIET: Table 1 caption --- main $D_U$ (24 settings) and strictly inductive Test (20 settings) results comparing 11 room-free baselines against $\mathrm{MNG}^-$ and MNG-2p-s; $^\dagger$HEAD mean over 18 non-SelEx rows.]}}
+% TODO (Chú thích Bảng 1, 4-5 dòng):
+% - Nguồn: PHIEU_DU_KIEN Mục 0, 0.1, 1.3, 1.4. Tất cả baseline ở đây là bản KHÔNG room (Avg, GDL, GCA, GANC = không room); 3 baseline không room còn lại (CW-2C, FINCH, Sparse-AvgLink) nằm ở Bảng S1 và không đổi tổng thắng 18/24 (+1.11 pp).
+% - Ghi rõ số epoch không đồng đều: BaCon/SimGCD/RLCD 100e (riêng Herb: BaCon/SimGCD/SelEx 50e, RLCD 200e; bản 200e của BaCon/SimGCD ở Bảng 5), SelEx 20e (IN100/C100) hoặc 50e (Cars/Air/CUB/Herb). BaCon Cars/Air/CUB 5 seed, còn lại 3 seed.
+% - HEAD của SelEx là n/a (không có đầu tuyến tính); trung bình HEAD (^\dagger) tính trên 18 hàng D_U. Viết tắt Test Best-11: GA=GANC, C5=CW-5C, C2=CW-2C, Av=AvgLink, SA=Sparse-AvgLink, GD=GDL. Hai số hòa sau làm tròn đều in đậm.
+\caption{\textbf{[TODO: Table 1 caption --- main $D_U$ (24) and inductive Test (20) results vs.\ 11 room-free baselines; $^\dagger$HEAD mean over 18 non-SelEx rows.]}}
 \label{tab:main_du_test}
 \end{table*}

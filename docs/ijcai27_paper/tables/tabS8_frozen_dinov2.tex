@@ -1,23 +1,23 @@
-% Auto-generated from suite1_main_98runs.csv + suite6_room_plugin.csv by generate_ijcai_tables.py
+% Auto-generated from suite1_main_98runs.csv + suite6_room_plugin.csv
 \begin{table*}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrrrrrr}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrrrrrrr}
 \toprule
-Dataset (Frozen DINOv2) & $k$-m & SSKM & CW5 & Av-s & GDL & GANC(noR) & GANC(+R) & MNG$^-$ & MNG-2p-s \\
+Dataset (Frozen DINOv2) & $k$-m & SSKM & CW5 & Avg & Avg+R & GDL+R & GANC & GANC+R & MNG$^-$ & 2p-s \\
 \midrule
-IN100 & 65.86 & 72.90 & 72.95 & \textbf{84.91} & 83.66 & 74.73 & 78.37 & 79.52 & 82.65 \\
-C100 & 46.47 & 65.33 & 59.96 & 70.66 & \textbf{74.42} & 64.13 & 71.52 & 69.42 & 73.28 \\
-Herb & 19.68 & 24.97 & 21.91 & 23.43 & 24.02 & 25.07 & 25.06 & 27.31 & \textbf{27.49} \\
-Cars & 29.32 & 31.69 & 31.01 & 29.38 & 33.21 & 34.73 & 34.82 & \textbf{35.30} & 35.27 \\
-Air & 22.50 & 22.02 & 20.67 & 19.70 & 23.00 & 21.88 & 21.88 & \textbf{23.76} & 23.70 \\
-CUB & 58.44 & 63.17 & 68.30 & 62.59 & 63.20 & 70.59 & \textbf{70.95} & 69.52 & 70.07 \\
+IN100 & 65.86 & 72.90 & 72.95 & 80.84 & \textbf{84.91} & 83.66 & 74.73 & 78.37 & 79.52 & 82.65 \\
+C100 & 46.47 & 65.33 & 59.96 & 69.55 & 70.66 & \textbf{74.42} & 64.13 & 71.52 & 69.42 & 73.28 \\
+Herb & 19.68 & 24.97 & 21.91 & 23.65 & 23.43 & 24.02 & 25.07 & 25.06 & 27.31 & \textbf{27.49} \\
+Cars & 29.32 & 31.69 & 31.01 & 29.07 & 29.38 & 33.21 & 34.73 & 34.82 & \textbf{35.30} & 35.27 \\
+Air & 22.50 & 22.02 & 20.67 & 19.55 & 19.70 & 23.00 & 21.88 & 21.88 & \textbf{23.76} & 23.70 \\
+CUB & 58.44 & 63.17 & 68.30 & 62.57 & 62.59 & 63.20 & 70.59 & \textbf{70.95} & 69.52 & 70.07 \\
 \midrule
-Mean (6 datasets) & 40.38 & 46.68 & 45.80 & 48.44 & 50.25 & 48.52 & 50.43 & 50.80 & \textbf{52.08} \\
+Mean (6 datasets) & 40.38 & 46.68 & 45.80 & 47.54 & 48.44 & 50.25 & 48.52 & 50.43 & 50.80 & \textbf{52.08} \\
 \bottomrule
 \end{tabular}
-% TAM VIẾT (Chú thích Bảng S8): Mục 1.9 & 3.8 của PHIEU_DU_KIEN.md (DINOv2 đóng băng 1 lượt/tập: MNG-2p-s trung bình cao nhất 52.08%; MNG^- hơn GANC không room +2.28 pp; nói thẳng trên IN100 đóng băng AvgLink-5C-s 84.91 và GDL 83.66 cao hơn MNG 82.65, trên C100 đóng băng GDL 74.42 > 73.28).
-\caption{\textbf{[TAM VIET: Table S8 caption --- frozen DINOv2 embeddings across 6 benchmarks ($D_U$ Class-average All \%, 1 run per dataset).]}}
+% TODO (Chú thích Bảng Frozen DINOv2): PHIEU_DU_KIEN Mục 1.8 & 3.9. MNG-2p-s trung bình cao nhất (52.08%); không room MNG^- (50.80) > GANC (48.52) +2.28 pp; nói thẳng trên IN100 đóng băng Avg+R (84.91) & GDL+R (83.66) > 2p-s (82.65), trên C100 đóng băng GDL+R (74.42) > 2p-s (73.28).
+\caption{\textbf{[TODO: Frozen DINOv2 embeddings across 6 benchmarks ($D_U$ Class-average All \%, 1 run per dataset).]}}
 \label{tab:supp_frozen}
 \end{table*}

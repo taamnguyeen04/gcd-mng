@@ -1,12 +1,12 @@
 \section{Discussion, Limitations, and Conclusion}
 \label{sec:conclusion}
 
-% TAM VIẾT (Mục 5 --- Discussion, Limitations & Conclusion, gợi ý ~0.45--0.55 trang):
+% TODO (Mục 5 --- Discussion, Limitations & Conclusion, gợi ý ~0.45--0.55 trang):
 % - PHẢI NÓI THẲNG toàn bộ giới hạn chính (PHIEU_DU_KIEN Mục 3.1--3.12):
-%   1) Biết trước tổng số lớp C (chưa tích hợp bộ ước lượng C như SEE-K; độ nhạy \hat{C}/C ở Hình S4).
-%   2) Tính hậu nghiệm: 4 hằng số gốc chọn trên 7 lượt phát triển và hệ số phân tán e^{2s} sửa sau khi thấy lỗi E3/18x; đổi lại mất -0.89 pp (D_U) và -0.63 pp (Test) so với bản 1.5x trên phân bố chuẩn 50/50.
-%   3) Khoảng cách hẹp với GANC trong cùng khung (hòa khi không room trên D_U thường; +0.5 pp khi có room; thua nhẹ trên CUB/Herb và CUB thiếu nhãn 7.4x/10.2x), và đánh đổi Macro vs Micro (Micro D_U chỉ thắng 9/24, thua GCA-Agg+R trên IN100 và HEAD trên Herb RLCD 200e).
-%   4) Tương quan p-value giữa các hàng cùng tập dữ liệu và lợi ích nhỏ trên CUB cho một số luật.
-% - Chốt ngắn 3-4 dòng: tóm lược giá trị thực tiễn của cổng room thích nghi (cắm được vào 6 luật) và MNG-2p-s (0.95--12.19 s không cần train lại).
-% - TUYỆT ĐỐI bỏ câu cũ "Class-adaptive room remains open" và bỏ mọi mã nội bộ E1--E6B.
-\noindent\textbf{[TAM VIET --- Section 5 (Discussion, Limitations \& Conclusion, $\sim 0.5$ trang): xem gach dau dong trong \texttt{sections/05\_discussion\_conclusion.tex} \& \texttt{PHIEU\_DU\_KIEN.md}.]}
+%   1) Biết trước tổng số lớp C (chưa tích hợp bộ ước lượng C như SEE-K; độ nhạy \hat{C}/C ở Bảng S16 & Hình S4).
+%   2) Tính hậu nghiệm: 4 hằng số gốc chọn trên 7 lượt phát triển và e^{2s} chỉnh sau khi xem lỗi lệch phân bố; đổi lại mất -0.89 pp (D_U) và -0.63 pp (Test) so với MNG-2p trên phân bố chuẩn 50/50.
+%   3) Khoảng cách hẹp với GANC / GANC+R (hòa GANC khi không room trên D_U thường; +0.5 pp khi có room; thua nhẹ trên CUB/Herb và CUB thiếu nhãn 7.4x/10.2x), đánh đổi Macro vs Micro (Micro D_U chỉ thắng 9/24; thua GCA-Agg+R trên IN100; Herbarium 200e thua HEAD trên SimGCD -2.6 và RLCD -6.5), và DINO IN100 thua số công bố BaCon-S/LTL.
+%   4) Số epoch host không đồng đều, mất ổn định sớm ở rlcd_cars seed 0, tương quan p-value cùng tập dữ liệu, và hiệu ứng room gần 0 trên CUB cho một số luật.
+% - Chốt ngắn 3-4 dòng: giá trị thực tiễn của cổng room thích nghi (cắm được vào 6 luật) và MNG-2p-s (0.95--12.19 s không cần train lại).
+% - Nhắc quy định IJCAI (C2): nếu nhắc tới gói mã nguồn tái lập trong phụ lục thì ghi rõ có AI hỗ trợ lập trình.
+\noindent\textbf{[TODO --- Section 5 (Discussion, Limitations \& Conclusion, $\sim 0.5$ page): see bullet checklist in \texttt{sections/05\_discussion\_conclusion.tex} and \texttt{PHIEU\_DU\_KIEN.md}.]}

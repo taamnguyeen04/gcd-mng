@@ -1,4 +1,4 @@
-%%%% IJCAI--27 Submission Skeleton (STRICTLY IJCAI-27 COMPLIANT, NO AI-WRITTEN PROSE)
+%%%% IJCAI--27 Submission Skeleton (STRICTLY IJCAI-27 COMPLIANT, ZERO AI PROSE, ZERO AUTHOR NAME)
 %%%% 7 content pages max + at most 2 pages for Ethical Statement, Use of AI, and References.
 %%%% All tables auto-generated from paper_pack_v3 CSVs at 9pt (\small), default \arraystretch.
 %%%% All figures are 9pt vector PDFs at exact print width (7.0 in = 506pt), grayscale-safe.
@@ -33,7 +33,8 @@
 /TemplateVersion (IJCAI.2027.1)
 }
 
-\title{Volume-Normalized Mutual-Neighbour Grouping with Dispersion-Adaptive Anchor Rooms for Long-Tail Generalized Category Discovery}
+% TODO (Tiêu đề bài --- tiêu đề hiện tại do AI đặt nháp, tác giả cần tự viết lại trước khi nộp):
+\title{[TODO: Author Title] Volume-Normalized Mutual-Neighbour Grouping with Dispersion-Adaptive Anchor Rooms for Long-Tail GCD}
 
 \author{
     Anonymous Submission
@@ -46,14 +47,15 @@
 \maketitle
 
 \begin{abstract}
-% TAM VIẾT (Tóm tắt, tối đa 200 từ --- hạn nộp 18:59 ngày 05/01):
-% - Nguồn duy nhất: PHIEU_DU_KIEN.md (Mục 1.1--1.9, Mục 2 Không được viết, Mục 3 Phải nói thẳng).
+% TODO (Tóm tắt, tối đa 200 từ --- hạn nộp 18:59 ngày 05/01):
+% - Nguồn duy nhất: PHIEU_DU_KIEN.md (Mục 0 quy ước tên, Mục 1.1--1.8, Mục 2 Không được viết, Mục 3 Phải nói thẳng).
+% - Quy ước tên: tên trơn (GANC, GDL, AvgLink, Sparse-AvgLink, GCA-Agg) = KHÔNG room; thêm +R (GANC+R, ...) = CÓ room R_a.
 % - 3 trọng tâm theo thứ tự chốt:
-%   (1) Cổng room 2 lượt tự ước lượng và tự nới theo độ phân tán e^{2s} cho neo Known: cắm được vào 6/6 luật gộp, tăng All (+1.02 đến +2.03 pp D_U; +1.22 đến +2.28 pp Test quy nạp) trên 6/6 tập D_U và 5/5 tập Test, và tăng New_kp (+4.7 đến +8.5 pp).
-%   (2) MNG-2p-s: hạng trung bình tốt nhất (1.71/13 D_U; 1.45/13 Test), thắng tốt nhất trong 11 baseline gốc không room ở 18/24 D_U (+1.11 pp) và 16/20 Test (+1.41 pp), hơn HEAD của host 18/18 D_U (+11.4 pp) và 15/15 Test (+9.0 pp). Luật MNG hơn GANC khi D_U lệch mạnh (16/16 ô IR>=10, +4.0 pp) và trên DINOv2 đóng băng (+2.3 pp không room), nhưng hòa GANC trên D_U thường khi không có room.
+%   (1) Cổng room hai lượt tự ước lượng và tự nới theo độ phân tán e^{2s} cho neo Known: cắm được vào 6/6 luật gộp, tăng All (+1.02 đến +2.03 pp D_U; +1.22 đến +2.28 pp Test quy nạp) trên 6/6 tập D_U và 5/5 tập Test, và tăng New_kp (+4.7 đến +8.5 pp).
+%   (2) MNG-2p-s: hạng trung bình tốt nhất (1.71/13 D_U; 1.45/13 Test), thắng tốt nhất trong 11 baseline không room ở 18/24 D_U (+1.11 pp) và 16/20 Test (+1.41 pp), hơn HEAD của host 18/18 D_U (+11.4 pp) và 15/15 Test (+9.0 pp). Luật MNG hơn GANC+R khi D_U lệch mạnh (16/16 ô IR>=10, +4.0 pp; phần hơn là của luật gộp, room chỉ mở để không hỏng) và hơn GANC trên DINOv2 đóng băng (+2.3 pp không room), nhưng hòa GANC trên D_U thường khi không có room.
 %   (3) Bộ đánh giá: 12 baseline, 4 host (BaCon, SimGCD, SelEx, RLCD), 2 backbone (DINOv2, DINO), 6 tập dữ liệu, cả 2 cách chấm Hungarian và Keep-Known, chạy trong 0.95--12.19 giây không cần train lại.
 % - TUYỆT ĐỐI KHÔNG đưa các câu bị bác ở Mục 2 (không 19/24 best-of-all, không W_aa +9.4, không 12x nhanh hơn, không cú sốc epoch 1, không gọi 4 host là 4 backbone, không gọi D_U là transductive splits).
-\textbf{[TAM VIET: Abstract ($\le 200$ words; xem ghi chu trong \texttt{main.tex} va \texttt{PHIEU\_DU\_KIEN.md}).]}
+\textbf{[TODO: Abstract ($\le 200$ words; see checklist in \texttt{main.tex} and \texttt{PHIEU\_DU\_KIEN.md}).]}
 \end{abstract}
 
 \input{sections/01_introduction}
@@ -64,15 +66,15 @@
 
 \clearpage
 \section*{Ethical Statement}
-% TAM VIẾT (Tuyên bố đạo đức, 4-6 dòng):
+% TODO (Tuyên bố đạo đức, 4-6 dòng):
 % - Dữ liệu đều là bộ benchmark ảnh công khai (IN100, C100, Herb19, Cars, Aircraft, CUB), không dữ liệu cá nhân.
-% - Lưu ý trung thực: cải thiện trung bình theo lớp nhưng hiệu quả trên lớp hiếm Novel (uFew) và Micro All ở một số chế độ (như Herbarium RLCD 200e) còn hạn chế, cần kiểm toán trước khi triển khai thực tế.
-\textbf{[TAM VIET: Ethical Statement (4--6 dong).]}
+% - Lưu ý trung thực: cải thiện trung bình theo lớp nhưng hiệu quả trên lớp hiếm Novel (uFew) và Micro All ở một số chế độ (như Herbarium SimGCD/RLCD 200e) còn hạn chế, cần kiểm toán trước khi triển khai thực tế.
+\textbf{[TODO: Ethical Statement (4--6 lines).]}
 
 \section*{Use of AI}
-% TAM VIẾT (Tuyên bố sử dụng AI theo quy định IJCAI 2027, 5-8 dòng):
-% - Đối chiếu chi tiết trong file AI_USAGE.md để viết đúng sự thật những việc AI hỗ trợ (viết script đánh giá/vẽ hình/sinh bảng, kiểm tra số liệu, chỉnh sửa câu chữ sau khi tác giả tự viết) và khẳng định tác giả tự viết toàn bộ phần văn bản và chịu trách nhiệm khoa học.
-\textbf{[TAM VIET: Use of AI (doi chieu \texttt{AI\_USAGE.md}).]}
+% TODO (Tuyên bố sử dụng AI theo quy định IJCAI 2027, 5-8 dòng):
+% - Đối chiếu chi tiết trong AI_USAGE.md để viết đúng sự thật những việc AI hỗ trợ (viết script đánh giá/vẽ hình/sinh bảng, kiểm tra số liệu, soạn phiếu dữ kiện và khung ghi chú, chỉnh sửa câu chữ sau khi tác giả tự viết), đồng thời nhớ gắn nhãn tại chỗ ở Mục 4.1, chú thích hình và chỗ nhắc tới mã nguồn.
+\textbf{[TODO: Use of AI (cross-check \texttt{AI\_USAGE.md}).]}
 
 \bibliographystyle{named}
 \bibliography{references}

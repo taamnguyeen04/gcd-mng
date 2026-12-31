@@ -1,11 +1,11 @@
-% Auto-generated from suite1_main_98runs.csv by generate_ijcai_tables.py
+% Auto-generated from suite1_main_98runs.csv
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lrrrrr}
 \toprule
-Host (DINOv2, 200ep) & HD & CW5 & GANC & MNG$^-$ & 2p-s \\
+Host (DINOv2, 200ep) & HD & CW5 & GA+R & M$^-$ & 2p-s \\
 \midrule
 BaCon (200e) & 47.1 & 55.3 & 54.7 & 59.1 & \textbf{59.2} \\
 SimGCD (200e) & \textbf{57.9} & 56.1 & 54.7 & 54.8 & 55.3 \\
@@ -14,9 +14,8 @@ RLCD (200e) & \textbf{57.2} & 51.8 & 51.2 & 50.3 & 50.7 \\
 \multicolumn{6}{l}{Published (micro All): SimGCD 58.7; CiPR 59.2; RLCD 60.2} \\
 \bottomrule
 \end{tabular}
-% TAM VIẾT (Chú thích Bảng 5, 2-3 dòng):
-% - Mục 1.9 & 3.3 của PHIEU_DU_KIEN.md: Herbarium 19 (683 lớp, 200 epoch, 3 seed, trung bình theo ảnh Micro All % để so với số công bố của SimGCD/CiPR/RLCD trong Liu et al. 2025).
-% - Trên BaCon, MNG-2p-s đạt 59.2% Micro (ngang CiPR 59.2, vượt SimGCD 58.7, hơn GANC-5C +4.5 pp). Phải nói thẳng trên RLCD 200e: MNG-2p-s chỉ đạt 50.7% Micro, thấp hơn HEAD (57.2%) và FINCH (56.1%).
-\caption{\textbf{[TAM VIET: Table 5 caption --- Herbarium 19 (200 epochs, 3 seeds, image-average Micro All \%) across three hosts alongside published baselines.]}}
+% TODO (Chú thích Bảng 5, 2-3 dòng): PHIEU_DU_KIEN Mục 1.8 & 3.3. Herbarium 19 (683 lớp, 200ep, 3 seed, trung bình theo ảnh Micro All %). GA+R = GANC+R.
+% - PHẢI NÓI THẲNG: MNG-2p-s CHỈ hơn HEAD trên BaCon (59.2 vs 47.1; hơn GANC+R +4.5 pp; ngang CiPR 59.2, dưới RLCD công bố 60.2). Trên SimGCD thua HEAD 2.6 pp (55.3 vs 57.9), trên RLCD thua HEAD 6.5 pp (50.7 vs 57.2).
+\caption{\textbf{[TODO: Table 5 caption --- Herbarium 19 (200 epochs, 3 seeds, image-average Micro All \%); GA+R denotes GANC+R.]}}
 \label{tab:herb200}
 \end{table}
