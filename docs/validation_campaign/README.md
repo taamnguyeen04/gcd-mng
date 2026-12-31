@@ -2,10 +2,10 @@
 
 Thư mục này chứa toàn bộ mã nguồn, dữ liệu raw, log sự kiện hợp nhất, biểu đồ và báo cáo của chiến dịch kiểm chứng có kiểm soát **E1–E6** cho phương pháp **Mutual Normalized Grouping (MNG / MNG-2p)**.
 
-## Trạng thái hiện tại (`2026-12-31 06:22 GMT+7`)
+## Trạng thái hiện tại (`2026-12-31 10:54 GMT+7`) — **HOÀN TẤT 100%**
 - **Local validation (i7 CPU + RTX 4050 6 GB):** **9/9 hoàn tất** (`E1`, `E2`, `E3`, `E4`, `E5A`, `E5B`, `E5C`, `E6A`, `E6C`).
 - **Modal RLCD:** **6/6 hoàn tất & đã chấm** (`rlcd_herb_s{0,1,2}_200ep_dinov2`, `rlcd_in100_s{0,1,2}_200ep_dino1_dlr`).
-- **Modal E6B Trajectory (`ep 0,1,5,10,20,50,100`):** **16/26 hoàn tất** (`14` đã tải & chấm trong `e6b_trajectory_scores.csv`, `1` đang tải `e6b_c100_s1_bacon`, `10` đang chạy/chờ trên `tam05`, `tam01`, `nguyentranminhtam04`).
+- **Modal E6B Trajectory (`ep 0,1,5,10,20,50,100`):** **26/26 hoàn tất & đã tải về máy** (0 app đang chạy, 0 lỗi, 0 cảnh báo, còn `$44.45` dư trên 8 tài khoản).
 
 ## Cấu trúc thư mục
 - `data/` — 12 bảng kết quả raw CSV/JSON (`e1`–`e6c`).

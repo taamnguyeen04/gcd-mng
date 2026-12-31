@@ -1,11 +1,14 @@
 {
-  "generated_at": "2026-12-31 06:25:34 +0700",
-  "gcd_mng_git_commit": "bc55f45",
+  "generated_at": "2026-12-31 11:26:34 +0700",
+  "gcd_mng_git_commit": "39a33d8",
   "merge_logs_count": 36,
   "e6b_fetched_complete_runs": [
     "e6b_c100_s0_bacon",
     "e6b_c100_s0_simgcd",
     "e6b_c100_s1_bacon",
+    "e6b_c100_s1_simgcd",
+    "e6b_c100_s2_bacon",
+    "e6b_c100_s2_simgcd",
     "e6b_cars_s0_bacon",
     "e6b_cars_s0_simgcd",
     "e6b_cars_s1_bacon",
@@ -14,13 +17,20 @@
     "e6b_cars_s2_simgcd",
     "e6b_cub_s0_bacon",
     "e6b_cub_s0_simgcd",
+    "e6b_cub_s1_bacon",
+    "e6b_cub_s1_simgcd",
+    "e6b_cub_s2_bacon",
+    "e6b_cub_s2_simgcd",
+    "e6b_herb_s0_bacon",
     "e6b_herb_s0_simgcd",
     "e6b_in100_s0_bacon",
     "e6b_in100_s0_simgcd",
+    "e6b_in100_s1_bacon",
+    "e6b_in100_s1_simgcd",
     "e6b_in100_s2_bacon",
     "e6b_in100_s2_simgcd"
   ],
-  "e6b_fetched_count": 16,
+  "e6b_fetched_count": 26,
   "files": [
     {
       "path": "data/e1_uniform_effect.csv",
@@ -84,9 +94,9 @@
     },
     {
       "path": "data/e6b_trajectory_scores.csv",
-      "bytes": 25046,
-      "rows": 104,
-      "sha256": "9a21f6a8812237671a174522207a84026d0581c06a2d56975e7b0328dbd5dea1"
+      "bytes": 42876,
+      "rows": 180,
+      "sha256": "95277f742ecd74f9b96ebb4c1bf1aa3de627c83f2a51e2e098b0b2551d079ca2"
     },
     {
       "path": "data/e6c_geometry_ep0_vs_final.csv",
@@ -120,33 +130,33 @@
     },
     {
       "path": "figures/figF2_e6b_trajectories.png",
-      "bytes": 763332,
+      "bytes": 817526,
       "rows": null,
-      "sha256": "4132fcbf3990ef215f5865d4b9885d23d673a67a9ac825327c2278ca3af60f75"
+      "sha256": "bdbdb22ee5816598e5c67e34a3329e660e968b677b8158e55c6d23f40798b0c4"
     },
     {
       "path": "tables.md",
-      "bytes": 44073,
+      "bytes": 46276,
       "rows": null,
-      "sha256": "0c495d90a5590295fabc9119d39329e1f040d05dbc3a215d852c7441d5b64aa0"
+      "sha256": "a5378b01a1b040dcb1bdc1e690dd58e1310d1b7ec4cbe489b419b75903b24e53"
     },
     {
       "path": "claim_evidence_matrix.md",
-      "bytes": 7143,
+      "bytes": 7414,
       "rows": null,
-      "sha256": "b225e8e6a3f845f3f138fe408c3f3fa6067e8fe42ba1b44c8a7f0827d016bc0f"
+      "sha256": "aa1b7bc59ed08121776d77de95ef9243f74a808d9725eaca16efa7b6ad04accc"
     },
     {
       "path": "paper_revision_notes.md",
-      "bytes": 4586,
+      "bytes": 4642,
       "rows": null,
-      "sha256": "5c653b9c981a60d291e719f96d94178db5cfec0e3423e87dc6281062bd794937"
+      "sha256": "791e11254648f289d3c1c68b0ebc5054ae38efb7e14a0b60b100a84df7b1d47e"
     },
     {
       "path": "README.md",
-      "bytes": 3262,
+      "bytes": 3226,
       "rows": null,
-      "sha256": "1c2092621c7b16332bd380cc78992a04401abe3e008ca856de7a1a9a5452f93e"
+      "sha256": "1381838060d374db1f69f6c7173dd5d5a01a4775caee03482f8307f75deaad4b"
     }
   ]
 }

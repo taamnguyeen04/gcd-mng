@@ -23,6 +23,7 @@ DRIVE_MNG = Path(r"G:\.shortcut-targets-by-id\1Dy-6j8JpH_FBhI1QHFHX8b2JkOSXBB2k\
 # (profile, volume, prefix, expected_runs)
 TARGETS = [
     ("tam05", "rlcd-outputs", "rlcd_modal", ["rlcd_herb_s0_200ep_dinov2"]),
+    ("tam05", "e6b-traj-outputs", "e6b_modal", ["e6b_herb_s0_bacon"]),
     ("hieuphanle04-one", "rlcd-outputs", "rlcd_modal", ["rlcd_herb_s1_200ep_dinov2"]),
     ("tam03", "rlcd-outputs", "rlcd_modal", ["rlcd_herb_s2_200ep_dinov2"]),
     ("aloalo01", "rlcd-outputs", "rlcd_modal", [
@@ -30,20 +31,20 @@ TARGETS = [
     ]),
     ("aloalo01", "e6b-traj-outputs", "e6b_modal", [
         f"e6b_cars_s{s}_{h}" for s in (0, 1, 2) for h in ("bacon", "simgcd")
+    ] + ["e6b_in100_s2_bacon"] + [
+        f"e6b_cub_s{s}_{h}" for s in (1, 2) for h in ("bacon", "simgcd")
     ]),
     ("tam01", "e6b-traj-outputs", "e6b_modal", [
         "e6b_in100_s0_bacon", "e6b_in100_s0_simgcd", "e6b_in100_s1_bacon", "e6b_in100_s1_simgcd"
     ]),
     ("cyclegan", "e6b-traj-outputs", "e6b_modal", [
-        "e6b_in100_s2_simgcd", "e6b_in100_s2_bacon"
+        "e6b_in100_s2_simgcd"
     ]),
     ("wsthreeplh10", "e6b-traj-outputs", "e6b_modal", [
         "e6b_herb_s0_simgcd", "e6b_cub_s0_simgcd", "e6b_cub_s0_bacon"
     ]),
     ("nguyentranminhtam04", "e6b-traj-outputs", "e6b_modal", [
         f"e6b_c100_s{s}_{h}" for s in (0, 1, 2) for h in ("bacon", "simgcd")
-    ] + [
-        f"e6b_cub_s{s}_{h}" for s in (1, 2) for h in ("bacon", "simgcd")
     ]),
 ]
 

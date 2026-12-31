@@ -35,5 +35,5 @@ Ghi ngắn gọn, trung thực 4 giới hạn thật đã được đo:
 4. **Epoch-1 LR shock (E6B)**: trên tập cùng miền pretrain (`IN100, C100, CUB`), LR fine-tuning mặc định phá hỏng biểu diễn DINOv2 ở ngay epoch 1, là lý do chính khiến `Frozen DINOv2 + MNG` vượt host đã train.
 
 ## 5. Checklist trước khi compile lại paper
-- Đợi nốt 10/26 lượt **E6B** trên Modal hoàn tất để cập nhật đủ 3 seed (`IN100`, `C100`, `CUB`) trong `Table F2` và `figF2`.
+- **E6B đã hoàn tất đủ 26/26 lượt (180 dòng, đủ 3 seed `IN100`, `C100`, `Cars`, `CUB` + 1 seed `Herb BaCon/SimGCD`)** — sẵn sàng đưa `Table F2` và `figF2` vào paper/supplementary!
 - Không ghi đè file `main.pdf` hiện tại cho tới khi hoàn tất cập nhật + kiểm tra đủ `9 pages (7 + 2)`, Abstract ≤ 200 từ, 0 lỗi/warning.
