@@ -73,8 +73,10 @@ def main():
     s6 = pd.read_csv(P3 / "suite6_room_plugin.csv") if (P3 / "suite6_room_plugin.csv").is_file() else None
     s7 = pd.read_csv(P3 / "suite7_table4_dino_trans.csv") if (P3 / "suite7_table4_dino_trans.csv").is_file() else None
     s8 = pd.read_csv(P3 / "suite8_avglink_old_room.csv") if (P3 / "suite8_avglink_old_room.csv").is_file() else None
+    s9 = pd.read_csv(P3 / "suite9_self_room.csv") if (P3 / "suite9_self_room.csv").is_file() else None
+    s10 = pd.read_csv(P3 / "suite10_mng_room50.csv") if (P3 / "suite10_mng_room50.csv").is_file() else None
 
-    lines = ["# IJCAI-27 v3 Complete Local Evaluation Summary (Suites 1-8, Asserted 24 / 20 Rows)\n"]
+    lines = ["# IJCAI-27 v3 Complete Local Evaluation Summary (Suites 1-10, Asserted 24 / 20 Rows)\n"]
 
     # =========================================================================
     # 0. EXECUTIVE 24-ROW (D_U) AND 20-ROW (Test_ind) SUMMARY ACROSS METRICS
@@ -300,17 +302,18 @@ def main():
     # =========================================================================
     if s6 is not None:
         lines.append("\n## 6. Suite 6 — Plug-In Room Matrix (6 Merge Rules x {No Room, Shared Pass-1 MNG⁻ Room R_a})\n")
-        lines.append("*Note: All 6 rules share identical 5C micro-prototypes, locked Known anchors, seeds (0, 1, 2), and the SINGLE dispersion-adaptive room `R_a` computed from Pass 1 of `MNG-`.*\n")
+        lines.append("*Note: All 6 rules share identical 5C micro-prototypes, locked Known anchors, seeds (0, 1, 2), and the SINGLE dispersion-adaptive room `R_a` computed from Pass 1 of `MNG-`. Caution on p-values: rows sharing a dataset are correlated; see per-dataset summary below.*\n")
         rules_ord = ["MNG", "GANC", "GDL", "Sparse-AvgLink", "AvgLink-5C", "GCA-Agg"]
-        lines.append("| Merge Rule | D_U All (noR → +R) | Δ D_U All (wins/24, p) | D_U New_kp (noR → +R) | D_U Micro (noR → +R) | Test_ind All (noR → +R) | Δ Test All (wins/20, p) | Test_ind New_kp (noR → +R) |")
-        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
+        lines.append("| Merge Rule | D_U All (noR → +R) | Δ D_U All (wins/24, p) | D_U New Hung (noR → +R) | D_U New_kp (noR → +R) | Test_ind All (noR → +R) | Δ Test All (wins/20, p) | Test_ind New Hung (noR → +R) | Test_ind New_kp (noR → +R) |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
         s6_du = filter_main_trained(s6, "D_U")
         s6_te = filter_main_trained(s6, "Test_ind")
         for rule in rules_ord:
             p_du_all = s6_du[s6_du["rule"] == rule].groupby(["set", "host", "room_mode"])["All"].mean().unstack("room_mode")
+            p_du_new = s6_du[s6_du["rule"] == rule].groupby(["set", "host", "room_mode"])["New"].mean().unstack("room_mode")
             p_du_nkp = s6_du[s6_du["rule"] == rule].groupby(["set", "host", "room_mode"])["New_kp"].mean().unstack("room_mode")
-            p_du_mic = s6_du[s6_du["rule"] == rule].groupby(["set", "host", "room_mode"])["micro_All"].mean().unstack("room_mode")
             p_te_all = s6_te[s6_te["rule"] == rule].groupby(["set", "host", "room_mode"])["All"].mean().unstack("room_mode")
+            p_te_new = s6_te[s6_te["rule"] == rule].groupby(["set", "host", "room_mode"])["New"].mean().unstack("room_mode")
             p_te_nkp = s6_te[s6_te["rule"] == rule].groupby(["set", "host", "room_mode"])["New_kp"].mean().unstack("room_mode")
             assert len(p_du_all) == 24 and len(p_te_all) == 20, f"Suite 6 {rule}: got {len(p_du_all)} / {len(p_te_all)}"
             d_du = p_du_all["room_mng2ps"] - p_du_all["no_room"]
@@ -318,12 +321,26 @@ def main():
             lines.append(
                 f"| **{rule}** | {p_du_all['no_room'].mean():.2f} → {p_du_all['room_mng2ps'].mean():.2f} | "
                 f"{d_du.mean():+.2f} ({(d_du>0).sum()}/24, p={safe_wilcoxon(d_du):.3g}) | "
+                f"{p_du_new['no_room'].mean():.2f} → {p_du_new['room_mng2ps'].mean():.2f} ({(p_du_new['room_mng2ps']-p_du_new['no_room']).mean():+.2f}) | "
                 f"{p_du_nkp['no_room'].mean():.2f} → {p_du_nkp['room_mng2ps'].mean():.2f} ({(p_du_nkp['room_mng2ps']-p_du_nkp['no_room']).mean():+.2f}) | "
-                f"{p_du_mic['no_room'].mean():.2f} → {p_du_mic['room_mng2ps'].mean():.2f} ({(p_du_mic['room_mng2ps']-p_du_mic['no_room']).mean():+.2f}) | "
                 f"{p_te_all['no_room'].mean():.2f} → {p_te_all['room_mng2ps'].mean():.2f} | "
                 f"{d_te.mean():+.2f} ({(d_te>0).sum()}/20, p={safe_wilcoxon(d_te):.3g}) | "
+                f"{p_te_new['no_room'].mean():.2f} → {p_te_new['room_mng2ps'].mean():.2f} ({(p_te_new['room_mng2ps']-p_te_new['no_room']).mean():+.2f}) | "
                 f"{p_te_nkp['no_room'].mean():.2f} → {p_te_nkp['room_mng2ps'].mean():.2f} ({(p_te_nkp['room_mng2ps']-p_te_nkp['no_room']).mean():+.2f}) |"
             )
+
+        # Per-dataset room gains (6/6 D_U, 5/5 Test_ind)
+        lines.append("\n### Suite 6A — Per-Dataset Mean Δ All (`+R` minus `noR`) Across All 6 Rules\n")
+        for sp_lbl, df_sp in (("D_U (6 datasets)", s6_du), ("Test_ind (5 datasets)", s6_te)):
+            pg = df_sp.groupby(["set", "host", "rule", "room_mode"])["All"].mean().unstack("room_mode")
+            pg["d"] = pg["room_mng2ps"] - pg["no_room"]
+            ds_tbl = pg.groupby(["set", "rule"])["d"].mean().unstack("rule")[rules_ord]
+            lines.append(f"**{sp_lbl}:**\n")
+            lines.append("| Dataset | " + " | ".join(rules_ord) + " |")
+            lines.append("|---|" + "|".join(["---:"] * len(rules_ord)) + "|")
+            for ds_i, r_i in ds_tbl.iterrows():
+                lines.append(f"| {ds_i} | " + " | ".join(f"{r_i[c]:+.2f}" for c in rules_ord) + " |")
+            lines.append(f"| **Datasets > 0** | " + " | ".join(f"{(ds_tbl[c]>0).sum()}/{len(ds_tbl)}" for c in rules_ord) + " |\n")
 
         # Group A comparison: ALL baselines WITHOUT our room vs MNG- and MNG-2p-s!
         lines.append("\n### Suite 6B — Group A (Original Baselines WITHOUT MNG Room) vs MNG⁻ and MNG-2p-s\n")
@@ -409,6 +426,71 @@ def main():
             ):
                 d = piv8["MNG-2p-s"] - bmax
                 lines.append(f"- `MNG-2p-s` vs **{lbl}**: wins **{(d>0).sum()}/{exp_n}**, mean **{d.mean():+.2f} pp**")
+            lines.append("")
+
+    # =========================================================================
+    # 9. SUITE 9: SELF-ESTIMATED ROOM vs SHARED MNG⁻ ROOM (ALL 6 RULES)
+    # =========================================================================
+    if s9 is not None and s6 is not None:
+        lines.append("\n## 9. Suite 9 — Self-Estimated Room (Own Pass-1) vs Shared MNG⁻ Room (24 D_U & 20 Test_ind Rows)\n")
+        rules_ord = ["MNG", "GANC", "GDL", "Sparse-AvgLink", "AvgLink-5C", "GCA-Agg"]
+        lines.append("| Merge Rule | D_U noR | D_U SharedR | D_U SelfR | SelfR − noR | SelfR − SharedR | SelfR vs MNG-2p-s | Test noR | Test SharedR | Test SelfR | SelfR − noR | SelfR − SharedR | SelfR vs MNG-2p-s |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+        s6_du = filter_main_trained(s6, "D_U")
+        s6_te = filter_main_trained(s6, "Test_ind")
+        s9_du = filter_main_trained(s9, "D_U")
+        s9_te = filter_main_trained(s9, "Test_ind")
+        mng_du = s9_du[s9_du["rule"] == "MNG"].groupby(["set", "host"])["All"].mean()
+        mng_te = s9_te[s9_te["rule"] == "MNG"].groupby(["set", "host"])["All"].mean()
+        assert len(mng_du) == 24 and len(mng_te) == 20
+        for rule in rules_ord:
+            p6_du = s6_du[s6_du["rule"] == rule].groupby(["set", "host", "room_mode"])["All"].mean().unstack("room_mode")
+            p6_te = s6_te[s6_te["rule"] == rule].groupby(["set", "host", "room_mode"])["All"].mean().unstack("room_mode")
+            p9_du = s9_du[s9_du["rule"] == rule].groupby(["set", "host"])["All"].mean()
+            p9_te = s9_te[s9_te["rule"] == rule].groupby(["set", "host"])["All"].mean()
+            assert len(p9_du) == 24 and len(p9_te) == 20
+            du_nr, du_sh, du_sf = p6_du["no_room"].mean(), p6_du["room_mng2ps"].mean(), p9_du.mean()
+            te_nr, te_sh, te_sf = p6_te["no_room"].mean(), p6_te["room_mng2ps"].mean(), p9_te.mean()
+            w_du = (p9_du > mng_du).sum()
+            w_te = (p9_te > mng_te).sum()
+            vs_du = "--" if rule == "MNG" else f"{du_sf - mng_du.mean():+.2f} ({w_du}/24)"
+            vs_te = "--" if rule == "MNG" else f"{te_sf - mng_te.mean():+.2f} ({w_te}/20)"
+            lines.append(
+                f"| **{rule}** | {du_nr:.2f} | {du_sh:.2f} | **{du_sf:.2f}** | {du_sf-du_nr:+.2f} | {du_sf-du_sh:+.2f} | {vs_du} | "
+                f"{te_nr:.2f} | {te_sh:.2f} | **{te_sf:.2f}** | {te_sf-te_nr:+.2f} | {te_sf-te_sh:+.2f} | {vs_te} |"
+            )
+
+    # =========================================================================
+    # 10. SUITE 10: MATCHED 4-ROOM COMPARISON (MNG vs AvgLink-5C, ALL 4 HOSTS)
+    # =========================================================================
+    if s10 is not None and s8 is not None and s6 is not None:
+        lines.append("\n## 10. Suite 10 — Matched 4-Room Comparison: MNG vs AvgLink-5C (All 4 Hosts, 24 D_U & 20 Test_ind Rows)\n")
+        for sp, exp_n in (("D_U", 24), ("Test_ind", 20)):
+            sub1 = filter_main_trained(s1, sp)
+            sub6 = filter_main_trained(s6, sp)
+            sub8 = filter_main_trained(s8, sp)
+            sub10 = filter_main_trained(s10, sp)
+            m_nr = sub1[sub1["method"] == "MNG-"].groupby(["set", "host"])["All"].mean()
+            m_50 = sub10[sub10["method"] == "MNG-50"].groupby(["set", "host"])["All"].mean()
+            m_2p15 = sub1[sub1["method"] == "MNG-2p-orig"].groupby(["set", "host"])["All"].mean()
+            m_2ps = sub1[sub1["method"] == "MNG-2p-s"].groupby(["set", "host"])["All"].mean()
+            a_nr = sub6[sub6["method"] == "AvgLink-5C-noR"].groupby(["set", "host"])["All"].mean()
+            a_50 = sub8[sub8["method"] == "AvgLink-5C-50"].groupby(["set", "host"])["All"].mean()
+            a_2p15 = sub8[sub8["method"] == "AvgLink-5C-2p15"].groupby(["set", "host"])["All"].mean()
+            a_2ps = sub1[sub1["method"] == "AvgLink-5C-s"].groupby(["set", "host"])["All"].mean()
+            for ser in (m_nr, m_50, m_2p15, m_2ps, a_nr, a_50, a_2p15, a_2ps):
+                assert len(ser) == exp_n
+            lines.append(f"### {sp} ({exp_n} rows, All 4 Hosts incl. RLCD)\n")
+            lines.append("| Room Mode | MNG Mean | AvgLink-5C Mean | MNG − AvgLink (pp) | MNG Wins | p (Wilcoxon) |")
+            lines.append("|---|---:|---:|---:|---:|---:|")
+            for lbl, ms, al in (
+                ("No room", m_nr, a_nr),
+                ("Fixed 50/50 (1.5×)", m_50, a_50),
+                ("Two-Pass 1.5× (no s)", m_2p15, a_2p15),
+                ("Two-Pass adaptive s", m_2ps, a_2ps),
+            ):
+                d = ms - al
+                lines.append(f"| {lbl} | {ms.mean():.2f} | {al.mean():.2f} | **{d.mean():+.2f}** | **{(d>0).sum()}/{exp_n}** | {safe_wilcoxon(d):.4g} |")
             lines.append("")
 
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")
