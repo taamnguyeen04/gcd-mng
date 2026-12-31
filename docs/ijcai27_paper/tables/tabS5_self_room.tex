@@ -1,0 +1,23 @@
+% Auto-generated from suite6_room_plugin.csv + suite9_self_room.csv by generate_ijcai_tables.py
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{$D_U$ (24 settings, All \%)} & \multicolumn{4}{c}{Inductive Test (20 settings, All \%)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Merge Rule & noR & SharedR & SelfR & Self$-$Sh & noR & SharedR & SelfR & Self$-$Sh \\
+\midrule
+MNG & 57.68 & 59.11 & 59.11 & +0.00 & 60.19 & 61.69 & 61.69 & +0.00 \\
+GANC & 57.58 & 58.60 & 58.56 & -0.04 & 59.94 & 61.16 & 61.12 & -0.04 \\
+GDL & 54.45 & 56.31 & 56.04 & -0.27 & 57.64 & 59.59 & 59.42 & -0.17 \\
+Sparse-AvgLink & 53.79 & 55.65 & 55.42 & -0.24 & 56.77 & 58.86 & 58.63 & -0.22 \\
+AvgLink-5C & 53.47 & 55.50 & 55.11 & -0.39 & 56.43 & 58.71 & 58.34 & -0.38 \\
+GCA-Agg & 53.70 & 55.27 & 55.24 & -0.03 & 57.07 & 58.94 & 58.95 & +0.01 \\
+\bottomrule
+\end{tabular}
+% TAM VIẾT (Chú thích Bảng S5): Mục 1.2 của PHIEU_DU_KIEN.md (Suite 9). Mỗi luật tự tính room từ Pass 1 của chính nó: cả 5 luật kia đều tăng rõ so với noR, không luật nào vượt MNG-2p-s, và SharedR từ MNG^- thực tế nhỉnh nhẹ hơn SelfR (+0.03 đến +0.39 pp).
+\caption{\textbf{[TAM VIET: Table S5 caption --- self-estimated Pass-1 room (SelfR) versus shared $\mathrm{MNG}^-$ room (SharedR) across all six merge rules.]}}
+\label{tab:supp_self_room}
+\end{table*}

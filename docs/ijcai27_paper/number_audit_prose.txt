@@ -1,0 +1,200 @@
+# Numbers appearing in main.tex, sections/*.tex, and supplementary.tex (for manual check)
+
+- `main.tex:1`: ['-27', '-27']  |  `%%%% IJCAI--27 Submission Skeleton (STRICTLY IJCAI-27 COMPLIANT, NO AI-WRITTEN PROSE)`
+- `main.tex:2`: ['7', '2']  |  `%%%% 7 content pages max + at most 2 pages for Ethical Statement, Use of AI, and References.`
+- `main.tex:3`: ['3', '9']  |  `%%%% All tables auto-generated from paper_pack_v3 CSVs at 9pt (\small), default \arraystretch.`
+- `main.tex:4`: ['9', '7.0', '506']  |  `%%%% All figures are 9pt vector PDFs at exact print width (7.0 in = 506pt), grayscale-safe.`
+- `main.tex:10`: ['27']  |  `\usepackage{ijcai27}`
+- `main.tex:12`: ['-27']  |  `% Official IJCAI-27 packages (zero margin/float-spacing overrides!)`
+- `main.tex:17`: ['8']  |  `\usepackage[utf8]{inputenc}`
+- `main.tex:33`: ['2027.1']  |  `/TemplateVersion (IJCAI.2027.1)`
+- `main.tex:49`: ['200', '18', '59', '05', '01']  |  `% TAM VIẾT (Tóm tắt, tối đa 200 từ --- hạn nộp 18:59 ngày 05/01):`
+- `main.tex:50`: ['1.1', '-1.9', '2', '3']  |  `% - Nguồn duy nhất: PHIEU_DU_KIEN.md (Mục 1.1--1.9, Mục 2 Không được viết, Mục 3 Phải nói thẳng).`
+- `main.tex:51`: ['3']  |  `% - 3 trọng tâm theo thứ tự chốt:`
+- `main.tex:52`: ['1', '2', '2', '6', '6', '+1.02', '+2.03', '+1.22', '+2.28', '6', '6', '5', '5', '+4.7', '+8.5']  |  `%   (1) Cổng room 2 lượt tự ước lượng và tự nới theo độ phân tán e^{2s} cho neo Known: cắm được vào 6/6 luật gộp, tăng A`
+- `main.tex:53`: ['2', '-2', '1.71', '13', '1.45', '13', '11', '18', '24', '+1.11', '16', '20', '+1.41', '18', '18', '+11.4', '15', '15', '+9.0', '16', '16', '10', '+4.0', '2', '+2.3']  |  `%   (2) MNG-2p-s: hạng trung bình tốt nhất (1.71/13 D_U; 1.45/13 Test), thắng tốt nhất trong 11 baseline gốc không room `
+- `main.tex:54`: ['3', '12', '4', '2', '2', '6', '2', '0.95', '-12.19']  |  `%   (3) Bộ đánh giá: 12 baseline, 4 host (BaCon, SimGCD, SelEx, RLCD), 2 backbone (DINOv2, DINO), 6 tập dữ liệu, cả 2 cá`
+- `main.tex:55`: ['2', '19', '24', '+9.4', '12', '1', '4', '4']  |  `% - TUYỆT ĐỐI KHÔNG đưa các câu bị bác ở Mục 2 (không 19/24 best-of-all, không W_aa +9.4, không 12x nhanh hơn, không cú `
+- `main.tex:56`: ['200']  |  `\textbf{[TAM VIET: Abstract ($\le 200$ words; xem ghi chu trong \texttt{main.tex} va \texttt{PHIEU\_DU\_KIEN.md}).]}`
+- `main.tex:59`: ['01']  |  `\input{sections/01_introduction}`
+- `main.tex:60`: ['02']  |  `\input{sections/02_related_work}`
+- `main.tex:61`: ['03']  |  `\input{sections/03_method}`
+- `main.tex:62`: ['04']  |  `\input{sections/04_experiments}`
+- `main.tex:63`: ['05']  |  `\input{sections/05_discussion_conclusion}`
+- `main.tex:67`: ['4', '-6']  |  `% TAM VIẾT (Tuyên bố đạo đức, 4-6 dòng):`
+- `main.tex:68`: ['100', '100', '19']  |  `% - Dữ liệu đều là bộ benchmark ảnh công khai (IN100, C100, Herb19, Cars, Aircraft, CUB), không dữ liệu cá nhân.`
+- `main.tex:69`: ['200']  |  `% - Lưu ý trung thực: cải thiện trung bình theo lớp nhưng hiệu quả trên lớp hiếm Novel (uFew) và Micro All ở một số chế `
+- `main.tex:70`: ['4', '-6']  |  `\textbf{[TAM VIET: Ethical Statement (4--6 dong).]}`
+- `main.tex:73`: ['2027', '5', '-8']  |  `% TAM VIẾT (Tuyên bố sử dụng AI theo quy định IJCAI 2027, 5-8 dòng):`
+- `sections/01_introduction.tex:4`: ['1', '0.8', '-0.9', '3', '-4', '3']  |  `% TAM VIẾT (Mục 1 --- Introduction, gợi ý ~0.8--0.9 trang, khoảng 3-4 đoạn + danh sách 3 đóng góp):`
+- `sections/01_introduction.tex:5`: ['1', '2022', '2023', '2023', '2025', '2009', '-2', '18', '18', '+11.4', '15', '15', '+9.0', '1.4']  |  `% - Đoạn 1 (Bài toán & nút cổ chai hậu xử lý): Giới thiệu GCD dài đuôi (trích \cite{vaze2022gcd,wen2023simgcd,bacon2023d`
+- `sections/01_introduction.tex:6`: ['2', '50', '50']  |  `% - Đoạn 2 (Vấn đề thực tế của neo Known & giới hạn các phương pháp gộp): Giữ neo Known giúp tránh gộp hai lớp đã biết, `
+- `sections/01_introduction.tex:7`: ['3', '3']  |  `% - Đoạn 3 (Tóm tắt hướng tiếp cận & 3 đóng góp theo đúng thứ tự đã chốt):`
+- `sections/01_introduction.tex:8`: ['1', '2', '1', '6', '6', '6', '5', '5', '+4.7', '+8.5']  |  `%   1) Cổng room hai lượt thích nghi độ phân tán e^{2s} cho neo Known: tự ước lượng từ Pass 1 không dùng nhãn D_U/Test l`
+- `sections/01_introduction.tex:9`: ['2', '-2', '1.71', '13', '1.45', '13', '11', '18', '24', '+1.11', '16', '20', '+1.41', '16', '16', '10', '+4.0', '2', '+2.3', '57.68', '57.58']  |  `%   2) MNG-2p-s (gộp láng giềng hai chiều chuẩn hóa theo thể tích có W_{aa} kết hợp cổng room trên): đạt hạng trung bình`
+- `sections/01_introduction.tex:10`: ['3', '12', '4', '2', '2', '6']  |  `%   3) Bộ đánh giá so sánh rộng & trung thực: 12 baseline, 4 host (BaCon, SimGCD, SelEx, RLCD), 2 backbone (DINOv2, DINO`
+- `sections/01_introduction.tex:11`: ['2', '1']  |  `% - Chú ý Mục 2 PHIEU_DU_KIEN: KHÔNG dùng từ assumption-free/completely/load-bearing; KHÔNG đưa cú sốc epoch 1 vào Intro`
+- `sections/01_introduction.tex:12`: ['1', '0.8', '01']  |  `\noindent\textbf{[TAM VIET --- Section 1 (Introduction, $\sim 0.8$ trang): xem gach dau dong va so trong \texttt{section`
+- `sections/01_introduction.tex:13`: ['2022', '2023', '2023', '2025', '2009']  |  `\nocite{vaze2022gcd,wen2023simgcd,bacon2023dagcd,liu2025rlcd,xiong2009kmeans}`
+- `sections/02_related_work.tex:4`: ['2', '0.45', '-0.55', '3']  |  `% TAM VIẾT (Mục 2 --- Related Work, gợi ý ~0.45--0.55 trang, 3 đoạn ngắn):`
+- `sections/02_related_work.tex:5`: ['1']  |  `% - Đoạn 1 (Generalized Category Discovery & Long-Tail GCD):`
+- `sections/02_related_work.tex:6`: ['2022', '2023', '2023', '2023', '2024', '2024', '2024', '2024']  |  `%   + Nền tảng GCD: Vaze et al. \cite{vaze2022gcd}, SimGCD \cite{wen2023simgcd}, PromptCAL \cite{zhang2023promptcal}, In`
+- `sections/02_related_work.tex:7`: ['2023', '2024', '2025', '2025', '2025', '2', '2021', '2024', '2']  |  `%   + Long-Tail GCD (chủ yếu can thiệp pha huấn luyện): BaCon \cite{bacon2023dagcd}, Li et al. \cite{li2024ltgcd}, LTL \`
+- `sections/02_related_work.tex:8`: ['2026']  |  `%   + Ước lượng số lớp chưa biết (unknown C): SEE-K \cite{yan2026seek} và các phương pháp ước lượng bậc mô hình; nêu rõ `
+- `sections/02_related_work.tex:9`: ['2']  |  `% - Đoạn 2 (Gom cụm đồ thị & phân cấp gần nhất --- BẮT BUỘC đối chiếu đúng bài gốc):`
+- `sections/02_related_work.tex:10`: ['2000', '2011']  |  `%   + Normalized Cut \cite{shi2000ncut} & GANC \cite{tabatabaei2011ganc}: lưu ý thể tích đã bao gồm liên kết nội bộ W_{a`
+- `sections/02_related_work.tex:11`: ['2012']  |  `%   + Graph Degree Linkage (GDL) \cite{zhang2012gdl}: đồ thị k-NN có hướng, triệt liên kết một chiều bằng tích W_{ab}W_{`
+- `sections/02_related_work.tex:12`: ['2019', '1', '1963']  |  `%   + FINCH \cite{sarfraz2019finch}: phân cấp láng giềng 1-NN không tham số; Ward \cite{ward1963hierarchical} & Cap-Ward`
+- `sections/02_related_work.tex:13`: ['2024', '5']  |  `%   + GCA \cite{otholt2024gca}: sửa lỗi bản cũ! GCA gốc CÓ HUẤN LUYỆN (phân cụm mịn kiểu SCAN rồi học đầu gộp cụm trên V`
+- `sections/02_related_work.tex:14`: ['3', '5', '6']  |  `% - Đoạn 3 (Tách biệt vị trí của bài): MNG tách rõ hai thành phần (khung gộp 5C + đồ thị thưa và cổng room hai lượt thíc`
+- `sections/02_related_work.tex:15`: ['2', '0.5', '02']  |  `\noindent\textbf{[TAM VIET --- Section 2 (Related Work, $\sim 0.5$ trang): xem gach dau dong va cac khoa trich dan trong`
+- `sections/02_related_work.tex:16`: ['2023', '2023', '2024', '2024', '2024', '2024', '2024', '2025', '2025', '2021', '2024', '2', '2000', '2011', '2012', '2019', '1963', '2024', '2026', '1955']  |  `\nocite{zhang2023promptcal,rastegar2023infosieve,rastegar2024selex,hao2024cipr,wang2024sptnet,choi2024cms,li2024ltgcd,ho`
+- `sections/03_method.tex:4`: ['3', '1.3', '-1.5', '1', '1']  |  `% TAM VIẾT (Mục 3 --- Method, gợi ý ~1.3--1.5 trang gồm các công thức + Hình 1 + Thuật toán 1 đã dựng sẵn):`
+- `sections/03_method.tex:5`: ['1', '1', '2', '4', '1.1']  |  `% - Giải thích ký hiệu đầu vào: D_L = {(x_i, y_i)}_{i=1}^{N_L} (K lớp Known), X_U = {x_j}_{j=1}^N (C tổng số lớp), vecto`
+- `sections/03_method.tex:6`: ['100%', '3']  |  `% - Bố cục công thức & thuật toán dưới đây đã khóa khớp 100% với mng_v3_core.py (không thu nhỏ công thức bằng \small).`
+- `sections/03_method.tex:7`: ['3', '4', '-6']  |  `\noindent\textbf{[TAM VIET --- Mo dau Muc 3 (Problem Setup, 4--6 dong): gioi thieu ky hieu $D_L, X_U, K, C$, dan Hinh~\r`
+- `sections/03_method.tex:11`: ['1']  |  `\includegraphics[width=\textwidth]{figures/fig1_method_architecture.pdf}`
+- `sections/03_method.tex:12`: ['1', '3', '-4', '4', '5', '1', '2', '-2', '5', '6', '2']  |  `% TAM VIẾT (Chú thích Hình 1, 3-4 dòng): mô tả 4 bước (5C micro + K neo -> đồ thị mutual k-NN Jaccard W giữ W_{aa} -> Pa`
+- `sections/03_method.tex:13`: ['1', '-2']  |  `\caption{\textbf{[TAM VIET: Figure 1 caption --- overview of MNG-2p-s and the plug-in dispersion-adaptive anchor room ga`
+- `sections/03_method.tex:20`: ['3.1', '10', '-12', '1', '5']  |  `% TAM VIẾT (Mục 3.1, ~10-12 dòng giải thích các công thức (1)-(5) bên dưới):`
+- `sections/03_method.tex:21`: ['5']  |  `% - Khởi tạo M = K + M_U nút trên X_A = [X_L; X_U], với M_U = min(N, 5C) micro-prototype từ greedy cosine k-means và K n`
+- `sections/03_method.tex:22`: ['3']  |  `% - Đồ thị k-NN hai chiều M_mut = A \odot A^\top trọng số Jaccard (3), ma trận kề nút W = Q^\top w Q.`
+- `sections/03_method.tex:23`: ['4', '1']  |  `% - Thể tích vol(a) (4) bao gồm cả liên kết nội bộ W_{aa}, cập nhật cộng dồn vol(a) <- vol(a) + vol(b). NHẮC: KHÔNG nhận`
+- `sections/03_method.tex:24`: ['5']  |  `% - Điểm gộp MNG s(a,b) (5) so với các luật khác trên cùng đồ thị (GANC, GDL, Sparse-AvgLink, GCA-Agg).`
+- `sections/03_method.tex:25`: ['3.1', '1', '5']  |  `\noindent\textbf{[TAM VIET --- Giai thich Muc 3.1 quanh cac phuong trinh (1)--(5).]}`
+- `sections/03_method.tex:28`: ['4', '2.5']  |  `k &= \max\!\big(4,\; \mathrm{round}(2.5\sqrt{N/C})\big), \\`
+- `sections/03_method.tex:29`: ['3', '4']  |  `m_{\min} &= \max\!\big(3,\; \mathrm{round}(k/4)\big).`
+- `sections/03_method.tex:32`: ['2', '+1', '1', '0']  |  `w_{ij} = \frac{(B B^\top)_{ij}}{2(k+1) - (B B^\top)_{ij}} \quad \text{if } (M_{\mathrm{mut}})_{ij} = 1, \text{ else } 0,`
+- `sections/03_method.tex:35`: ['0', '1']  |  `where $B = A + I$ and $M_{\mathrm{mut}} = A \odot A^\top$ for directed $k$-NN adjacency $A$. With node assignment matrix`
+- `sections/03_method.tex:37`: ['0', '-1']  |  `\mathrm{vol}(a) = \sum_{b=0}^{M-1} W_{ab} = W_{aa} + \sum_{b \neq a} W_{ab},`
+- `sections/03_method.tex:41`: ['10', '-9']  |  `s(a, b) = \frac{W_{ab}}{\max\!\big(\min(\mathrm{vol}(a), \mathrm{vol}(b)),\; \epsilon\big)}, \quad \epsilon = 10^{-9}.`
+- `sections/03_method.tex:48`: ['3.2', '14', '-18', '2']  |  `% TAM VIẾT (Mục 3.2, ~14-18 dòng giải thích rõ ràng các chi tiết phản biện 2 hỏi):`
+- `sections/03_method.tex:49`: ['1', '2']  |  `% - Hai ràng buộc khi gộp heap: (1) Anchor Lock cấm gộp a<K với b<K; (2) Anchor Room chặn gộp neo a<K với nút tự do b>=K`
+- `sections/03_method.tex:50`: ['2', '6', '8']  |  `% - Trình bày rõ cách ước lượng 2 lượt (6)-(8):`
+- `sections/03_method.tex:51`: ['1', '2', '1']  |  `%   + Pass 1 chạy chính thuật toán với R_a = +\infty (cùng cơ chế dự phòng cosin, cắt cây và gán tâm gần nhất như Pass 2`
+- `sections/03_method.tex:52`: ['3', '5', '1']  |  `%   + Tập neo hợp lệ A_val = {a < K : n_{L,a} >= 3}. Nếu |A_val| < 5, trả về luôn phân vùng Pass 1 (MNG^-).`
+- `sections/03_method.tex:53`: ['0.5', '0.1', '10', '1.4826', '1.5', '2', '5']  |  `%   + Ngược lại tính r_a (làm trơn tử số bằng max(..., 0.5)), trung vị \hat{r} = max(0.1, med r_a) KHÔNG kẹp trần trên 1`
+- `sections/03_method.tex:54`: ['1.5', '2']  |  `%   + Giải thích trực giác: khi D_L và D_U đồng dạng (s nhỏ), hệ số gần 1.5 bảo vệ cụm Novel khỏi bị neo Known nuốt; khi`
+- `sections/03_method.tex:55`: ['3', '2']  |  `% - Nêu rõ 3 chi tiết kỹ thuật Phản biện 2 yêu cầu:`
+- `sections/03_method.tex:58`: ['9', '3.3%', '+1.53']  |  `%   (iii) Bước gán lại tâm cosin cuối cùng KHÔNG áp trần R_a; kiểm toán tràn room ở Bảng S9 cho thấy chỉ 3.3% neo vượt R`
+- `sections/03_method.tex:59`: ['6', '5']  |  `% - Nêu rõ cổng room này là mô-đun độc lập, cắm trực tiếp được vào 6 luật gộp khác nhau (Bảng \ref{tab:room_plugin} & Bả`
+- `sections/03_method.tex:60`: ['3.2', '6', '8']  |  `\noindent\textbf{[TAM VIET --- Giai thich Muc 3.2 quanh cac phuong trinh (6)--(8), co che fallback/cat cay/gan lai, va t`
+- `sections/03_method.tex:63`: ['3']  |  `A_{\mathrm{val}} &= \{a < K : n_{L,a} \ge 3\}, \quad`
+- `sections/03_method.tex:64`: ['1', '0.5']  |  `r_a = \frac{\max(n^{(1)}_{U,a},\; 0.5)}{n_{L,a}}, \label{eq:ra} \\`
+- `sections/03_method.tex:65`: ['0.1']  |  `\hat{r} &= \max\!\big(0.1,\; \mathrm{med}_{a \in A_{\mathrm{val}}} r_a\big), \label{eq:rhat} \\`
+- `sections/03_method.tex:66`: ['1.4826']  |  `s &= 1.4826\,\mathrm{MAD}_{a \in A_{\mathrm{val}}}(\log r_a), \label{eq:sdisp}`
+- `sections/03_method.tex:71`: ['5']  |  `+\infty, & \text{if } |A_{\mathrm{val}}| < 5, \\`
+- `sections/03_method.tex:72`: ['1.5', '2', '5']  |  `\hat{r}\, n_{L,a}\, \max(1.5,\; e^{2s}) + 5, & \text{otherwise.}`
+- `sections/03_method.tex:78`: ['-2']  |  `\caption{Dispersion-Adaptive Two-Pass MNG (\texttt{MNG-2p-s})}`
+- `sections/03_method.tex:80`: ['2']  |  `\textbf{Input}: $\ell_2$-normed $(X_L, Y_L)$ ($K$ known), $X_U$ ($N$ images), total $C$\\`
+- `sections/03_method.tex:81`: ['0', '1']  |  `\textbf{Output}: Predictions $\hat{y} \in \{0,\dots,C{-}1\}^N$ and unit centres $P$`
+- `sections/03_method.tex:82`: ['1']  |  `\begin{algorithmic}[1]`
+- `sections/03_method.tex:83`: ['1', '2', '5']  |  `\STATE Compute $k, m_{\min}$ via Eqs.~(1)--(2); over-cluster $X_U$ into $\min(N, 5C)$ micros; add $K$ labelled anchors f`
+- `sections/03_method.tex:85`: ['1', '1', '1']  |  `\STATE \textbf{Pass 1 ($\mathrm{MNG}^-$):} Run heap merge by Eq.~\eqref{eq:ratio} with $R_a{=}+\infty$ (anchor--anchor l`
+- `sections/03_method.tex:86`: ['5', '1', '1']  |  `\STATE Compute $A_{\mathrm{val}}$ via Eq.~\eqref{eq:ra}; \textbf{if} $|A_{\mathrm{val}}| < 5$ \textbf{then return} $(\ha`
+- `sections/03_method.tex:88`: ['2']  |  `\STATE \textbf{Pass 2:} Re-run heap merge on cached $W$ blocking anchor merges ($a{<}K$) whenever $\mathrm{size}(a)+\mat`
+- `sections/03_method.tex:90`: ['2']  |  `\STATE Cut at last step with $\ge C{-}K$ eligible free groups (else last step at max count); compute $\ell_2$-normalized`
+- `sections/04_experiments.tex:7`: ['4.1', '0.45']  |  `% TAM VIẾT (Mục 4.1 --- Setup, gợi ý ~0.45 trang):`
+- `sections/04_experiments.tex:8`: ['6', '100', '100', '100', '100', '100', '100', '19', '683', '10']  |  `% - 6 benchmark: IN100-LT (IR 100, C=100), C100-LT (IR 100, C=100), Herbarium 19 (C=683, tự nhiên dài đuôi, không có Tes`
+- `sections/04_experiments.tex:9`: ['4', '2', '2', '16', '5', '21', '3', '78', '24', '20', '3']  |  `% - 4 host (BaCon, SimGCD, SelEx, RLCD) trên 2 backbone (DINOv2 chính; DINO ViT-B/16 ở Bảng \ref{tab:dino_trans}); ghi r`
+- `sections/04_experiments.tex:11`: ['100%']  |  `%   + Strictly inductive Test: mọi phương pháp đều khớp 100% trên D_U rồi gán cosin gần nhất sang Test.`
+- `sections/04_experiments.tex:12`: ['0', '-1', '-2', '-5', '200', '4']  |  `%   + Hai cách chấm: Hungarian (All, Old, New) và Keep-Known (All_kp, Old_kp, New_kp, cố định ID 0..K-1; n/a cho k-means`
+- `sections/04_experiments.tex:13`: ['0', '18', '15']  |  `%   + SelEx HEAD là n/a vì không có đầu phân loại tuyến tính (file đặc trưng lưu logits toàn 0); trung bình HEAD tính tr`
+- `sections/04_experiments.tex:14`: ['12', '1', '2', '-5', '-5', '-5', '-5', '-5']  |  `% - 12 baseline (chia rõ Nhóm A không room ở Bảng \ref{tab:main_du_test} vs nhóm cắm room ở Bảng \ref{tab:room_plugin} &`
+- `sections/04_experiments.tex:15`: ['1.1', '3.6', '4', '7', '4', '2', '3', '18', '24', '20', '6', '6', '5', '5']  |  `% - Trung thực về chọn siêu tham số (PHIEU_DU_KIEN Mục 1.1 & 3.6): 4 hằng số gốc chọn trên 7 lượt phát triển (4 hàng DEV`
+- `sections/04_experiments.tex:16`: ['4.1', '0.45', '04']  |  `\noindent\textbf{[TAM VIET --- Section 4.1 (Setup \& Protocol, $\sim 0.45$ trang): xem gach dau dong trong \texttt{secti`
+- `sections/04_experiments.tex:18`: ['1']  |  `\input{tables/tab1_main_du_test}`
+- `sections/04_experiments.tex:23`: ['4.2', '1', '2', '0.65']  |  `% TAM VIẾT (Mục 4.2 --- Kết quả chính Bảng 1 & Bảng 2, gợi ý ~0.65 trang):`
+- `sections/04_experiments.tex:24`: ['1.3', '1.4']  |  `% - Dữ kiện Bảng \ref{tab:main_du_test} (PHIEU_DU_KIEN Mục 1.3 & 1.4):`
+- `sections/04_experiments.tex:25`: ['11', '-2', '18', '24', '+1.11', '14', '20', '16', '20', '+1.41', '13', '16', '18', '18', '+11.36', '15', '15', '+8.99', '16', '18', '+6.87', '-0.5', '-6.5', '15', '15', '+8.97']  |  `%   + So với 11 baseline không room (Nhóm A): MNG-2p-s thắng 18/24 D_U (+1.11 pp, held-out 14/20) và 16/20 Test quy nạp `
+- `sections/04_experiments.tex:26`: ['13', '1', '2', '-2', '1', '1.71', '1.45', '1.40', '1.29', '9', '1.20', '9']  |  `%   + Hạng trung bình trên 13 phương pháp (Bảng S1/S2): MNG-2p-s đứng #1 (1.71 D_U; 1.45 Test; 1.40 Micro Test; 1.29/9 &`
+- `sections/04_experiments.tex:27`: ['12', '0.0164', '0.00059', '-5', '17', '24', '+0.51', '14', '20', '+0.47', '17', '20', '+0.53', '14', '16', '+0.59', '12', '13', '24', '+0.09', '14', '20', '+0.33']  |  `%   + So với đủ 12 baseline (kể cả đã gắn room R_a): thắng từng baseline với p_Holm <= 0.0164 D_U và <= 0.00059 Test; vs`
+- `sections/04_experiments.tex:28`: ['3.1', '3.2', '3.5']  |  `% - PHẢI NÓI THẲNG ngay tại đây (PHIEU_DU_KIEN Mục 3.1, 3.2, 3.5):`
+- `sections/04_experiments.tex:29`: ['19', '24', '12', '24', '1', '57.68', '57.58', '0.46', '-5', '-0.12', '-0.42']  |  `%   + GANC-noR là đối thủ mạnh nhất của Nhóm A ở 19/24 hàng D_U; 12/24 hàng chênh tuyệt đối < 1 pp; khi bỏ room thì MNG^`
+- `sections/04_experiments.tex:30`: ['4', '-2', '63.54', '9', '24', '5.3', '100', '75.8', '76.8', '8.3', '100']  |  `%   + Theo ảnh (Micro All, Bảng S4): MNG-2p-s trung bình cao nhất (63.54) nhưng chỉ đứng đầu 9/24 hàng; GCA-Agg+R hơn 5.`
+- `sections/04_experiments.tex:31`: ['-5', '-50', '50', '50', '-2', '13', '24', '+0.20', '12', '20', '+0.55', '6', '-5', '22', '-23', '24', '+3.34', '+4.21', '18', '-19', '20', '+2.94', '+3.76']  |  `%   + Nếu đưa AvgLink-5C-50 (dùng tiên nghiệm 50/50) vào Nhóm A thì MNG-2p-s chỉ thắng 13/24 (+0.20) và 12/20 (+0.55); n`
+- `sections/04_experiments.tex:32`: ['4.2', '0.65', '1', '4', '6']  |  `\noindent\textbf{[TAM VIET --- Section 4.2 (Main Results, $\sim 0.65$ trang): phan tich Bang~\ref{tab:main_du_test}, dan`
+- `sections/04_experiments.tex:34`: ['2']  |  `\input{tables/tab2_room_plugin}`
+- `sections/04_experiments.tex:39`: ['4.3', '1', '2', '0.45']  |  `% TAM VIẾT (Mục 4.3 --- Đóng góp 1: Bảng 2, gợi ý ~0.45 trang):`
+- `sections/04_experiments.tex:40`: ['1.2', '3.4']  |  `% - Dữ kiện Bảng \ref{tab:room_plugin} (PHIEU_DU_KIEN Mục 1.2 & 3.4):`
+- `sections/04_experiments.tex:41`: ['1', '6', '6', '+1.02', '+2.03', '21', '-24', '24', '6', '6', '+1.22', '+2.28', '18', '-20', '20', '5', '5', '0.06']  |  `%   + Cắm cùng trần R_a (từ Pass 1 của MNG^-) giúp cả 6/6 luật gộp tăng All: +1.02 đến +2.03 pp D_U (21--24/24 hàng, 6/6`
+- `sections/04_experiments.tex:42`: ['2', '3.4', '-0.46', '+0.04', '51.88', '51.74', '+2.74', '6', '+4.71', '+7.23', '+5.71', '+8.50']  |  `%   + Báo cả 2 cách chấm (PHIEU_DU_KIEN Mục 3.4): trên D_U, New Hungarian hầu như không tăng (-0.46 đến +0.04 pp; riêng `
+- `sections/04_experiments.tex:43`: ['5', '5', '1', '-2', '+0.03', '+0.39']  |  `%   + Dẫn kiểm chứng tự ước lượng (Bảng S5): cả 5 luật tự tính room từ Pass 1 của chính nó đều tăng mạnh, không luật nào`
+- `sections/04_experiments.tex:44`: ['9', '7.04%', '+1.53', '29.9%', '30.2%', '3.3%']  |  `%   + Dẫn kiểm toán tràn room (Bảng S9): gán lại cosin đổi 7.04% nhãn, tăng All +1.53 pp, giữ nhiễm Known 29.9% -> 30.2%`
+- `sections/04_experiments.tex:45`: ['4.3', '0.45', '5', '9']  |  `\noindent\textbf{[TAM VIET --- Section 4.3 (Plug-In Room Gate, $\sim 0.45$ trang): phan tich Bang~\ref{tab:room_plugin},`
+- `sections/04_experiments.tex:49`: ['2']  |  `\includegraphics[width=\textwidth]{figures/fig2_ir_and_ratio_stress.pdf}`
+- `sections/04_experiments.tex:50`: ['2', '3', '-4', '1', '200', '4', '-2', '1.5', '-7.33', '16', '16', '10', '+4.0', '100', '200', '-5', '74.3', '72.8', '74.1', '72.5', '0.33', '17.6', '4', '9', '-2', '17.6', '50', '50', '2', '1.5', '10', '17.6', '7.4', '10.2', '1']  |  `% TAM VIẾT (Chú thích Hình 2, 3-4 dòng): (a) quét lệch hình dạng IR=1..200 (trung bình 4 tổ hợp, D_L cân bằng / D_U lệch`
+- `sections/04_experiments.tex:51`: ['2', '1', '200', '4', '0.33', '17.6', '4']  |  `\caption{\textbf{[TAM VIET: Figure 2 caption --- (a) controlled imbalance sweep ($\mathrm{IR}=1$--$200$, mean of 4 pools`
+- `sections/04_experiments.tex:55`: ['200']  |  `\subsection{Imbalance Mismatch, Split-Ratio Stress, DINO, Herbarium 200ep, and Ablations}`
+- `sections/04_experiments.tex:58`: ['4.4', '2', '3', '4', '5', '0.85', '4']  |  `% TAM VIẾT (Mục 4.4 --- Hình 2 + Bảng 3, 4, 5, gợi ý ~0.85 trang, 4 đoạn ngắn):`
+- `sections/04_experiments.tex:59`: ['1', '1.8', '3.7', '3.11', '3.12']  |  `% - Đoạn 1 (Hình \ref{fig:stress}: lệch phân bố IR & tỷ lệ nhãn; PHIEU_DU_KIEN Mục 1.8, 3.7, 3.11, 3.12):`
+- `sections/04_experiments.tex:60`: ['2', '10', '-2', '1.5', '0', '16', '-7.33', '9', '16', '-0.05', '7', '-5', '16', '16', '+4.00', '-5', '1', '10', '50', '100', '200', '74.1', '72.5', '74.3', '72.8', '100', '50', '-5', '4.3', '-6.3', '-2', '-0.05']  |  `%   + Hình 2(a) IR>=10: MNG-2p-s cứu sụp đổ của bản 1.5x (0/16 -7.33 -> 9/16 -0.05 so với max 7 baseline), thắng GANC-5C`
+- `sections/04_experiments.tex:61`: ['2', '0.33', '17.6', '-2', '17.3', '-17.8', '+4.8', '+16.9', '10', '1', '1', '7.4', '10.2', '0', '65.1', '50', '50', '58.8', '-5', '-2', '65.0', '64.7', '66.0', '65.1']  |  `%   + Hình 2(b) tỷ lệ 0.33..17.6x: MNG-2p-s tránh gãy tại 17.3--17.8x (+4.8 đến +16.9 pp so với bản clip 10). Thêm 1 câu`
+- `sections/04_experiments.tex:62`: ['2', '16', '1.9', '3.7', '3.9']  |  `% - Đoạn 2 (Bảng \ref{tab:dino_trans}: DINO ViT-B/16; PHIEU_DU_KIEN Mục 1.9, 3.7, 3.9):`
+- `sections/04_experiments.tex:63`: ['-2', '-2', '4', '6', '100', '100', '80.4', '2', '80.4', '80.3', '200', '2', '82.0', '2', '81.5', '-0.12', '+0.42']  |  `%   + Dùng MNG-2p-s mặc định (không cờ balanced). Trên Test_trans, MNG-2p-s đứng đầu 4/6 hàng; nói thẳng ở IN100 BaCon 1`
+- `sections/04_experiments.tex:64`: ['7', '100', '100', '77.2', '75.8', '100', '65.87', '65.86', '100', '100', '59.86', '59.76', '100', '53.3', '53.9', '100', '200', '75.7', '75.9']  |  `%   + Một câu tóm tắt Test quy nạp DINO (Bảng S7): vượt rõ ở IN100 BaCon 100e (77.2 vs 75.8), hòa trong phạm vi SD ở IN1`
+- `sections/04_experiments.tex:65`: ['3', '200', '200', '2', '8', '1.9', '3.3', '3.8']  |  `% - Đoạn 3 (Bảng \ref{tab:herb200}: Herbarium 200ep & DINOv2 đóng băng Bảng S8; PHIEU_DU_KIEN Mục 1.9, 3.3, 3.8):`
+- `sections/04_experiments.tex:66`: ['200', '-2', '59.2%', '+4.5', '59.2', '58.7', '60.2', '200', '-2', '50.7%', '57.2', '56.1']  |  `%   + Herbarium 200ep Micro: BaCon + MNG-2p-s đạt 59.2% (hơn GANC +4.5 pp, ngang CiPR 59.2, vượt SimGCD 58.7, dưới RLCD `
+- `sections/04_experiments.tex:67`: ['2', '8', '6', '1', '-2', '52.08%', '+2.28', '100', '-5', '84.9', '83.7', '82.7', '100', '74.4', '73.3']  |  `%   + DINOv2 đóng băng (Bảng S8, 6 tập, 1 lượt/tập): MNG-2p-s trung bình cao nhất 52.08% (MNG^- hơn GANC-noR +2.28 pp), `
+- `sections/04_experiments.tex:68`: ['4', '10', '1.7', '1.9', '3.5']  |  `% - Đoạn 4 (Bảng \ref{tab:ablation}: Ablation thống nhất & Thời gian Bảng S10; PHIEU_DU_KIEN Mục 1.7, 1.9, 3.5):`
+- `sections/04_experiments.tex:69`: ['1', '-2', '-7.12', '-5.09', '-6.61', '-4.49', '-5.50', '-4.32', '-3.35', '-2.73', '-2.13', '-0.60', '-0.42', '-0.35', '50', '50', '2', '+0.5', '+1.2']  |  `%   + Nêu rõ đóng góp từng thành phần dưới 1 giao thức duy nhất MNG-2p-s (bỏ W_{aa}: -7.12 High-IR / -5.09 FG trên D_U; `
+- `sections/04_experiments.tex:70`: ['10', '0.95', '12.19', '19', '367', '1.18', '-5']  |  `%   + Thời gian chạy (Bảng S10): 0.95 s (CUB) đến 12.19 s (Herbarium 19, 367 MB RAM / 1.18 GB VRAM), chậm hơn SSKM/CW-5C`
+- `sections/04_experiments.tex:71`: ['4.4', '200', '0.85', '200']  |  `\noindent\textbf{[TAM VIET --- Section 4.4 (Stress Tests, DINO, Herbarium 200ep, Ablation \& Runtime, $\sim 0.85$ trang)`
+- `sections/04_experiments.tex:73`: ['3']  |  `\input{tables/tab3_dino_trans}`
+- `sections/04_experiments.tex:74`: ['4']  |  `\input{tables/tab4_ablation}`
+- `sections/04_experiments.tex:75`: ['5', '200']  |  `\input{tables/tab5_herb_200ep}`
+- `sections/05_discussion_conclusion.tex:4`: ['5', '0.45', '-0.55']  |  `% TAM VIẾT (Mục 5 --- Discussion, Limitations & Conclusion, gợi ý ~0.45--0.55 trang):`
+- `sections/05_discussion_conclusion.tex:5`: ['3.1', '-3.12']  |  `% - PHẢI NÓI THẲNG toàn bộ giới hạn chính (PHIEU_DU_KIEN Mục 3.1--3.12):`
+- `sections/05_discussion_conclusion.tex:6`: ['1', '4']  |  `%   1) Biết trước tổng số lớp C (chưa tích hợp bộ ước lượng C như SEE-K; độ nhạy \hat{C}/C ở Hình S4).`
+- `sections/05_discussion_conclusion.tex:7`: ['2', '4', '7', '2', '3', '18', '-0.89', '-0.63', '1.5', '50', '50']  |  `%   2) Tính hậu nghiệm: 4 hằng số gốc chọn trên 7 lượt phát triển và hệ số phân tán e^{2s} sửa sau khi thấy lỗi E3/18x; `
+- `sections/05_discussion_conclusion.tex:8`: ['3', '+0.5', '7.4', '10.2', '9', '24', '100', '200']  |  `%   3) Khoảng cách hẹp với GANC trong cùng khung (hòa khi không room trên D_U thường; +0.5 pp khi có room; thua nhẹ trên`
+- `sections/05_discussion_conclusion.tex:9`: ['4']  |  `%   4) Tương quan p-value giữa các hàng cùng tập dữ liệu và lợi ích nhỏ trên CUB cho một số luật.`
+- `sections/05_discussion_conclusion.tex:10`: ['3', '-4', '6', '-2', '0.95', '-12.19']  |  `% - Chốt ngắn 3-4 dòng: tóm lược giá trị thực tiễn của cổng room thích nghi (cắm được vào 6 luật) và MNG-2p-s (0.95--12.`
+- `sections/05_discussion_conclusion.tex:11`: ['1', '6']  |  `% - TUYỆT ĐỐI bỏ câu cũ "Class-adaptive room remains open" và bỏ mọi mã nội bộ E1--E6B.`
+- `sections/05_discussion_conclusion.tex:12`: ['5', '0.5', '05']  |  `\noindent\textbf{[TAM VIET --- Section 5 (Discussion, Limitations \& Conclusion, $\sim 0.5$ trang): xem gach dau dong tr`
+- `supplementary.tex:1`: ['-27']  |  `%%%% Supplementary Material Skeleton for IJCAI--27 Submission`
+- `supplementary.tex:2`: ['-27', '9', '100%']  |  `%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs (ZERO PNGs), NO AI-written prose.`
+- `supplementary.tex:8`: ['27']  |  `\usepackage{ijcai27}`
+- `supplementary.tex:13`: ['8']  |  `\usepackage[utf8]{inputenc}`
+- `supplementary.tex:25`: ['2027.1']  |  `/TemplateVersion (IJCAI.2027.1)`
+- `supplementary.tex:40`: ['12']  |  `\section{Full 12-Baseline Comparisons, Keep-Known, and Image-Average Micro Accuracy}`
+- `supplementary.tex:41`: ['4', '-6', '1', '12', '2', '12', '3', '4', '4', '18', '15']  |  `% TAM VIẾT (Phụ lục A, 4-6 dòng): dẫn Bảng S1 (D_U đủ 12 baseline + hạng trung bình + Wilcoxon-Holm), Bảng S2 (Test quy `
+- `supplementary.tex:42`: ['12', '12']  |  `\noindent\textbf{[TAM VIET --- Phu luc A: dan Bang~\ref{tab:supp_full12_du}, \ref{tab:supp_full12_test}, \ref{tab:supp_k`
+- `supplementary.tex:44`: ['1', '12']  |  `\input{tables/tabS1_full12_du}`
+- `supplementary.tex:45`: ['2', '12']  |  `\input{tables/tabS2_full12_test}`
+- `supplementary.tex:46`: ['3']  |  `\input{tables/tabS3_keep_known}`
+- `supplementary.tex:47`: ['4']  |  `\input{tables/tabS4_micro_all_du}`
+- `supplementary.tex:50`: ['4']  |  `\section{Self-Estimated Anchor Room and Matched 4-Room AvgLink Comparison}`
+- `supplementary.tex:51`: ['4', '-6', '5', '9', '1', '-2', '6', '8', '10', '4', '-5', '4']  |  `% TAM VIẾT (Phụ lục B, 4-6 dòng): dẫn Bảng S5 (Suite 9: mỗi luật tự ước lượng room từ Pass 1 của chính nó, không luật nà`
+- `supplementary.tex:52`: ['4']  |  `\noindent\textbf{[TAM VIET --- Phu luc B: dan Bang~\ref{tab:supp_self_room} va \ref{tab:supp_matched_4room}.]}`
+- `supplementary.tex:54`: ['5']  |  `\input{tables/tabS5_self_room}`
+- `supplementary.tex:55`: ['6', '4']  |  `\input{tables/tabS6_matched_4room}`
+- `supplementary.tex:58`: ['16', '2']  |  `\section{Complete DINO ViT-B/16 and Frozen DINOv2 Results}`
+- `supplementary.tex:59`: ['4', '-6', '7', '16', '8', '2', '6', '-5', '100', '100']  |  `% TAM VIẾT (Phụ lục C, 4-6 dòng): dẫn Bảng S7 (DINO ViT-B/16 đủ Test_trans, Test_ind, D_U) và Bảng S8 (DINOv2 đóng băng `
+- `supplementary.tex:62`: ['7']  |  `\input{tables/tabS7_dino_full}`
+- `supplementary.tex:63`: ['8', '2']  |  `\input{tables/tabS8_frozen_dinov2}`
+- `supplementary.tex:67`: ['4', '-6', '9', '24', '7.04%', '+1.53', '3.3%', '10', '0.95', '12.19', '19']  |  `% TAM VIẾT (Phụ lục D, 4-6 dòng): dẫn Bảng S9 (kiểm toán gán lại tâm cosin & tràn room R_a trên 24 hàng D_U: đổi 7.04% n`
+- `supplementary.tex:70`: ['9']  |  `\input{tables/tabS9_overflow_audit}`
+- `supplementary.tex:71`: ['10']  |  `\input{tables/tabS10_runtime_memory}`
+- `supplementary.tex:75`: ['3', '-5', '1', '1', '200', '0.33', '17.8', '7.4', '10.2', '0', '-5', '-2']  |  `% TAM VIẾT (Phụ lục E, 3-5 dòng): dẫn Hình S1 (từng tổ hợp riêng cho quét IR 1..200, từng cấu hình riêng cho tỷ lệ thật `
+- `supplementary.tex:80`: ['1']  |  `\includegraphics[width=\textwidth]{figures/figS1_per_pool_ir_and_ratio.pdf}`
+- `supplementary.tex:81`: ['1', '7.4', '10.2']  |  `% TAM VIẾT (Chú thích Hình S1): từng tổ hợp quét IR, từng cấu hình stress-test tỷ lệ thật, và kết quả CUB BaCon (7.4x, 1`
+- `supplementary.tex:82`: ['1', '7.4', '10.2']  |  `\caption{\textbf{[TAM VIET: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaC`
+- `supplementary.tex:88`: ['6', '-8']  |  `% TAM VIẾT (Phụ lục F, 6-8 dòng):`
+- `supplementary.tex:89`: ['2', '3', '2', '3', '4', '5', '8', '6', '7', '8', '0', '100', '2', '100', '69.4', '46.8', '71.1']  |  `% - Dẫn Hình S2 (cơ chế thể tích nội bộ W_{aa}: điểm cạnh cùng lớp đuôi vs chéo lớp và ablation 3x2), Hình S3 (phân bố k`
+- `supplementary.tex:94`: ['2']  |  `\includegraphics[width=\textwidth]{figures/figS2_volume_mechanism.pdf}`
+- `supplementary.tex:95`: ['2', '3', '2']  |  `\caption{\textbf{[TAM VIET: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagn`
+- `supplementary.tex:101`: ['0.92', '1']  |  `\includegraphics[width=0.92\textwidth]{figures/fig1_rank_size_teaser.pdf}`
+- `supplementary.tex:102`: ['3']  |  `\caption{\textbf{[TAM VIET: Figure S3 caption --- predicted cluster size distributions versus ground truth on long-taile`
+- `supplementary.tex:108`: ['0.95', '2']  |  `\includegraphics[width=0.95\textwidth]{figures/fig2_hyperparam_sensitivity.pdf}`
+- `supplementary.tex:109`: ['4', '5', '2.5', '1.5', '4']  |  `\caption{\textbf{[TAM VIET: Figure S4a caption --- hyperparameter sensitivity around defaults ($\text{MICRO}=5, \alpha=2`
+- `supplementary.tex:115`: ['0.95', '3']  |  `\includegraphics[width=0.95\textwidth]{figures/fig3_unknown_c.pdf}`
+- `supplementary.tex:116`: ['4', '0.8', '1.2']  |  `\caption{\textbf{[TAM VIET: Figure S4b caption --- sensitivity to estimated class count $\hat{C}/C \in [0.8, 1.2]$.]}}`
+- `supplementary.tex:122`: ['0.95']  |  `\includegraphics[width=0.95\textwidth]{figures/shapley_mng_main_D_U.pdf}`
+- `supplementary.tex:123`: ['5', '8']  |  `\caption{\textbf{[TAM VIET: Figure S5 caption --- exact 8-coalition Shapley attribution over $(M, T, K)$ on $D_U$.]}}`
+- `supplementary.tex:129`: ['0.95', '6']  |  `\includegraphics[width=0.95\textwidth]{figures/fig6_qualitative_tsne.pdf}`
+- `supplementary.tex:130`: ['6']  |  `\caption{\textbf{[TAM VIET: Figure S6 caption --- qualitative t-SNE comparison on long-tailed embeddings.]}}`
+- `supplementary.tex:136`: ['0.95', '7']  |  `\includegraphics[width=0.95\textwidth]{figures/fig7_qualitative_cub_failure.pdf}`
+- `supplementary.tex:137`: ['7', '-200']  |  `\caption{\textbf{[TAM VIET: Figure S7 caption --- qualitative CUB-200 analysis showing rescued tail species and residual`
+- `supplementary.tex:143`: ['3']  |  `\includegraphics[width=\textwidth]{figures/figS3_training_trajectories.pdf}`
+- `supplementary.tex:144`: ['8', '0', '-100', '100', '69.4', '46.8', '71.1']  |  `\caption{\textbf{[TAM VIET: Figure S8 caption --- observational fine-tuning trajectories (epochs 0--100) across five ben`

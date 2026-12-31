@@ -1,62 +1,75 @@
 \section{Experiments}
 \label{sec:exp}
 
-\input{tables/main_du}
-\input{tables/main_test}
+\subsection{Experimental Setup and Evaluation Protocol}
+\label{sec:exp_setup}
 
-\subsection{Experimental Setup and Disclosure}
-\paragraph{Benchmarks, Hosts, and Training Budgets.}
-We evaluate on six benchmarks: \textbf{ImageNet-100-LT} (IR 213, $C{=}100$), \textbf{CIFAR-100-LT} (IR 100, $C{=}100$), \textbf{Herbarium 19} (natural IR 46, $C{=}683$), \textbf{Stanford Cars} (IR 10, $C{=}196$), \textbf{FGVC-Aircraft} (IR 10, $C{=}100$), and \textbf{CUB-200} (IR 10, $C{=}200$); Supplementary Section~A adds CIFAR-100-LT (IR 50) and slow-backbone runs. Features use DINOv2 ViT-B/14~\cite{oquab2024dinov2} from four trained hosts plus \textbf{Frozen DINOv2 (0 epochs, 1 run)} as a reference host: BaCon~\cite{bacon2023dagcd}, SimGCD~\cite{wen2023simgcd}, and RLCD~\cite{liu2025rlcd} (reimplemented following the official ICML 2025 codebase on our shared long-tailed splits) train for 100 epochs (50 on Herbarium for BaCon/SimGCD in Table~\ref{tab:main_du}; 200 for RLCD and Table~\ref{tab:herb200}); SelEx~\cite{rastegar2024selex} trains for 20 epochs on IN100/C100 and 50 epochs on Cars/Aircraft/CUB/Herbarium. Trained hosts use 3 random seeds (5 seeds for BaCon on Cars/Aircraft/CUB); all multi-seed results report mean and sample standard deviation ($\mathrm{ddof}{=}1$).
+% TAM VIẾT (Mục 4.1 --- Setup, gợi ý ~0.45 trang):
+% - 6 benchmark: IN100-LT (IR 100, C=100), C100-LT (IR 100, C=100), Herbarium 19 (C=683, tự nhiên dài đuôi, không có Test riêng), Cars / Aircraft / CUB (IR 10, tinh tế).
+% - 4 host (BaCon, SimGCD, SelEx, RLCD) trên 2 backbone (DINOv2 chính; DINO ViT-B/16 ở Bảng \ref{tab:dino_trans}); ghi rõ BaCon trên Cars/Air/CUB dùng 5 seed train, 21 hàng còn lại dùng 3 seed train (tổng 78 lượt train cho 24 hàng D_U & 20 hàng Test quy nạp; mỗi lượt trung bình 3 seed gom cụm).
+% - Ghi rõ giao thức đánh giá:
+%   + Strictly inductive Test: mọi phương pháp đều khớp 100% trên D_U rồi gán cosin gần nhất sang Test.
+%   + Hai cách chấm: Hungarian (All, Old, New) và Keep-Known (All_kp, Old_kp, New_kp, cố định ID 0..K-1; n/a cho k-means, CW-2C, CW-5C, FINCH). Báo cả Macro (theo lớp) và Micro (theo ảnh, Bảng \ref{tab:herb200} & S4).
+%   + SelEx HEAD là n/a vì không có đầu phân loại tuyến tính (file đặc trưng lưu logits toàn 0); trung bình HEAD tính trên 18 hàng D_U / 15 hàng Test.
+% - 12 baseline (chia rõ Nhóm A không room ở Bảng \ref{tab:main_du_test} vs nhóm cắm room ở Bảng \ref{tab:room_plugin} & S1/S2). Ghi chú ngắn gọn cách định nghĩa Cap-Ward, AvgLink-5C, Sparse-AvgLink-5C, GDL-5C, GCA-Agg-5C, GANC-5C.
+% - Trung thực về chọn siêu tham số (PHIEU_DU_KIEN Mục 1.1 & 3.6): 4 hằng số gốc chọn trên 7 lượt phát triển (4 hàng DEV_SET), công thức room e^{2s} chỉnh sau khi xem lỗi E3 & 18x; lưu ý p-value Wilcoxon trên 24/20 hàng không độc lập tuyệt đối nên luôn đọc kèm kết quả theo từng tập (6/6 D_U, 5/5 Test).
+\noindent\textbf{[TAM VIET --- Section 4.1 (Setup \& Protocol, $\sim 0.45$ trang): xem gach dau dong trong \texttt{sections/04\_experiments.tex} \& \texttt{PHIEU\_DU\_KIEN.md}.]}
 
-\paragraph{Hyperparameter Provenance and Evaluation.}
-MNG's four constants ($5C$, $\alpha{=}2.5$, $\beta{=}1.5$, $d{=}4$) were chosen on 7 early development runs (4 main-table rows---BaCon seed 0 on Aircraft, Cars, CUB, and CIFAR-100-LT---plus 3 exploratory runs) using $D_U$/Test class-average accuracy, checked on 13 additional runs, and held strictly fixed thereafter across all benchmarks and hosts. Because those 4 rows involved Novel accuracy during selection, we also report held-out gains excluding them. We report Hungarian-matched~\cite{kuhn1955hungarian} class-average All, Old, and New accuracy (\%) on $D_U$ and \textbf{strictly inductive Test} (primary Test metric, prototypes frozen from two-pass MNG on $D_U$; transductive Test is in Supplementary Table~4). On 200-epoch Herbarium 19 we report image-average All to match~\cite{liu2025rlcd}.
+\input{tables/tab1_main_du_test}
 
-\subsection{Main Results, New Baselines, and Frozen DINOv2}
-\paragraph{Unlabelled $D_U$ and Inductive Test.}
-Across all 24 trained rows of Table~\ref{tab:main_du}, unified two-pass MNG (zero 50/50 prior) outperforms all four classic baselines (HEAD, $k$-m, SSKM, CW-2C) on \textbf{24/24 rows}, CW-5C on \textbf{21/24} ($+4.6$ pp mean), AvgLink-5C on \textbf{22/24} ($+3.1$ pp mean), and the \textbf{strongest of all seven post-hoc baselines per row on 19/24 rows} ($+1.9$ pp mean, $+1.3$ pp median; \textbf{15/20 held-out rows}, $+1.6$ pp mean). On RLCD features specifically, MNG leads the strongest non-MNG baseline on IN100-LT ($+4.8$ pp: $73.9$ vs.\ $69.1$), C100-LT ($+0.9$ pp), Herbarium 200ep ($+0.3$ pp macro: $49.1$ vs.\ AvgLink-5C $48.8$ and HEAD $44.8$), and Cars ($+1.5$ pp), while trailing narrowly on Aircraft ($53.4$ vs.\ $53.7$) and CUB ($66.1$ vs.\ $66.3$). The five $D_U$ losses are $-0.2$ to $-0.7$ pp (AvgLink-5C on Aircraft SelEx/RLCD; CW-5C on CUB SimGCD/SelEx/RLCD); FINCH lags across all hosts. Under strictly inductive Test evaluation (Table~\ref{tab:main_test}), \textbf{MNG-ind} beats all four classic baselines and CW-5C on \textbf{20/20 trained rows}, AvgLink-5C on \textbf{17/20}, and the \textbf{strongest of seven baselines on 17/20 rows} ($+1.8$ pp mean; \textbf{13/16 held-out}, $+1.5$ pp), trailing AvgLink-5C by $0.1$--$0.5$ pp only on Cars SelEx and Aircraft SelEx/RLCD.
+\subsection{Main Comparison Across Six Benchmarks and Four Hosts}
+\label{sec:exp_main}
 
-\paragraph{Old vs.\ New Balance, Micro-All, and Frozen DINOv2.}
-Head-to-head Old/New decomposition across Table~\ref{tab:main_du} shows each 5C competitor excels on only one half, whereas MNG balances both: MNG beats \textbf{CW-5C by $+7.6$ pp Old and $+1.1$ pp New} ($+5.0$ / $+4.9$ on inductive Test) and \textbf{AvgLink-5C by $+1.1$ pp Old and $+5.5$ pp New} ($+0.3$ / $+5.8$ on inductive Test). Under known-identity-preserving evaluation, MNG retains strong New accuracy on CUB BaCon $D_U$ ($51.9\%$ vs.\ AvgLink-5C $37.4\%$). On \textbf{image-average (micro) $D_U$ All} (Suppl.~Table~2), MNG beats CW-5C on \textbf{20/24 rows} ($+3.8$ pp) and AvgLink-5C on \textbf{16/24} ($+2.5$ pp). Table~\ref{tab:main_du} also discloses \textbf{Frozen DINOv2 (0ep)}, showing a sharp 3-vs.-3 split: frozen DINOv2 + MNG outperforms all trained hosts on pretraining-aligned IN100-LT ($82.7\%$, trailed by Frozen AvgLink-5C $84.9\%$), C100-LT ($73.3\%$), and CUB-200 ($71.3\%$), whereas host fine-tuning adds $+23$--$30$ pp on domain-shifted Herbarium, Cars, and Aircraft.
+% TAM VIẾT (Mục 4.2 --- Kết quả chính Bảng 1 & Bảng 2, gợi ý ~0.65 trang):
+% - Dữ kiện Bảng \ref{tab:main_du_test} (PHIEU_DU_KIEN Mục 1.3 & 1.4):
+%   + So với 11 baseline không room (Nhóm A): MNG-2p-s thắng 18/24 D_U (+1.11 pp, held-out 14/20) và 16/20 Test quy nạp (+1.41 pp, held-out 13/16). So với đầu phân loại HEAD của host: thắng 18/18 D_U (+11.36 pp) và 15/15 Test (+8.99 pp); theo ảnh thắng 16/18 D_U (+6.87 pp; thua Air SimGCD -0.5 và Herb RLCD -6.5) và 15/15 Test (+8.97 pp).
+%   + Hạng trung bình trên 13 phương pháp (Bảng S1/S2): MNG-2p-s đứng #1 (1.71 D_U; 1.45 Test; 1.40 Micro Test; 1.29/9 & 1.20/9 Keep-Known).
+%   + So với đủ 12 baseline (kể cả đã gắn room R_a): thắng từng baseline với p_Holm <= 0.0164 D_U và <= 0.00059 Test; vs GANC-5C: 17/24 (+0.51 pp D_U, held-out 14/20 +0.47) và 17/20 (+0.53 pp Test, held-out 14/16 +0.59). So với max 12 baseline từng hàng: 13/24 (+0.09) D_U và 14/20 (+0.33) Test.
+% - PHẢI NÓI THẲNG ngay tại đây (PHIEU_DU_KIEN Mục 3.1, 3.2, 3.5):
+%   + GANC-noR là đối thủ mạnh nhất của Nhóm A ở 19/24 hàng D_U; 12/24 hàng chênh tuyệt đối < 1 pp; khi bỏ room thì MNG^- và GANC-noR gần hòa trên D_U thường (57.68 vs 57.58, p=0.46), và GANC-5C nhỉnh nhẹ trên CUB (-0.12) & Herb (-0.42).
+%   + Theo ảnh (Micro All, Bảng S4): MNG-2p-s trung bình cao nhất (63.54) nhưng chỉ đứng đầu 9/24 hàng; GCA-Agg+R hơn 5.3 pp trên IN100 BaCon (gần ngang Macro 75.8 vs 76.8 và cao hơn Few/uFew) và 8.3 pp trên IN100 SelEx.
+%   + Nếu đưa AvgLink-5C-50 (dùng tiên nghiệm 50/50) vào Nhóm A thì MNG-2p-s chỉ thắng 13/24 (+0.20) và 12/20 (+0.55); nhưng khi so cùng kiểu room (Bảng S6), MNG thắng AvgLink-5C 22--23/24 (+3.34 đến +4.21 pp) và 18--19/20 (+2.94 đến +3.76 pp).
+\noindent\textbf{[TAM VIET --- Section 4.2 (Main Results, $\sim 0.65$ trang): phan tich Bang~\ref{tab:main_du_test}, dan Bang S1--S4 \& S6, kem day du diem "Phai noi thang".]}
+
+\input{tables/tab2_room_plugin}
+
+\subsection{Plug-In Room Gate Across Six Merge Rules}
+\label{sec:exp_plugin}
+
+% TAM VIẾT (Mục 4.3 --- Đóng góp 1: Bảng 2, gợi ý ~0.45 trang):
+% - Dữ kiện Bảng \ref{tab:room_plugin} (PHIEU_DU_KIEN Mục 1.2 & 3.4):
+%   + Cắm cùng trần R_a (từ Pass 1 của MNG^-) giúp cả 6/6 luật gộp tăng All: +1.02 đến +2.03 pp D_U (21--24/24 hàng, 6/6 tập) và +1.22 đến +2.28 pp Test quy nạp (18--20/20 hàng, 5/5 tập). Lưu ý trên CUB mức tăng của AvgLink, Sp-Avg và GCA-Agg chỉ ~0.06 pp.
+%   + Báo cả 2 cách chấm (PHIEU_DU_KIEN Mục 3.4): trên D_U, New Hungarian hầu như không tăng (-0.46 đến +0.04 pp; riêng MNG 51.88 -> 51.74, tăng chủ yếu ở Old +2.74 pp), trong khi New_kp (Keep-Known) tăng mạnh ở cả 6 luật (+4.71 đến +7.23 pp D_U; +5.71 đến +8.50 pp Test).
+%   + Dẫn kiểm chứng tự ước lượng (Bảng S5): cả 5 luật tự tính room từ Pass 1 của chính nó đều tăng mạnh, không luật nào vượt MNG-2p-s, và SharedR còn nhỉnh nhẹ hơn SelfR (+0.03 đến +0.39 pp).
+%   + Dẫn kiểm toán tràn room (Bảng S9): gán lại cosin đổi 7.04% nhãn, tăng All +1.53 pp, giữ nhiễm Known 29.9% -> 30.2%, chỉ 3.3% neo vượt R_a.
+\noindent\textbf{[TAM VIET --- Section 4.3 (Plug-In Room Gate, $\sim 0.45$ trang): phan tich Bang~\ref{tab:room_plugin}, dan Bang S5 \& S9.]}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.60\textwidth]{figures/fig5_error_mechanism.pdf}
-    \caption{Diagnostic breakdown across 3 plain hosts (BaCon, SimGCD, SelEx): All-Class Tail (\texttt{Few}$\uparrow$), Rare Novel (\texttt{uFew}$\uparrow$), Novel$\to$Known ($N\to K$$\downarrow$), and Starved Classes ($\downarrow$).}
-    \label{fig:errors}
+    \includegraphics[width=\textwidth]{figures/fig2_ir_and_ratio_stress.pdf}
+    % TAM VIẾT (Chú thích Hình 2, 3-4 dòng): (a) quét lệch hình dạng IR=1..200 (trung bình 4 tổ hợp, D_L cân bằng / D_U lệch): MNG-2p-s tránh sụp đổ của bản 1.5x (-7.33 pp) và thắng GANC 16/16 ô IR>=10 (+4.0 pp), nhưng ở IR 100/200 thì AvgLink-5C-s nhỉnh hơn (74.3/72.8 vs 74.1/72.5). (b) quét tỷ lệ nhãn thật r=0.33..17.6 (trục log, trung bình 4 cấu hình đủ 9 mốc): MNG-2p-s ổn định qua 17.6x trong khi 50/50 gãy tại 2x và bản 1.5x bị clip 10 gãy tại 17.6x. Từng tổ hợp riêng và CUB (7.4x, 10.2x) ở Hình S1.
+    \caption{\textbf{[TAM VIET: Figure 2 caption --- (a) controlled imbalance sweep ($\mathrm{IR}=1$--$200$, mean of 4 pools) and (b) split-ratio stress test ($r=0.33$--$17.6$ on log scale, mean of 4 settings).]}}
+    \label{fig:stress}
 \end{figure*}
 
-\subsection{Comparison with Published SOTA}
-\input{tables/herb200}
-\input{tables/sota_ltgcd}
-On 200-epoch Herbarium 19 (DINOv2 ViT-B/14, Table~\ref{tab:herb200}), assumption-free Two-Pass MNG on BaCon reaches \textbf{$60.2\pm0.5\%$} image-average All, matching published RLCD ($60.2\%$) and exceeding SimGCD ($58.7\%$) and CiPR ($59.2\%$)~\cite{liu2025rlcd} without a 50/50 prior (adding the 50/50 prior reaches $61.3\pm0.3\%$). On our 200-epoch RLCD reproduction, MNG-2p lifts class-average macro All ($44.8\to 49.1\%$, Table~\ref{tab:main_du}) and \texttt{uFew} ($16.6\to 26.3\%$), whereas HEAD leads image-average micro All ($57.2\%$ vs.\ MNG-2p $52.2\%$, MNG-50/50 $55.1\%$) because RLCD's classifier optimizes image-level loss on frequent classes and $\hat{r}_{\mathrm{2p}}{=}1.74$ slightly over-estimates room on 683 classes. Table~\ref{tab:sota_ltgcd} compares controlled DINO ViT-B/16~\cite{caron2021dino} runs against published BaCon-S~\cite{bacon2023dagcd} and LTL~\cite{hoang2025ltl}. LTL remains highest overall ($88.4\%$ / $74.4\%$; no public code). Plugging MNG onto reproduced BaCon adds $+4.1$--$6.7$ pp (100ep) and $+5.4$--$6.3$ pp (200ep, lifting C100-LT to $70.3\%$ above BaCon-S $67.2\%$). On 200-epoch RLCD (DINO ViT-B/16, differential LR, 3 seeds), MNG lifts IN100-LT over HEAD on transductive Test ($59.2\to 68.9\%$; AvgLink-5C $66.2\%$), inductive Test ($65.9\%$ vs.\ $64.3\%$), and $D_U$ ($65.0\%$ vs.\ $57.7\%$, AvgLink-5C $63.3\%$); on C100-LT, MNG leads transductive Test ($56.6\%$ vs.\ $55.4\%$) while AvgLink-5C leads $D_U$ ($53.2$ vs.\ $49.8\%$) and inductive Test ($56.1$ vs.\ $52.4\%$).
+\subsection{Imbalance Mismatch, Split-Ratio Stress, DINO, Herbarium 200ep, and Ablations}
+\label{sec:exp_stress_ablation}
 
-\subsection{Ablation, Mechanism Validation, Diagnostics, and Runtime}
-\input{tables/ablation_main}
-\input{tables/runtime}
+% TAM VIẾT (Mục 4.4 --- Hình 2 + Bảng 3, 4, 5, gợi ý ~0.85 trang, 4 đoạn ngắn):
+% - Đoạn 1 (Hình \ref{fig:stress}: lệch phân bố IR & tỷ lệ nhãn; PHIEU_DU_KIEN Mục 1.8, 3.7, 3.11, 3.12):
+%   + Hình 2(a) IR>=10: MNG-2p-s cứu sụp đổ của bản 1.5x (0/16 -7.33 -> 9/16 -0.05 so với max 7 baseline), thắng GANC-5C 16/16 ô (+4.00 pp), hơn AvgLink-5C-s ở IR 1/10/50 nhưng thua nhẹ ở IR 100/200 (74.1/72.5 vs 74.3/72.8; riêng IN100 frozen IR>=50 thua AvgLink-5C-s 4.3--6.3 pp). Nói thẳng: ở chế độ này room tự mở ra nên MNG-2p-s gần bằng MNG^- (-0.05 pp).
+%   + Hình 2(b) tỷ lệ 0.33..17.6x: MNG-2p-s tránh gãy tại 17.3--17.8x (+4.8 đến +16.9 pp so với bản clip 10). Thêm 1 câu về CUB (Hình S1): tỷ lệ thật 7.4x và 10.2x (n_val=0 kích hoạt fallback về MNG^- đạt 65.1 vs 50/50 58.8), nhưng GANC-5C nhỉnh hơn MNG-2p-s ở cả hai mức (65.0 vs 64.7; 66.0 vs 65.1).
+% - Đoạn 2 (Bảng \ref{tab:dino_trans}: DINO ViT-B/16; PHIEU_DU_KIEN Mục 1.9, 3.7, 3.9):
+%   + Dùng MNG-2p-s mặc định (không cờ balanced). Trên Test_trans, MNG-2p-s đứng đầu 4/6 hàng; nói thẳng ở IN100 BaCon 100e thì GANC (80.4) & CW2 (80.4) nhỉnh hơn (80.3), ở 200e thì CW2 (82.0) > 2p-s (81.5), và room gần như không tác động (-0.12 đến +0.42 pp vs MNG^-).
+%   + Một câu tóm tắt Test quy nạp DINO (Bảng S7): vượt rõ ở IN100 BaCon 100e (77.2 vs 75.8), hòa trong phạm vi SD ở IN100 RLCD (65.87 vs GANC 65.86) và C100 BaCon 100e (59.86 vs SpAvg 59.76), thua nhẹ ở C100 RLCD (53.3 vs GDL 53.9) và IN100 BaCon 200e (75.7 vs SpAvg 75.9).
+% - Đoạn 3 (Bảng \ref{tab:herb200}: Herbarium 200ep & DINOv2 đóng băng Bảng S8; PHIEU_DU_KIEN Mục 1.9, 3.3, 3.8):
+%   + Herbarium 200ep Micro: BaCon + MNG-2p-s đạt 59.2% (hơn GANC +4.5 pp, ngang CiPR 59.2, vượt SimGCD 58.7, dưới RLCD công bố 60.2). Nói thẳng trên RLCD 200e tái lập: MNG-2p-s chỉ 50.7% Micro, thua HEAD (57.2) và FINCH (56.1).
+%   + DINOv2 đóng băng (Bảng S8, 6 tập, 1 lượt/tập): MNG-2p-s trung bình cao nhất 52.08% (MNG^- hơn GANC-noR +2.28 pp), nhưng trên IN100 đóng băng AvgLink-5C-s (84.9) & GDL (83.7) cao hơn MNG (82.7), và trên C100 đóng băng GDL (74.4) > MNG (73.3).
+% - Đoạn 4 (Bảng \ref{tab:ablation}: Ablation thống nhất & Thời gian Bảng S10; PHIEU_DU_KIEN Mục 1.7, 1.9, 3.5):
+%   + Nêu rõ đóng góp từng thành phần dưới 1 giao thức duy nhất MNG-2p-s (bỏ W_{aa}: -7.12 High-IR / -5.09 FG trên D_U; bỏ Anchors&Room: -6.61 / -4.49; bỏ VolRatio: -5.50 / -4.32; bỏ MultiProto: -3.35 / -2.73; bỏ Room: -2.13 / -0.60; bỏ Jaccard: -0.42 / -0.35). Nói thẳng room 50/50 và 2p không s cao hơn +0.5..+1.2 pp trên phân bố chuẩn nhưng gãy khi lệch phân bố (Hình \ref{fig:stress}).
+%   + Thời gian chạy (Bảng S10): 0.95 s (CUB) đến 12.19 s (Herbarium 19, 367 MB RAM / 1.18 GB VRAM), chậm hơn SSKM/CW-5C/AvgLink nhưng ngang GANC và nhanh hơn GDL.
+\noindent\textbf{[TAM VIET --- Section 4.4 (Stress Tests, DINO, Herbarium 200ep, Ablation \& Runtime, $\sim 0.85$ trang): phan tich Hinh~\ref{fig:stress} va Bang~\ref{tab:dino_trans}--\ref{tab:herb200}.]}
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.55\textwidth]{figures/fig6_qualitative_tsne.pdf}
-    \caption{Qualitative t-SNE on IN100-LT $D_U$ (BaCon, 2 head + 6 rare tail classes selected via ground-truth labels). $k$-means and Cap-Ward fracture Head-N (1,280 images), while MNG preserves head and tail clusters.}
-    \label{fig:qual_tsne}
-\end{figure*}
-\paragraph{Leave-One-Out and Controlled Mechanism Validation (E1--E6B).}
-Table~\ref{tab:ablation_main} shows every core block is load-bearing across 3 plain hosts (Shapley in Suppl.~C): removing Multi-Prototype drops $-2.3$--$2.9$ pp, Volume Ratio $-4.1$--$8.7$ pp, and Internal Volume $W_{aa}$ $-4.3$ pp ($D_U$) / $-7.1$ pp (Test). Controlled validation (E1--E6B; full tables/plots in Suppl.~G) isolates five causal facts:
-(i) \textbf{Graph/volume synergy (E2, 34 exact cells):} On identical $5C$ micros, anchors, and room, mutuality adds $+0.25$ pp under raw scores (17/34) vs.\ $+3.44$ pp under Vol-Norm (28/34, $2.3\times$ fewer edges); Vol-Norm on mutual $k$-NN wins \textbf{34/34} ($+4.56$ pp), whereas Jaccard weighting is minor ($+0.22$ pp, 19/34). MNG beats AvgLink-5C by $+4.10$ pp (31/34) at $12\times$ faster graph merge.
-(ii) \textbf{Internal volume $W_{aa}$ (E4, 18 cells):} Omitting $W_{aa}$ (\emph{external-only}) trails raw links ($54.4\%$ vs.\ $59.8\%$ Room Off); keeping $W_{aa}$ adds $+9.4$ pp All ($+8.6$ Tail, $+6.9$ \texttt{uFew}, $-8.0$ Tail$\to$Head) Room Off and $+4.7$ pp Room On.
-(iii) \textbf{Anchor isolation (E5A--E5B, 21 cells):} Enabling Two-Pass Room raises Old ($69.8{\to}75.3\%$) while preserving New ($58.8{\to}59.3\%$), cutting $N{\to}K$ ($23.9{\to}14.4\%$), and halving Known contamination ($24.0{\to}13.3\%$); held-out $(\beta,\delta)$ is flat ($65.5$--$67.1\%$ vs.\ $\beta{=}\infty$ $63.6\%$).
-(iv) \textbf{Controlled IR sweep (E3, $\text{IR}{=}1{\to}240$, fixed $N_{D_U}$, balanced $D_L$):} $\text{MNG}^-$ leads 19/20 cells (10/10 BaCon; $+17.8$ / $+23.1$ pp over $k$-means at IR 200/240), while exposing that a single global $\hat{r}_{\mathrm{2p}}$ trails $\text{MNG}^-$ when $D_L$ is balanced and $D_U$ heavily skewed ($65.4\%$ vs.\ $74.3\%$ on IN100 IR 200).
-(v) \textbf{Epoch-1 shock \& $D_L/D_U$ compactness (E6B--E6C, 26 runs):} On all 3 pretraining-aligned sets (IN100/C100/CUB, 3s), 1 epoch of default-LR SGD shocks the manifold ($\Delta\text{kNN}_{\text{new}}{=}-9.1$ to $-29.1$ pp, never recovering to ep~0), while Cars/Herbarium gain $+21$--$25$ pp. Meanwhile, $D_L/D_U$ compactness rises monotonically ($0.98{\to}1.13$), causing $\hat{r}_{\mathrm{link}}$ (Eq.~\eqref{eq:rlink}) to collapse on SimGCD/SelEx while $\hat{r}_{\mathrm{2p}}$ tracks Oracle within $0.6$ pp to $9\times$ (Fig.~\ref{fig:room_stress}; Suppl.~G).
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.86\columnwidth]{figures/fig4_room_stress_test.pdf}
-    \caption{Split-ratio stress-test on $D_U$ (BaCon, 3 seeds, $0.33\times$--$9\times$). Fixed MNG (50/50) crashes past $1.5\times$, whereas Two-Pass MNG ranks \#1 on 11/16 settings (6/6 at $\ge 2\times$) and within $0.8$ pp of fixed 50/50 otherwise.}
-    \label{fig:room_stress}
-\end{figure}
-
-\paragraph{Diagnostics, \texttt{uFew} Caveat, Robustness, and Runtime.}
-Fig.~\ref{fig:errors} shows MNG lifts \texttt{Few} across all regimes and cuts $N{\to}K$ vs.\ Cap-Ward ($27.7{\to}18.0\%$). On rare novel (\texttt{uFew}, 18 plain $D_U$ cells), MNG beats HEAD (18/18), AvgLink-5C (16/18, $+5.1$ pp), SSKM (15/18, $+4.4$ pp), and FINCH (12/18, $+2.7$ pp), but trails CW-5C ($-1.6$ pp, 5/18; winning 3/3 IN100-LT). E1 shows \texttt{uFew} rewards over-fragmentation ($k$-means hits $52.3$--$58.6\%$ \texttt{uFew} on C100-LT despite $17.7$--$25.5\%$ \texttt{Tail Acc}), whereas MNG beats CW-5C on \textbf{8/8 LT cells} in \texttt{Tail Acc} ($+11.4$ pp) and \texttt{Tail$\to$Head} ($-4.5$ pp). Suppl.~D shows stability for $\alpha{\ge}2.0$ and $1.1C$--$1.2C$ (weaker at $0.8C$ on C100-LT). Table~\ref{tab:runtime} shows fast inference ($0.53$--$0.90\text{s}$ on 100--200 classes; $7.78\text{s}$ on Herbarium; $<0.1\text{s}$ pass-2).
-
-\paragraph{Qualitative Analysis.}
-Fig.~\ref{fig:qual_tsne} (IN100-LT BaCon s0; 2 head + 6 tail classes) shows $k$-means and Cap-Ward fracture \texttt{Head-N} (Head $46.2\%$ / $55.8\%$), while MNG preserves both heads ($92.9\%$) and scores $82.4\%$ on tails (CUB-200 failure cases in Suppl.~E).
+\input{tables/tab3_dino_trans}
+\input{tables/tab4_ablation}
+\input{tables/tab5_herb_200ep}

@@ -1,0 +1,27 @@
+% Auto-generated from suite1_main_98runs.csv + suite7_table4_dino_trans.csv by generate_ijcai_tables.py
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Host (DINO ViT-B/16) & HD & $k$-m & CW2 & GANC & MNG$^-$ & 2p-s \\
+\midrule
+C100 BaCon 100e & 55.8 & 62.2 & 64.1 & 67.0 & \textbf{67.6} & \textbf{67.6} \\
+C100 BaCon 200e* & 57.1 & 64.0 & 67.2 & 68.3 & \textbf{69.4} & \textbf{69.4} \\
+C100 RLCD 200e & 53.2 & 53.4 & 53.8 & 54.3 & 55.4 & \textbf{55.7} \\
+\midrule
+IN100 BaCon 100e & 58.4 & 78.1 & 80.4 & 80.4 & \textbf{80.5} & 80.3 \\
+IN100 BaCon 200e* & 61.8 & 77.4 & \textbf{81.9} & 80.1 & 81.1 & 81.5 \\
+IN100 RLCD dlr & 59.2 & 63.1 & 61.7 & 66.6 & 66.8 & \textbf{67.2} \\
+\midrule
+\multicolumn{7}{l}{Published (C100 / IN100): BaCon-S 67.2 / 83.7; LTL 74.4 / 88.4} \\
+\bottomrule
+\end{tabular}
+% TAM VIẾT (Chú thích Bảng 3, 3-4 dòng):
+% - Mục 1.9, 2 & 3.7, 3.9 của PHIEU_DU_KIEN.md: DINO ViT-B/16, Test gom cụm trực tiếp (Test_trans), dùng MNG-2p-s mặc định (KHÔNG dùng cờ balanced=True). *1 seed (cấu hình tác giả).
+% - Nói rõ: trên 6 hàng này room tự nới nên MNG-2p-s sát MNG^- (-0.12 đến +0.42 pp). MNG-2p-s cao nhất 4/6 hàng; ở IN100 BaCon 100e thì GANC (80.4) & CW2 (80.4) nhỉnh hơn 2p-s (80.3), còn IN100 BaCon 200e thì CW2 (82.0) > 2p-s (81.5).
+% - Số công bố BaCon-S và LTL chỉ mang tính tham chiếu (không gán giao thức chưa xác minh cho LTL). Đủ 15 phương pháp và Test quy nạp nằm ở Bảng S7.
+\caption{\textbf{[TAM VIET: Table 3 caption --- DINO ViT-B/16 transductive Test results (Class-average All \%, default MNG-2p-s without balanced prior; *1-seed author setting; full 15-method and inductive Test results in Table S7).]}}
+\label{tab:dino_trans}
+\end{table}

@@ -1,5 +1,5 @@
-%%%% Supplementary Material for IJCAI--27 Submission: MNG
-%%%% Submitted separately via CMT (not counted in the 7-page main paper limit)
+%%%% Supplementary Material Skeleton for IJCAI--27 Submission
+%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs (ZERO PNGs), NO AI-written prose.
 
 \documentclass{article}
 \pdfpagewidth=8.5in
@@ -25,7 +25,7 @@
 /TemplateVersion (IJCAI.2027.1)
 }
 
-\title{Supplementary Material: Volume-Normalized Mutual-Neighbour Grouping for\\Long-Tail and Fine-Grained Generalized Category Discovery}
+\title{Supplementary Material: Volume-Normalized Mutual-Neighbour Grouping with Dispersion-Adaptive Anchor Rooms for Long-Tail Generalized Category Discovery}
 
 \author{
     Anonymous Submission
@@ -35,138 +35,114 @@
 
 \begin{document}
 \maketitle
-
 \appendix
 
-\section{Additional Benchmarks, Full Per-Baseline Statistics, Micro-All, and Transductive Test}
-Table~\ref{tab:supp_main_full_stats} reports full class-average mean$\pm$std ($\mathrm{ddof}{=}1$) across all baselines, fixed 50/50 MNG, and unified Two-Pass MNG on $D_U$ complementing main Table~1. Table~\ref{tab:supp_micro_du} reports image-average (micro) All accuracy on $D_U$. Table~\ref{tab:supp_extra} reports slow-backbone BaCon and CIFAR-100-LT (IR 50), and Table~\ref{tab:supp_trans_test} reports transductive Test clustering (clustering Test directly with $e_a{=}N/C$, complementing the primary inductive Test table in the main paper). All multi-seed standard deviations use sample $\mathrm{ddof}{=}1$; 1-seed rows omit $\pm$.
+\section{Full 12-Baseline Comparisons, Keep-Known, and Image-Average Micro Accuracy}
+% TAM VIẾT (Phụ lục A, 4-6 dòng): dẫn Bảng S1 (D_U đủ 12 baseline + hạng trung bình + Wilcoxon-Holm), Bảng S2 (Test quy nạp đủ 12 baseline), Bảng S3 (Keep-Known đầy đủ, n/a cho 4 phương pháp không neo), và Bảng S4 (Micro All trên D_U). Nhấn mạnh cảnh báo tương quan p-value và HEAD ^\dagger trên 18/15 hàng khác SelEx.
+\noindent\textbf{[TAM VIET --- Phu luc A: dan Bang~\ref{tab:supp_full12_du}, \ref{tab:supp_full12_test}, \ref{tab:supp_keep_known}, va \ref{tab:supp_micro}.]}
 
-\input{tables/supp_main_full_stats}
-\input{tables/supp_micro_du}
-\input{tables/supp_extra_benchmarks}
-\input{tables/supp_trans_test}
+\input{tables/tabS1_full12_du}
+\input{tables/tabS2_full12_test}
+\input{tables/tabS3_keep_known}
+\input{tables/tabS4_micro_all_du}
 
-\section{Complete 3-Host Leave-One-Out Ablation (102 Runs)}
-Tables~\ref{tab:supp_abl_du} and~\ref{tab:supp_abl_test} report the full leave-one-out ablation across all 102 trained runs spanning BaCon, SimGCD, and SelEx.
+\clearpage
+\section{Self-Estimated Anchor Room and Matched 4-Room AvgLink Comparison}
+% TAM VIẾT (Phụ lục B, 4-6 dòng): dẫn Bảng S5 (Suite 9: mỗi luật tự ước lượng room từ Pass 1 của chính nó, không luật nào vượt MNG-2p-s, SharedR thực tế giúp nhẹ baseline) và Bảng S6 (Suite 8 & 10: so cùng 4 kiểu room giữa MNG và AvgLink-5C trên đủ 4 host gồm RLCD).
+\noindent\textbf{[TAM VIET --- Phu luc B: dan Bang~\ref{tab:supp_self_room} va \ref{tab:supp_matched_4room}.]}
 
-\input{tables/supp_ablation_tables}
+\input{tables/tabS5_self_room}
+\input{tables/tabS6_matched_4room}
 
-\section{Exact 8-Coalition Shapley Attribution}
-For completeness, Table~\ref{tab:supp_shapley} and Figures~\ref{fig:supp_shap_du}--\ref{fig:supp_shap_grid_test} report exact Shapley attribution over the $2^3=8$ binary coalitions $(M, T, K)$. Note that $\{T\}$ alone equals $\emptyset$ (with $C$ micro-prototypes and no anchors, zero merges occur) and $\{M\}$ without $T$ degrades sharply, resulting in negative average $\phi_M$ while $\phi_T$ and $\phi_K$ absorb the joint gain. On CIFAR-100-LT SimGCD $D_U$, $\{T, K\}$ ($60.28\%$) slightly edges out $\{M, T, K\}$ ($60.14\%$).
+\clearpage
+\section{Complete DINO ViT-B/16 and Frozen DINOv2 Results}
+% TAM VIẾT (Phụ lục C, 4-6 dòng): dẫn Bảng S7 (DINO ViT-B/16 đủ Test_trans, Test_ind, D_U) và Bảng S8 (DINOv2 đóng băng 6 tập, cả không room và có room; nói thẳng AvgLink-5C-s & GDL cao hơn trên IN100 đóng băng, GDL cao hơn trên C100 đóng băng).
+\noindent\textbf{[TAM VIET --- Phu luc C: dan Bang~\ref{tab:supp_dino_full} va \ref{tab:supp_frozen}.]}
 
-\input{tables/supp_shapley_table}
+\input{tables/tabS7_dino_full}
+\input{tables/tabS8_frozen_dinov2}
+
+\clearpage
+\section{Room-Overflow Audit and Stage-by-Stage Runtime / Memory Breakdown}
+% TAM VIẾT (Phụ lục D, 4-6 dòng): dẫn Bảng S9 (kiểm toán gán lại tâm cosin & tràn room R_a trên 24 hàng D_U: đổi 7.04% nhãn, tăng All +1.53 pp, chỉ 3.3% neo tràn) và Bảng S10 (thời gian tách từng pha & đỉnh RAM/VRAM: 0.95 s CUB đến 12.19 s Herbarium 19).
+\noindent\textbf{[TAM VIET --- Phu luc D: dan Bang~\ref{tab:supp_overflow} va \ref{tab:supp_runtime}.]}
+
+\input{tables/tabS9_overflow_audit}
+\input{tables/tabS10_runtime_memory}
+
+\clearpage
+\section{Per-Pool Imbalance Sweeps, Per-Setting Split-Ratio Stress, and CUB Low-Label Case}
+% TAM VIẾT (Phụ lục E, 3-5 dòng): dẫn Hình S1 (từng tổ hợp riêng cho quét IR 1..200, từng cấu hình riêng cho tỷ lệ thật 0.33..17.8x, và ô riêng cho CUB tại 7.4x & 10.2x nơi n_val=0 kích hoạt fallback về MNG^- và GANC-5C nhỉnh hơn MNG-2p-s).
+\noindent\textbf{[TAM VIET --- Phu luc E: dan Hinh~\ref{fig:supp_per_pool}.]}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figures/shapley_mng_main_D_U.pdf}
-    \caption{Exact Shapley attribution over $2^3 = 8$ coalitions on $D_U$ (class-average All, pp).}
-    \label{fig:supp_shap_du}
+    \includegraphics[width=\textwidth]{figures/figS1_per_pool_ir_and_ratio.pdf}
+    % TAM VIẾT (Chú thích Hình S1): từng tổ hợp quét IR, từng cấu hình stress-test tỷ lệ thật, và kết quả CUB BaCon (7.4x, 10.2x).
+    \caption{\textbf{[TAM VIET: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon low-label ratios (7.4$\times$, 10.2$\times$).]}}
+    \label{fig:supp_per_pool}
+\end{figure*}
+
+\clearpage
+\section{Diagnostic Analyses: Internal Volume, Cluster Sizes, Sensitivity, Shapley, Qualitative t-SNE, and Fine-Tuning Trajectories}
+% TAM VIẾT (Phụ lục F, 6-8 dòng):
+% - Dẫn Hình S2 (cơ chế thể tích nội bộ W_{aa}: điểm cạnh cùng lớp đuôi vs chéo lớp và ablation 3x2), Hình S3 (phân bố kích thước cụm), Hình S4 (độ nhạy siêu tham số & ước lượng số lớp \hat{C}/C), Hình S5 (Shapley 8 liên minh), Hình S6--S7 (t-SNE định tính & ca lỗi CUB), và Hình S8 (quan sát quỹ đạo huấn luyện 0..100 epoch --- lưu ý CHỈ nêu như quan sát chẩn đoán, KHÔNG kết luận nhân quả về learning rate hay giải thích DINOv2 đóng băng, và nói rõ C100 BaCon hồi phục 69.4 -> 46.8 -> 71.1).
+\noindent\textbf{[TAM VIET --- Phu luc F: dan Hinh~\ref{fig:supp_vol}--\ref{fig:supp_traj}.]}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/figS2_volume_mechanism.pdf}
+    \caption{\textbf{[TAM VIET: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnostic ($W_{aa}$).]}}
+    \label{fig:supp_vol}
 \end{figure*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figures/shapley_mng_main_Test.pdf}
-    \caption{Exact Shapley attribution over $2^3 = 8$ coalitions on balanced Test.}
-    \label{fig:supp_shap_test}
+    \includegraphics[width=0.92\textwidth]{figures/fig1_rank_size_teaser.pdf}
+    \caption{\textbf{[TAM VIET: Figure S3 caption --- predicted cluster size distributions versus ground truth on long-tailed benchmarks.]}}
+    \label{fig:supp_sizes}
 \end{figure*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/shapley_mng_coalitions_heatmap.pdf}
-    \caption{Gain over empty coalition $v(S) - v(\emptyset)$ across all $2^3 = 8$ coalitions on $D_U$ (left) and Test (right).}
-    \label{fig:supp_coal_heat}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.96\textwidth]{figures/shapley_mng_grid_D_U.pdf}
-    \caption{Per-(Dataset $\times$ Host) exact Shapley attribution matrix on $D_U$.}
-    \label{fig:supp_shap_grid_du}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.96\textwidth]{figures/shapley_mng_grid_Test.pdf}
-    \caption{Per-(Dataset $\times$ Host) exact Shapley attribution matrix on balanced Test.}
-    \label{fig:supp_shap_grid_test}
-\end{figure*}
-
-\section{Hyperparameter Sensitivity and Unknown Class Count}
-Figures~\ref{fig:supp_sens} and~\ref{fig:supp_unkc} report hyperparameter sweeps around defaults ($\text{MICRO}=5$, $\alpha=2.5$, $\beta=1.5$, $d=4$; stable for $\alpha \ge 2.0$, dropping at $\alpha=1.5$ on IN100 Test) and class-count estimation $\hat{C}/C \in [0.8, 1.2]$ (robust to over-estimation, weaker at $0.8C$ on C100-LT $D_U$).
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{figures/fig2_hyperparam_sensitivity.pdf}
-    \caption{Hyperparameter sensitivity of MNG across IN100-LT, C100-LT (IR 100), and CUB-200 (BaCon, 3 seeds, $D_U$ and Test).}
+    \includegraphics[width=0.95\textwidth]{figures/fig2_hyperparam_sensitivity.pdf}
+    \caption{\textbf{[TAM VIET: Figure S4a caption --- hyperparameter sensitivity around defaults ($\text{MICRO}=5, \alpha=2.5, \beta=1.5, d=4$).]}}
     \label{fig:supp_sens}
 \end{figure*}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.95\textwidth]{figures/fig3_unknown_c.pdf}
-    \caption{Robustness to estimated class count $\hat{C}/C \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$ across $D_U$ (top) and Test (bottom), BaCon 3 seeds.}
+    \caption{\textbf{[TAM VIET: Figure S4b caption --- sensitivity to estimated class count $\hat{C}/C \in [0.8, 1.2]$.]}}
     \label{fig:supp_unkc}
 \end{figure*}
 
-\section{Fine-Grained Qualitative Analysis and Failure Cases}
-Figure~\ref{fig:supp_cub_qual} shows qualitative t-SNE on fine-grained CUB-200 ($D_U$, BaCon seed 0), illustrating 4 rescued rare bird species (T1--T4) and 2 visually overlapping species (T5--T6) where residual fine-grained confusion persists.
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/shapley_mng_main_D_U.pdf}
+    \caption{\textbf{[TAM VIET: Figure S5 caption --- exact 8-coalition Shapley attribution over $(M, T, K)$ on $D_U$.]}}
+    \label{fig:supp_shap}
+\end{figure*}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figures/fig7_qualitative_cub_failure.pdf}
-    \caption{Qualitative t-SNE on fine-grained CUB-200 $D_U$ (BaCon): rescued rare tail species (T1--T4) and residual fine-grained confusion cases (T5--T6).}
+    \includegraphics[width=0.95\textwidth]{figures/fig6_qualitative_tsne.pdf}
+    \caption{\textbf{[TAM VIET: Figure S6 caption --- qualitative t-SNE comparison on long-tailed embeddings.]}}
+    \label{fig:supp_tsne}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig7_qualitative_cub_failure.pdf}
+    \caption{\textbf{[TAM VIET: Figure S7 caption --- qualitative CUB-200 analysis showing rescued tail species and residual fine-grained confusions.]}}
     \label{fig:supp_cub_qual}
 \end{figure*}
 
-\section{Leakage Audit and Reproducibility}
-Static AST inspection confirms that \texttt{mng\_groups()} receives only $(X_L, Y_L, X, K, C, \text{micro}, \text{balanced}, \text{size\_check})$ and never accesses $Y_U$ or $Y_{\text{test}}$. An automated E6A audit across all 6 benchmarks further verified 100\% exact label alignment on $Y_L$, $Y_{D_U}$, and $Y_{\text{test}}$ (768-D unit-normalized embeddings, zero NaNs; Herbarium Test equals $D_U$). All training runs save last-epoch checkpoints without Test-based model selection.
-
-\section{Controlled Mechanism Validation Campaign (E1--E6B)}
-To isolate each mechanism in MNG without confounding factors, we ran a controlled validation suite (E1--E6B):
-\begin{itemize}
-    \item \textbf{E1 (Direct Uniform-Effect Diagnosis, Fig.~\ref{fig:supp_e1}):} Across 8 long-tailed 100-epoch cells, Two-Pass MNG beats CW-5C on \textbf{8/8 cells} in \texttt{Tail Acc} ($+11.4$ pp) and lowers \texttt{Tail$\to$Head} ($-4.5$ pp), while showing why \texttt{uFew} alone is confounded by over-fragmentation ($k$-means scores $52.3\%$--$58.6\%$ \texttt{uFew} on C100-LT despite \texttt{Tail Acc} collapsing to $17.7\%$--$25.5\%$).
-    \item \textbf{E2 (Graph/Linkage Synergy, Table~\ref{tab:supp_e2}):} On identical $5C$ micros, anchors, room, and seed across 34 cells, mutuality adds $+0.25$ pp under raw scores (G2$-$G1, 17/34) but $+3.44$ pp under unit Vol-Norm (G4$-$G3, 28/34) while cutting edges $2.3\times$ ($3{,}425{\to}1{,}470$). Vol-Norm on mutual $k$-NN wins \textbf{34/34 cells} ($+4.56$ pp, G4$-$G2), whereas Jaccard weighting is minor ($+0.22$ pp, 19/34).
-    \item \textbf{E3 (Controlled IR Sweep, Table~\ref{tab:supp_e3}, Fig.~\ref{fig:supp_e3}):} Fixing a common $N_{D_U}$ ($9{,}167$ C100; $13{,}371$ IN100) and balanced $D_L$ across $\text{IR}\in[1,240]$ (3 resampling seeds, zero duplication), room-free MNG$^-$ ranks \#1 on 19/20 cells (10/10 BaCon) and beats $k$-means by $+17.8$ pp (IN100 IR 200) and $+23.1$ pp (C100 IR 240). However, when $D_L$ is balanced and $D_U$ is heavily skewed, a single global scalar $\hat{r}_{\mathrm{2p}}$ over-constrains head anchors, causing MNG-2p to trail MNG$^-$ ($65.4\%$ vs.\ $74.3\%$ on IN100 BaCon IR 200).
-    \item \textbf{E4 (Internal Volume $W_{aa}$, Table~\ref{tab:supp_e4}, Fig.~\ref{fig:supp_e4}):} Omitting $W_{aa}$ (\textit{External-only}) performs worse than unnormalized raw links; retaining $W_{aa}$ raises median same-class tail edge scores from $0.56\times$ to $3.25\times$ head-same and improves All by $+9.4$ pp (Room Off) / $+4.7$ pp (Room On) while cutting \texttt{Tail$\to$Head} ($24.7\%{\to}16.7\%$).
-    \item \textbf{E5A--E5C (Anchor Isolation, Sensitivity, Failure Hosts, Table~\ref{tab:supp_e5a}, Fig.~\ref{fig:supp_e5}):} Enabling Two-Pass Room raises Old ($+5.5$ pp) while keeping New ($+0.5$ pp), cutting $N{\to}K$ ($-9.5$ pp), and halving Known cluster contamination ($24.0\%{\to}13.3\%$). The $(\beta,\delta)$ grid on 4 held-out sets is flat ($65.5\%$--$67.1\%$ vs.\ $\beta{=}\infty$ $63.6\%$), and on Eq.~8 failure hosts (C100 SimGCD, IN100 SelEx), MNG-2p tracks Oracle room within $0.6$ pp up to $9\times$.
-    \item \textbf{E6B--E6C (Training Trajectories, Table~\ref{tab:supp_e6b}, Fig.~\ref{fig:supp_e6b}):} Across 26 full runs (180 epoch snapshots), a single epoch of default-LR SGD shocks the DINOv2 manifold on all 3 pretraining-aligned sets ($\Delta\text{kNN}_{\text{new}} = -9.1$ to $-29.1$ pp) while domain-shifted Cars and Herbarium gain $+21$--$25$ pp; meanwhile the $D_L/D_U$ compactness ratio rises monotonically ($0.98{\to}1.13$), explaining Eq.~8 link-ratio collapse.
-\end{itemize}
-
-\input{tables/supp_validation_e1_e6}
-
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/figA_e1_sorted_sizes.png}
-    \caption{E1 direct uniform-effect diagnosis: sorted predicted cluster sizes versus ground truth across long-tailed benchmarks.}
-    \label{fig:supp_e1}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.96\textwidth]{figures/figD_e4_volume_mechanism.png}
-    \caption{E4 internal-volume ($W_{aa}$) mechanism: (a) candidate edge score ratios (same-class vs.\ cross-class), (b) $3{\times}2$ volume ablation on All/Tail/uFew, and (c) Tail$\to$Head and $N{\to}K$ error reductions.}
-    \label{fig:supp_e4}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.95\textwidth]{figures/figC_e3_ir_sweep.png}
-    \caption{E3 controlled same-dataset, same-checkpoint IR sweep ($\text{IR}=1$ to $240$) with fixed common $N_{D_U}$ and fixed balanced $D_L$.}
-    \label{fig:supp_e3}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.96\textwidth]{figures/figE_e5bc_sensitivity_stress.png}
-    \caption{E5B/E5C room robustness: (a) held-out $(\beta,\delta)$ sensitivity heatmap, and (b--c) $0.33\times$--$9\times$ split-ratio stress tests on Eq.~8 failure hosts (C100 SimGCD, IN100 SelEx), where Two-Pass MNG-2p tracks Oracle within $0.6$ pp.}
-    \label{fig:supp_e5}
-\end{figure*}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.96\textwidth]{figures/figF2_e6b_trajectories.png}
-    \caption{E6B controlled training trajectories (epochs $0, 1, 5, 10, 20, 50, 100$) across 26 runs (3 seeds on IN100/C100/Cars/CUB, 1 seed on Herbarium 50ep). All 6 pretraining-aligned panels exhibit an immediate epoch-1 LR shock, whereas domain-shifted Cars and Herbarium climb smoothly; Two-Pass MNG leads across all 10 panels.}
-    \label{fig:supp_e6b}
+    \includegraphics[width=\textwidth]{figures/figS3_training_trajectories.pdf}
+    \caption{\textbf{[TAM VIET: Figure S8 caption --- observational fine-tuning trajectories (epochs 0--100) across five benchmarks (diagnostic observation only; C100 BaCon recovers 69.4 $\to$ 46.8 $\to$ 71.1).]}}
+    \label{fig:supp_traj}
 \end{figure*}
 
 \end{document}

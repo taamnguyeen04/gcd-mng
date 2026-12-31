@@ -1,0 +1,22 @@
+% Auto-generated from suite1_main_98runs.csv by generate_ijcai_tables.py
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Host (DINOv2, 200ep) & HD & CW5 & GANC & MNG$^-$ & 2p-s \\
+\midrule
+BaCon (200e) & 47.1 & 55.3 & 54.7 & 59.1 & \textbf{59.2} \\
+SimGCD (200e) & \textbf{57.9} & 56.1 & 54.7 & 54.8 & 55.3 \\
+RLCD (200e) & \textbf{57.2} & 51.8 & 51.2 & 50.3 & 50.7 \\
+\midrule
+\multicolumn{6}{l}{Published (micro All): SimGCD 58.7; CiPR 59.2; RLCD 60.2} \\
+\bottomrule
+\end{tabular}
+% TAM VIẾT (Chú thích Bảng 5, 2-3 dòng):
+% - Mục 1.9 & 3.3 của PHIEU_DU_KIEN.md: Herbarium 19 (683 lớp, 200 epoch, 3 seed, trung bình theo ảnh Micro All % để so với số công bố của SimGCD/CiPR/RLCD trong Liu et al. 2025).
+% - Trên BaCon, MNG-2p-s đạt 59.2% Micro (ngang CiPR 59.2, vượt SimGCD 58.7, hơn GANC-5C +4.5 pp). Phải nói thẳng trên RLCD 200e: MNG-2p-s chỉ đạt 50.7% Micro, thấp hơn HEAD (57.2%) và FINCH (56.1%).
+\caption{\textbf{[TAM VIET: Table 5 caption --- Herbarium 19 (200 epochs, 3 seeds, image-average Micro All \%) across three hosts alongside published baselines.]}}
+\label{tab:herb200}
+\end{table}

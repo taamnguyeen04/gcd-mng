@@ -1,13 +1,12 @@
-\section{Discussion and Limitations}
-\label{sec:discussion}
-
-\paragraph{Global Scalar $\hat{r}_{\mathrm{2p}}$ vs.\ Per-Class Imbalance.}
-Two-Pass $\hat{r}_{\mathrm{2p}}$ eliminates Eq.~\eqref{eq:rlink}'s collapse and scales to $9\times$, but faces two limits: (i) under balanced $D_L$ and skewed $D_U$ ($\text{IR}{\ge}100$, E3), one global scalar over-constrains heads (MNG-2p $65.4\%$ vs.\ $\text{MNG}^-$ $74.3\%$ on IN100 IR 200); (ii) on 683-class RLCD Herbarium (200ep), $\hat{r}_{\mathrm{2p}}{=}1.74$ lowers micro All ($52.2\%$ vs.\ HEAD $57.2\%$) despite $+4.3$ pp macro gain. Class-adaptive room remains open.
-
-\paragraph{Rare Novel (\texttt{uFew}), $0.8C$, Epoch-1 Shock, and LTL.}
-MNG beats CW-5C on 8/8 LT cells in \texttt{Tail Acc} ($+11.4$ pp) yet trails on \texttt{uFew} ($-1.6$ pp, 5/18) as $m_{\min}$ merges tiny novel groups (cf.\ SEE-K~\cite{yan2026seek}), and weakens at $0.8C$. E6B shows epoch-1 default-LR shock on pretraining-aligned sets ($\Delta\text{kNN}_{\text{new}}{=}-9.1$ to $-29.1$ pp) vs.\ $+21$--$25$ pp gains on Cars/Herbarium. Testing on LTL~\cite{hoang2025ltl} (pending code) remains future work.
-
-\section{Conclusion}
+\section{Discussion, Limitations, and Conclusion}
 \label{sec:conclusion}
 
-We proposed Mutual-Neighbour Grouping (MNG), a zero-training volume-normalized post-hoc clustering method for long-tailed and fine-grained GCD. Combining $5C$ micro-prototypes, mutual-$k$-NN graphs with internal volume $W_{aa}$, locked anchors, and assumption-free two-pass room ($\hat{r}_{\mathrm{2p}}$), MNG beats the best of seven baselines on 19/24 $D_U$ ($+1.9$ pp) and 17/20 inductive Test rows ($+1.8$ pp), verified by E1--E6B.
+% TAM VIẾT (Mục 5 --- Discussion, Limitations & Conclusion, gợi ý ~0.45--0.55 trang):
+% - PHẢI NÓI THẲNG toàn bộ giới hạn chính (PHIEU_DU_KIEN Mục 3.1--3.12):
+%   1) Biết trước tổng số lớp C (chưa tích hợp bộ ước lượng C như SEE-K; độ nhạy \hat{C}/C ở Hình S4).
+%   2) Tính hậu nghiệm: 4 hằng số gốc chọn trên 7 lượt phát triển và hệ số phân tán e^{2s} sửa sau khi thấy lỗi E3/18x; đổi lại mất -0.89 pp (D_U) và -0.63 pp (Test) so với bản 1.5x trên phân bố chuẩn 50/50.
+%   3) Khoảng cách hẹp với GANC trong cùng khung (hòa khi không room trên D_U thường; +0.5 pp khi có room; thua nhẹ trên CUB/Herb và CUB thiếu nhãn 7.4x/10.2x), và đánh đổi Macro vs Micro (Micro D_U chỉ thắng 9/24, thua GCA-Agg+R trên IN100 và HEAD trên Herb RLCD 200e).
+%   4) Tương quan p-value giữa các hàng cùng tập dữ liệu và lợi ích nhỏ trên CUB cho một số luật.
+% - Chốt ngắn 3-4 dòng: tóm lược giá trị thực tiễn của cổng room thích nghi (cắm được vào 6 luật) và MNG-2p-s (0.95--12.19 s không cần train lại).
+% - TUYỆT ĐỐI bỏ câu cũ "Class-adaptive room remains open" và bỏ mọi mã nội bộ E1--E6B.
+\noindent\textbf{[TAM VIET --- Section 5 (Discussion, Limitations \& Conclusion, $\sim 0.5$ trang): xem gach dau dong trong \texttt{sections/05\_discussion\_conclusion.tex} \& \texttt{PHIEU\_DU\_KIEN.md}.]}

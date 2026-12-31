@@ -1,0 +1,37 @@
+% Auto-generated from suite6_room_plugin.csv by generate_ijcai_tables.py
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{$D_U$ (24)} & \multicolumn{3}{c}{Test (20)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Rule & Rm & All & New & New$_{\text{kp}}$ & All & New & New$_{\text{kp}}$ \\
+\midrule
+MNG & no & 57.7 & 51.9 & 38.2 & 60.2 & 49.9 & 40.4 \\
+ & +R & \textbf{59.1} & 51.7 & \textbf{43.9} & \textbf{61.7} & \textbf{51.9} & \textbf{47.1} \\
+\midrule
+GANC & no & 57.6 & \textbf{52.2} & 38.2 & 59.9 & 50.1 & 39.8 \\
+ & +R & 58.6 & 51.7 & 42.9 & 61.2 & 50.7 & 45.5 \\
+\midrule
+GDL & no & 54.4 & 49.0 & 32.0 & 57.6 & 45.8 & 35.4 \\
+ & +R & 56.3 & 49.1 & 38.6 & 59.6 & 48.3 & 42.8 \\
+\midrule
+Sp-Avg & no & 53.8 & 47.0 & 30.5 & 56.8 & 43.7 & 33.5 \\
+ & +R & 55.7 & 46.8 & 37.2 & 58.9 & 46.5 & 41.3 \\
+\midrule
+Avg-5C & no & 53.5 & 46.6 & 29.8 & 56.4 & 43.3 & 32.6 \\
+ & +R & 55.5 & 46.5 & 37.0 & 58.7 & 46.2 & 41.1 \\
+\midrule
+GCA-Agg & no & 53.7 & 46.1 & 29.6 & 57.1 & 43.7 & 32.9 \\
+ & +R & 55.3 & 46.1 & 35.6 & 58.9 & 45.5 & 40.2 \\
+\bottomrule
+\end{tabular}
+% TAM VIẾT (Chú thích Bảng 2, 3-4 dòng):
+% - Mục 1.2 & 3.4 của PHIEU_DU_KIEN.md: 6 luật gộp trên cùng 5C micro, cùng neo khóa, cùng 1 trần R_a từ Pass 1 của MNG^-.
+% - Ghi rõ: thêm +R tăng All ở cả 6/6 luật (+1.02 đến +2.03 pp D_U; +1.22 đến +2.28 pp Test), trên 6/6 tập D_U và 5/5 tập Test (riêng CUB tăng ~0.06 pp ở AvgLink/SpAvg/GCA).
+% - Ghi rõ cả 2 cách chấm: trên D_U, New theo Hungarian gần như không tăng (-0.46 đến +0.04 pp), trong khi New_kp (giữ ID Known) tăng mạnh (+4.71 đến +7.23 pp D_U; +5.71 đến +8.50 pp Test). Bản tự ước lượng room (Suite 9) ở Bảng S5.
+\caption{\textbf{[TAM VIET: Table 2 caption --- plug-in anchor room gate across 6 merge rules on $D_U$ (24) and inductive Test (20), reporting Macro All, Hungarian New, and Keep-Known $\text{New}_{\text{kp}}$.]}}
+\label{tab:room_plugin}
+\end{table}

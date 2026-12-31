@@ -1,0 +1,30 @@
+% Auto-generated from suite2_unified_ablation.csv by generate_ijcai_tables.py
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{$D_U$ (All \%)} & \multicolumn{2}{c}{Ind.\ Test (All \%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Variant & High-IR & FG & High-IR & FG \\
+\midrule
+\textbf{MNG-2p-s (default)} & \textbf{61.37} & \textbf{56.32} & \textbf{69.70} & \textbf{55.81} \\
+$-$ Internal vol.\ ($W_{aa}$) & -7.12 & -5.09 & -5.69 & -4.89 \\
+$-$ Anchors \& room & -6.61 & -4.49 & -7.04 & -5.32 \\
+$-$ Vol.\ norm.\ (raw $W$) & -5.50 & -4.32 & -2.74 & -3.60 \\
+$-$ Multi-proto ($C$ vs.\ $5C$) & -3.35 & -2.73 & -2.98 & -2.73 \\
+$-$ Room only ($\mathrm{MNG}^-$) & -2.13 & -0.60 & -2.80 & -0.51 \\
+$-$ Jaccard (unit mut.) & -0.42 & -0.35 & -0.07 & -0.39 \\
+\midrule
+Room: fixed 50/50 (1.5$\times$) & +1.22 & +0.82 & +0.99 & +0.51 \\
+Room: link-ratio & -3.28 & +1.19 & -3.76 & +0.91 \\
+Room: two-pass (no $s$) & +1.07 & +0.75 & +1.08 & +0.47 \\
+\bottomrule
+\end{tabular}
+% TAM VIẾT (Chú thích Bảng 4, 2-4 dòng):
+% - Mục 1.7 & 3.5 của PHIEU_DU_KIEN.md: Ablation thống nhất 1 giao thức mặc định MNG-2p-s trên 54 lượt (BaCon/SimGCD/SelEx x 6 tập x 3 seed); High-IR = IN100/C100/Herb (Test: IN100/C100), FG = Cars/Air/CUB.
+% - Lưu ý KHÔNG tuyên bố giữ W_aa là ý tưởng mới; chỉ nêu bỏ W_aa trong khung này giảm 7.12 / 5.09 pp trên D_U và 5.69 / 4.89 pp trên Test. Room 50/50 và 2p không s cao hơn nhẹ trên phân bố chuẩn nhưng gãy khi lệch tỷ lệ (Hình 2).
+\caption{\textbf{[TAM VIET: Table 4 caption --- unified leave-one-out and room-estimator ablation under the single default MNG-2p-s protocol (54 runs; High-IR vs.\ FG, $D_U$ and inductive Test).]}}
+\label{tab:ablation}
+\end{table}

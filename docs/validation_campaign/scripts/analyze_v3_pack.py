@@ -61,6 +61,11 @@ def safe_wilcoxon(diff: pd.Series) -> float:
 def filter_main_trained(df: pd.DataFrame, split_name: str) -> pd.DataFrame:
     sub = df[(df["split"] == split_name) & (df["set"].isin(MAIN_DS)) & (df["host"].isin(MAIN_HOSTS_TRAIN))].copy()
     sub = sub[~((sub["set"] != "herb") & (sub["host"] == "RLCD, 200 epochs"))]
+    # SelEx has no parametric linear head (its NPZ stores all-zero placeholder logits -> argmax=0 -> 1/C).
+    # Mask SelEx HEAD metrics to NaN so HEAD is reported as n/a on SelEx and averaged over 18 D_U / 15 Test_ind rows.
+    if "method" in sub.columns:
+        mcols = [c for c in ("All", "Old", "New", "micro_All", "Few", "uFew", "N->K", "N->N'", "starved", "All_kp", "Old_kp", "New_kp") if c in sub.columns]
+        sub.loc[(sub["host"] == "SelEx") & (sub["method"] == "HEAD"), mcols] = np.nan
     return sub
 
 

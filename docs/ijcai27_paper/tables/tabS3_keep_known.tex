@@ -1,0 +1,30 @@
+% Auto-generated from suite1_main_98runs.csv by generate_ijcai_tables.py
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{$D_U$ (24 settings)} & \multicolumn{4}{c}{Inductive Test (20 settings)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Method & All$_{\text{kp}}$ & Old$_{\text{kp}}$ & New$_{\text{kp}}$ & Rank (9) & All$_{\text{kp}}$ & Old$_{\text{kp}}$ & New$_{\text{kp}}$ & Rank (9) \\
+\midrule
+HEAD$^\dagger$ & 47.64 & 69.66 & 20.85 & 8.33 & 51.98 & 72.48 & 24.92 & 7.87 \\
+SSKM & 52.30 & 69.62 & 30.28 & 6.33 & 53.90 & 69.98 & 31.92 & 7.85 \\
+AvgLink-5C-s & 54.08 & 68.53 & 37.03 & 4.67 & 57.75 & 70.91 & 41.09 & 4.80 \\
+Sparse-AvgLink-5C & 54.27 & 68.61 & 37.21 & 4.96 & 57.90 & 70.92 & 41.26 & 4.60 \\
+GDL-5C & 54.89 & 68.73 & 38.55 & 4.42 & 58.64 & 71.08 & 42.83 & 4.10 \\
+GCA-Agg-5C & 52.24 & 69.95 & 29.65 & 7.25 & 55.75 & 72.26 & 32.95 & 6.95 \\
+GCA-Agg-5C+R & 54.10 & 69.44 & 35.64 & 5.04 & 58.02 & 71.71 & 40.19 & 4.65 \\
+GANC-5C & 57.18 & 68.66 & 42.90 & 2.54 & 60.12 & 71.11 & 45.50 & 2.70 \\
+MNG- & 56.04 & 69.90 & 38.18 & -- & 58.81 & 71.97 & 40.41 & -- \\
+MNG-2p-orig & 58.59 & 68.47 & 47.14 & -- & 61.58 & 70.88 & 49.96 & -- \\
+MNG-2p-s & 57.76 & 69.39 & 43.94 & 1.29 & 60.75 & 71.42 & 47.11 & 1.20 \\
+\midrule
+\multicolumn{9}{l}{$k$-means, CW-2C, CW-5C, FINCH: n/a (do not preserve known class IDs $0\dots K{-}1$).} \\
+\bottomrule
+\end{tabular}
+% TAM VIẾT (Chú thích Bảng S3): Mục 1.5 của PHIEU_DU_KIEN.md (Keep-Known giữ cố định ID lớp Known 0..K-1; n/a cho 4 phương pháp không neo; HEAD ^\dagger tính trên 18/15 hàng khác SelEx).
+\caption{\textbf{[TAM VIET: Table S3 caption --- identity-preserving Keep-Known evaluation ($\text{All}_{\text{kp}}, \text{Old}_{\text{kp}}, \text{New}_{\text{kp}}$) on $D_U$ and inductive Test.]}}
+\label{tab:supp_keep_known}
+\end{table*}
