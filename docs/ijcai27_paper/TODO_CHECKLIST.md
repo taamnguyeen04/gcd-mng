@@ -233,11 +233,11 @@
 
 ### 29. `tables/tabS14_stress_s_offset.tex:24`
 - TODO (Chú thích Bảng S17): Đối chứng lý do chọn e^{2s} và +5 trên đúng nơi chúng được đặt ra (quét IR 1..200 và quét tỷ lệ nhãn). Lưu ý s_coef=0 là 1.5x KHÔNG kẹp trần 10 (khác MNG-2p cũ): nó không sập ở 17.6x (74.20) nhưng sập nặng ở lệch hình dạng IR>=10 (68.16 vs 75.45); s_coef=1 vẫn sập rõ ở IR>=10 (71.96, -3.49 pp); s_coef=2 là điểm gãy giữ ổn định cả hai. Offset 0/5/10 gần như trùng nhau trên IR và chênh rất nhẹ trên tỷ lệ nhãn (+0.08 pp cho 5).
-- **Visible marker** (`tables/tabS14_stress_s_offset.tex:25`): `\caption{\textbf{[TODO: Stress-test justification of the $s$ exponent ($e^{c s}$) and additive offset ($+b$) under shape-skew IR $1$--$200$ `
+- **Visible marker** (`tables/tabS14_stress_s_offset.tex:25`): `\caption{\textbf{[TODO: Effect of the $s$ exponent ($e^{c s}$) and additive offset ($+b$) under balanced-$D_L$ / skewed-$D_U$ IR $1$--$200$ `
 
 ### 30. `tables/tabS15_sens_heldout.tex:43`
-- TODO (Chú thích Bảng S18): Độ nhạy một chiều trên 2 host hoàn toàn held-out (SimGCD và RLCD, không nằm trong tập phát triển) trên IN100, C100, CUB (3 seed). Ghi thẳng mọi giá trị khác mặc định cho điểm cao hơn trên tập thường.
-- **Visible marker** (`tables/tabS15_sens_heldout.tex:44`): `\caption{\textbf{[TODO: Held-out host hyperparameter sensitivity of locked MNG-2p-s on SimGCD and RLCD (IN100, C100, CUB, 3 seeds; * locked `
+- TODO (Chú thích Bảng S18): Độ nhạy một chiều trên 2 host không dùng khi chọn hằng số (SimGCD và RLCD; lưu ý C100 và CUB dùng chung ảnh với hàng phát triển BaCon, 3 seed). Ghi thẳng mọi giá trị khác mặc định cho điểm cao hơn trên tập thường.
+- **Visible marker** (`tables/tabS15_sens_heldout.tex:44`): `\caption{\textbf{[TODO: Hyperparameter sensitivity of locked MNG-2p-s on SimGCD and RLCD (hosts not used when selecting constants; C100 and `
 
 ### 31. `tables/tabS1a_noR_du.tex:44`
 - TODO (Chú thích Table S1): đủ 11 baseline KHÔNG room (gồm CW-2C, FINCH, Sparse-AvgLink không hiển thị ở Bảng 1) + MNG^- + MNG-2p-s trên D_U (24 hàng). HEAD (^\dagger) trên 18 hàng khác SelEx.

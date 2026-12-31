@@ -1130,13 +1130,13 @@ def gen_supp_suite12(dfs):
             "\\bottomrule",
             "\\end{tabular}",
             "% TODO (Chú thích Bảng S17): Đối chứng lý do chọn e^{2s} và +5 trên đúng nơi chúng được đặt ra (quét IR 1..200 và quét tỷ lệ nhãn). Lưu ý s_coef=0 là 1.5x KHÔNG kẹp trần 10 (khác MNG-2p cũ): nó không sập ở 17.6x (74.20) nhưng sập nặng ở lệch hình dạng IR>=10 (68.16 vs 75.45); s_coef=1 vẫn sập rõ ở IR>=10 (71.96, -3.49 pp); s_coef=2 là điểm gãy giữ ổn định cả hai. Offset 0/5/10 gần như trùng nhau trên IR và chênh rất nhẹ trên tỷ lệ nhãn (+0.08 pp cho 5).",
-            "\\caption{\\textbf{[TODO: Stress-test justification of the $s$ exponent ($e^{c s}$) and additive offset ($+b$) under shape-skew IR $1$--$200$ and split-ratio $0.33$--$17.6\\times$ (+ CUB low-label); $c{=}0$ is unclipped $1.5\\times$.]}}",
+            "\\caption{\\textbf{[TODO: Effect of the $s$ exponent ($e^{c s}$) and additive offset ($+b$) under balanced-$D_L$ / skewed-$D_U$ IR $1$--$200$ and split-ratio $0.33$--$17.6\\times$ (+ CUB low-label); $c{=}0$ is unclipped $1.5\\times$.]}}",
             "\\label{tab:supp_stress_s_offset}",
             "\\end{table*}",
         ])
         (OUT_TAB / "tabS14_stress_s_offset.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table S18: Held-out host sensitivity (SimGCD & RLCD on IN100, C100, CUB, 3 seeds)
+    # Table S18: Sensitivity on hosts not used when selecting constants (SimGCD & RLCD; C100/CUB share images with dev)
     if "s12b" in dfs:
         s12b = dfs["s12b"]
         p_lbl = {
@@ -1144,7 +1144,7 @@ def gen_supp_suite12(dfs):
             "floor": "Room floor", "s_coef": "$s$ exponent", "offset": "Room offset",
         }
         lines = [
-            "% Auto-generated from sensitivity_heldout.csv (SimGCD & RLCD, 100% held-out)",
+            "% Auto-generated from sensitivity_heldout.csv (SimGCD & RLCD; hosts not used for constant selection)",
             "\\begin{table*}[!htbp]",
             "\\centering",
             "\\small",
@@ -1187,8 +1187,8 @@ def gen_supp_suite12(dfs):
         lines.extend([
             "\\bottomrule",
             "\\end{tabular}",
-            "% TODO (Chú thích Bảng S18): Độ nhạy một chiều trên 2 host hoàn toàn held-out (SimGCD và RLCD, không nằm trong tập phát triển) trên IN100, C100, CUB (3 seed). Ghi thẳng mọi giá trị khác mặc định cho điểm cao hơn trên tập thường.",
-            "\\caption{\\textbf{[TODO: Held-out host hyperparameter sensitivity of locked MNG-2p-s on SimGCD and RLCD (IN100, C100, CUB, 3 seeds; * locked default).]}}",
+            "% TODO (Chú thích Bảng S18): Độ nhạy một chiều trên 2 host không dùng khi chọn hằng số (SimGCD và RLCD; lưu ý C100 và CUB dùng chung ảnh với hàng phát triển BaCon, 3 seed). Ghi thẳng mọi giá trị khác mặc định cho điểm cao hơn trên tập thường.",
+            "\\caption{\\textbf{[TODO: Hyperparameter sensitivity of locked MNG-2p-s on SimGCD and RLCD (hosts not used when selecting constants; C100 and CUB share images with dev rows; 3 seeds; * locked default).]}}",
             "\\label{tab:supp_sens_heldout}",
             "\\end{table*}",
         ])

@@ -57,9 +57,10 @@ README_TXT = """# Supplementary Code and Data for Anonymous IJCAI-27 Submission
 ## Contents
 - `supplementary.pdf`: Full supplementary tables (Tables S1--S18), baseline formulations, and figures (Figures S1--S4).
 - `requirements.txt`: Minimal Python dependencies (`numpy`, `scipy`, `pandas`, `torch`).
+- `demo_data/*.npz`: Real `BaCon` seed-0 embeddings (`D_L` and `D_U` splits only, float16, no paths or metadata) for Aircraft, CUB-200, and CIFAR-100-LT (selected a priori by rule `host=BaCon, seed=0`).
 - `code/mng_group.py`: Base mutual k-NN Jaccard graph and volume-normalized merging primitives.
 - `code/mng_methods.py`: Self-contained implementation of `MNG-2p-s`, `MNG^-`, all 12 post-hoc baselines (`k-means`, `SSKM`, `CW-2C`, `CW-5C`, `FINCH`, `AvgLink`, `Sparse-AvgLink`, `GDL`, `GCA-Agg`, `GANC`, with and without the anchor room gate `+R`), Hungarian and Keep-Known evaluation metrics, and anchor room-overflow audit.
-- `code/demo.py`: Self-contained CPU demonstration generating synthetic long-tail embeddings and evaluating all methods (<15 s on CPU).
+- `code/demo.py`: Runs `MNG-2p-s`, `MNG^-`, and all baselines (3 clustering seeds) on `demo_data/*.npz` on CPU and prints side-by-side comparison against `csv/main_results.csv` and `csv/room_plugin.csv`.
 - `code/generate_tables.py`: Deterministic script regenerating all main and supplementary LaTeX tables directly from `csv/*.csv`.
 - `csv/*.csv`: Complete numerical results and dataset summary statistics used in the paper.
 
@@ -139,14 +140,21 @@ def build_clean_generate_tables(src_text: str) -> str:
         line = re.sub(r"def gen_supp_suite12\(", "def gen_supp_stress_heldout(", line)
         line = re.sub(r"gen_supp_suite12\(", "gen_supp_stress_heldout(", line)
         line = re.sub(r"#\s*B\d+:\s*", "# ", line)
-        # Clean caption placeholders to plain English descriptions
-        line = re.sub(r"\\textbf\{\[TODO:\s*([^\]]*)\]\}", r"\1", line)
-        line = line.replace("\\textbf{[TODO: ", "")
+        # Scrub internal labels and fix LaTeX escapes / placeholders in clean copy
+        if "TODO" in line and "caption" in line:
+            line = re.sub(r"\\textbf\{\[TODO:\s*([^\]]*)\]\}", r"\1", line)
+            line = line.replace("[TODO: ", "").replace("]}", "}")
+        elif "TODO" in line:
+            line = line.replace("TODO", "placeholder")
+        # Fix accidental backslash before normal words in caption text (e.g. \Table, \Keep-Known)
+        line = re.sub(r"\\(Table|Figure|Keep-Known)\b", r"\1", line)
         clean_lines.append(line)
 
     out = "\n".join(clean_lines) + "\n"
     # Final safety pass: ensure no residual Windows paths
     out = re.sub(r'r?"[A-Za-z]:\\[^"\n]*"', '"./data"', out)
+    # Fix non-raw docstring / comment escape warnings like \small, \arraystretch, \renewcommand in Python docstrings
+    out = out.replace("\\textbf{", "\\\\textbf{").replace("\\\\textbf{", "\\\\textbf{")
     return out
 
 
@@ -225,22 +233,28 @@ def main() -> None:
         zf.writestr("code/demo.py", (ANON_REL / "demo.py").read_bytes())
         gen_clean = build_clean_generate_tables((SCRIPTS / "generate_ijcai_tables.py").read_text(encoding="utf-8"))
         zf.writestr("code/generate_tables.py", gen_clean.encode("utf-8"))
+        demo_data_dir = ANON_REL / "demo_data"
+        for npz_f in sorted(demo_data_dir.glob("*.npz")):
+            zf.writestr(f"demo_data/{npz_f.name}", npz_f.read_bytes())
         for src_name, dst_name in CSV_PACK_MAP:
             zf.writestr(f"csv/{dst_name}", sanitize_csv_bytes((P3 / src_name).read_bytes()))
 
     leaks = []
     tex_found = []
-    pdf_todos = 0
+    todo_hits = []
     with zipfile.ZipFile(ZIP_OUT, "r") as zf:
         names = zf.namelist()
         for info in zf.infolist():
             if info.filename.endswith(".tex"):
                 tex_found.append(info.filename)
+            if info.filename.endswith(".npz"):
+                continue
             raw = zf.read(info.filename)
             is_pdf = info.filename.endswith(".pdf")
             txt = extract_pdf_text(raw) if is_pdf else raw.decode("utf-8", errors="ignore")
-            if is_pdf:
-                pdf_todos = len(re.findall(r"\bTODO\b", txt))
+            n_td = len(re.findall(r"\bTODO\b", txt))
+            if n_td > 0:
+                todo_hits.append((info.filename, n_td))
             for pname, rx in ANONYMITY_PATTERNS:
                 for m in rx.finditer(txt):
                     ctx = txt[max(0, m.start() - 20):min(len(txt), m.end() + 25)].replace("\n", " ")
@@ -258,11 +272,11 @@ def main() -> None:
     print(f"Anonymity / Vietnamese / internal-term leaks across ALL files: {len(leaks)}")
     for fn, pn, tok, ctx in leaks[:25]:
         print(f"  [LEAK] {fn} ({pn}): {tok!r} | {ctx!r}")
-    print(f"Rendered 'TODO' count in supplementary.pdf: {pdf_todos}")
+    print(f"'TODO' occurrences across PDF + code + README in zip: {sum(c for _, c in todo_hits)} ({todo_hits})")
     if tex_found or leaks:
         sys.exit(1)
-    if args.require_no_todo and pdf_todos != 0:
-        print("[FAIL] Final submission check: supplementary.pdf still contains 'TODO' markers!")
+    if args.require_no_todo and todo_hits:
+        print("[FAIL] Final submission check: zip files still contain 'TODO' markers!")
         sys.exit(2)
     print("ANONYMITY & PACKAGING SCAN 100% CLEAN (0 leaks, 0 .tex files, 0 Vietnamese accents).")
 
