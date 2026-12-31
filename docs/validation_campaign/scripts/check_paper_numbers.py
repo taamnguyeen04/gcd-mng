@@ -15,7 +15,9 @@ Checks:
 """
 from __future__ import annotations
 
+import argparse
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -155,10 +157,34 @@ def dump_todos_and_prose_nums() -> int:
     return n_blocks
 
 
+def count_pdf_todos(pdf_path: Path) -> int:
+    """Count literal 'TODO' occurrences in rendered PDF text via pdftotext."""
+    if not pdf_path.is_file():
+        return -1
+    proc = subprocess.run(
+        ["pdftotext", "-enc", "UTF-8", str(pdf_path), "-"],
+        capture_output=True,
+        check=True,
+    )
+    txt = proc.stdout.decode("utf-8", errors="ignore")
+    return len(re.findall(r"\bTODO\b", txt))
+
+
 def main():
+    ap = argparse.ArgumentParser(description="Verify paper table numbers, IJCAI-27 compliance, and TODO status.")
+    ap.add_argument(
+        "--require-no-todo",
+        action="store_true",
+        help="Fail with non-zero exit if literal 'TODO' appears in main.pdf or supplementary.pdf (run after author finishes writing).",
+    )
+    args = ap.parse_args()
+
     n_tabs, total_nums, tab_errs = verify_tables()
     rule_errs = check_rules()
     n_blocks = dump_todos_and_prose_nums()
+    main_todos = count_pdf_todos(PAPER / "main.pdf")
+    supp_todos = count_pdf_todos(PAPER / "supplementary.pdf")
+
     print(f"Verified {total_nums} decimal table cells across {n_tabs} LaTeX tables (tolerance={TOL:.3f}).")
     print(f"Table number mismatches: {len(tab_errs)}")
     for e in tab_errs:
@@ -168,8 +194,12 @@ def main():
         print("  [RULE]", e)
     print(f"Extracted {n_blocks} '% TODO' blocks -> {PAPER / 'TODO_CHECKLIST.md'}")
     print(f"Extracted prose numbers -> {PAPER / 'number_audit_prose.txt'}")
+    print(f"Rendered PDF 'TODO' occurrences: main.pdf={main_todos}, supplementary.pdf={supp_todos}")
     if tab_errs or rule_errs:
         sys.exit(1)
+    if args.require_no_todo and (main_todos != 0 or supp_todos != 0):
+        print("[FAIL] Final submission check: rendered PDFs still contain 'TODO' markers!")
+        sys.exit(2)
     print("ALL CHECKS PASSED.")
 
 

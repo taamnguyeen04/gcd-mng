@@ -170,56 +170,58 @@
 - `sections/05_discussion_conclusion.tex:10`: ['3', '-4', '6', '-2', '0.95', '-12.19']  |  `% - Chốt ngắn 3-4 dòng: giá trị thực tiễn của cổng room thích nghi (cắm được vào 6 luật) và MNG-2p-s (0.95--12.19 s khôn`
 - `sections/05_discussion_conclusion.tex:11`: ['2']  |  `% - Nhắc quy định IJCAI (C2): nếu nhắc tới gói mã nguồn tái lập trong phụ lục thì ghi rõ có AI hỗ trợ lập trình.`
 - `sections/05_discussion_conclusion.tex:12`: ['5', '0.5', '05']  |  `\noindent\textbf{[TODO --- Section 5 (Discussion, Limitations \& Conclusion, $\sim 0.5$ page): see bullet checklist in \`
-- `supplementary.tex:1`: ['-27', '5']  |  `%%%% Supplementary Material Skeleton for IJCAI--27 Submission (Phase 5)`
-- `supplementary.tex:2`: ['-27', '9', '100%', '1', '16', '1', '4']  |  `%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs, Table S1..S16 / Figure S1..S4, ZERO author name.`
+- `supplementary.tex:1`: ['-27']  |  `%%%% Supplementary Material Skeleton for IJCAI--27 Submission`
+- `supplementary.tex:2`: ['-27', '9', '100%', '1', '18', '1', '4']  |  `%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs, Table S1..S18 / Figure S1..S4, ZERO author name.`
 - `supplementary.tex:8`: ['27']  |  `\usepackage{ijcai27}`
 - `supplementary.tex:13`: ['8']  |  `\usepackage[utf8]{inputenc}`
-- `supplementary.tex:24`: ['5', '8']  |  `% Correct S-prefix numbering (Phase 5 A8)`
-- `supplementary.tex:29`: ['2027.1']  |  `/TemplateVersion (IJCAI.2027.1)`
-- `supplementary.tex:46`: ['5', '-7']  |  `% TODO (Phụ lục A, 5-7 dòng):`
-- `supplementary.tex:47`: ['1', '11', '-2', '1', '2', '-2', '3', '11', '4', '-2', '5', '6']  |  `% - Dẫn Bảng S1 (D_U 11 baseline KHÔNG room, gồm CW-2C, FINCH, Sparse-AvgLink vắng ở Bảng 1), Bảng S2 (D_U các bản +R + `
-- `supplementary.tex:48`: ['-2', '18', '15']  |  `% - Bắt buộc nhắc lý do KHÔNG chọn MNG-2p (cao nhất ở đa số hàng chuẩn nhưng sụp đổ ở lệch IR/tỷ lệ), cảnh báo tương qua`
-- `supplementary.tex:49`: ['1', '1', '2', '2']  |  `\noindent\textbf{[TODO --- Appendix A: introduce Tables~\ref{tab:supp_s1a_du_nor}, \ref{tab:supp_s1b_du_plusr}, \ref{tab`
-- `supplementary.tex:51`: ['1']  |  `\input{tables/tabS1a_noR_du}`
-- `supplementary.tex:52`: ['1']  |  `\input{tables/tabS1b_plusR_du}`
-- `supplementary.tex:53`: ['2']  |  `\input{tables/tabS2a_noR_test}`
-- `supplementary.tex:54`: ['2']  |  `\input{tables/tabS2b_plusR_test}`
-- `supplementary.tex:55`: ['3']  |  `\input{tables/tabS3_keep_known}`
-- `supplementary.tex:56`: ['4']  |  `\input{tables/tabS4_micro_all_du}`
-- `supplementary.tex:59`: ['4']  |  `\section{Self-Estimated Room and Matched 4-Room AvgLink Comparison}`
-- `supplementary.tex:60`: ['4', '-5', '7', '6', '8', '4', '4']  |  `% TODO (Phụ lục B, 4-5 dòng): dẫn Bảng S7 (SelfR vs SharedR trên 6 luật) và Bảng S8 (so cùng 4 kiểu room MNG vs AvgLink `
-- `supplementary.tex:61`: ['4']  |  `\noindent\textbf{[TODO --- Appendix B: introduce Tables~\ref{tab:supp_self_room} and \ref{tab:supp_matched_4room}.]}`
-- `supplementary.tex:63`: ['5']  |  `\input{tables/tabS5_self_room}`
-- `supplementary.tex:64`: ['6', '4']  |  `\input{tables/tabS6_matched_4room}`
-- `supplementary.tex:67`: ['16', '2']  |  `\section{Complete DINO ViT-B/16 and Frozen DINOv2 Results}`
-- `supplementary.tex:68`: ['4', '-5', '9', '10', '2', '6']  |  `% TODO (Phụ lục C, 4-5 dòng): dẫn Bảng S9 (DINO đủ Test_trans, Test_ind, D_U) và Bảng S10 (DINOv2 đóng băng 6 tập, cả kh`
-- `supplementary.tex:71`: ['7']  |  `\input{tables/tabS7_dino_full}`
-- `supplementary.tex:72`: ['8', '2']  |  `\input{tables/tabS8_frozen_dinov2}`
-- `supplementary.tex:76`: ['5', '-6', '11', '12', '0', '13', '6', '14', '0', '3', '7']  |  `% TODO (Phụ lục D, 5-6 dòng): dẫn Bảng S11 (kiểm toán tràn room & gán lại cosin), Bảng S12 (thời gian tách pha & RAM/VRA`
-- `supplementary.tex:79`: ['9']  |  `\input{tables/tabS9_overflow_audit}`
-- `supplementary.tex:80`: ['10']  |  `\input{tables/tabS10_runtime_memory}`
-- `supplementary.tex:81`: ['11']  |  `\input{tables/tabS11_datasets_cfg}`
-- `supplementary.tex:82`: ['12']  |  `\input{tables/tabS12_seed_deltas}`
-- `supplementary.tex:88`: ['2', '5']  |  `% - Đặc biệt bắt buộc có công thức đầy đủ cho Cap-Ward (2C & 5C) vì không có nguồn trích xuất bản.`
-- `supplementary.tex:89`: ['2', '0', '1', '2', '5', '5']  |  `% - Tất cả các baseline dùng cùng đặc trưng chuẩn hóa L2 và cùng hạt giống gom cụm (0, 1, 2); các phương pháp 5C chia sẻ`
-- `supplementary.tex:93`: ['1', '2', '2', '2', '100']  |  `\item \textbf{$k$-means:} $\arg\min_{\{\mu_g\}} \sum_{i=1}^N \|x_i - \mu_{y_i}\|_2^2$ on $\ell_2$-normalized $X_U$ (gree`
-- `supplementary.tex:94`: ['0', '1']  |  `\item \textbf{SSKM:} Semi-supervised $k$-means initialized with $K$ fixed known centroids from $D_L$ and $C{-}K$ novel c`
-- `supplementary.tex:95`: ['-2', '-5', '2', '5']  |  `\item \textbf{Cap-Ward (CW-2C, CW-5C):} Over-cluster $X_U$ into $M_U = \min(N, mC)$ micro-prototypes ($m \in \{2, 5\}$),`
-- `supplementary.tex:97`: ['2', '2']  |  `d_{\mathrm{CW}}(a,b) &= \frac{n_{\mathrm{eff}}(a)\,n_{\mathrm{eff}}(b)}{n_{\mathrm{eff}}(a)+n_{\mathrm{eff}}(b)}\,\|\mu_`
-- `supplementary.tex:100`: ['5']  |  `\item \textbf{AvgLink / AvgLink+R:} On identical $5C$ micro-prototypes and $K$ locked anchors, greedily merge active pai`
-- `supplementary.tex:102`: ['1', '5']  |  `\item \textbf{GDL / GDL+R:} Graph Degree Linkage on directed $k$-NN cosine graph $A_{\mathrm{dir}}$ ($k$ from Eq.~(1)), `
-- `supplementary.tex:107`: ['5', '5', '5', '5', '5']  |  `\item \textbf{GCA-Agg / GCA-Agg+R:} Directed $k$-NN adjacency $A_5$ ($k=5$, following official GCA aggregation), symmetr`
-- `supplementary.tex:108`: ['5']  |  `\item \textbf{GANC / GANC+R:} Exact greedy agglomerative normalized-cut criterion on identical mutual $k$-NN graph $W$ (`
-- `supplementary.tex:110`: ['2']  |  `\Delta\mathrm{NAssoc}(a,b) &= \frac{W_{aa}{+}W_{bb}{+}2W_{ab}}{\mathrm{vol}(a){+}\mathrm{vol}(b)} \nonumber \\`
-- `supplementary.tex:114`: ['1', '1', '1', '1', '1']  |  `\item \textbf{FINCH:} Parameter-free 1-NN adjacency $A_1 + A_1^\top + A_1 A_1^\top$ iterated via connected components un`
-- `supplementary.tex:119`: ['5', '-6', '1', '7.4', '10.2', '2', '15', '3', '6', '-2', '16', '4', '0.8', '1.2', '7']  |  `% TODO (Phụ lục F, 5-6 dòng): dẫn Hình S1 (từng tổ hợp quét IR & stress tỷ lệ + CUB 7.4x/10.2x), Hình S2 (cơ chế thể tíc`
-- `supplementary.tex:124`: ['1']  |  `\includegraphics[width=\textwidth]{figures/figS1_per_pool_ir_and_ratio.pdf}`
-- `supplementary.tex:125`: ['1', '7.4', '10.2']  |  `\caption{\textbf{[TODO: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon l`
-- `supplementary.tex:131`: ['2']  |  `\includegraphics[width=\textwidth]{figures/figS2_volume_mechanism.pdf}`
-- `supplementary.tex:132`: ['2', '3', '2']  |  `\caption{\textbf{[TODO: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnosti`
-- `supplementary.tex:136`: ['13']  |  `\input{tables/tabS13a_sensitivity}`
-- `supplementary.tex:137`: ['13']  |  `\input{tables/tabS13b_chat_sweep}`
-- `supplementary.tex:141`: ['3']  |  `\includegraphics[width=\textwidth]{figures/figS3_sensitivity.pdf}`
-- `supplementary.tex:142`: ['3', '-2', '100', '100', '3']  |  `\caption{\textbf{[TODO: Figure S3 caption --- one-at-a-time hyperparameter sensitivity of locked MNG-2p-s (BaCon, mean o`
-- `supplementary.tex:148`: ['4']  |  `\includegraphics[width=\textwidth]{figures/figS4_chat_sweep.pdf}`
-- `supplementary.tex:149`: ['4', '0.8', '1.2', '3', '3']  |  `\caption{\textbf{[TODO: Figure S4 caption --- robustness to mis-estimated class count $\hat{C}/C \in [0.8, 1.2]$ across `
+- `supplementary.tex:27`: ['1']  |  `\setcounter{tocdepth}{1}`
+- `supplementary.tex:30`: ['2027.1']  |  `/TemplateVersion (IJCAI.2027.1)`
+- `supplementary.tex:52`: ['5', '-7']  |  `% TODO (Phụ lục A, 5-7 dòng):`
+- `supplementary.tex:53`: ['1', '11', '-2', '1', '2', '-2', '3', '11', '4', '-2', '5', '6']  |  `% - Dẫn Bảng S1 (D_U 11 baseline KHÔNG room, gồm CW-2C, FINCH, Sparse-AvgLink vắng ở Bảng 1), Bảng S2 (D_U các bản +R + `
+- `supplementary.tex:54`: ['-2', '18', '15']  |  `% - Bắt buộc nhắc lý do KHÔNG chọn MNG-2p (cao nhất ở đa số hàng chuẩn nhưng sụp đổ ở lệch IR/tỷ lệ), cảnh báo tương qua`
+- `supplementary.tex:55`: ['1', '1', '2', '2']  |  `\noindent\textbf{[TODO --- Appendix A: introduce Tables~\ref{tab:supp_s1a_du_nor}, \ref{tab:supp_s1b_du_plusr}, \ref{tab`
+- `supplementary.tex:57`: ['1']  |  `\input{tables/tabS1a_noR_du}`
+- `supplementary.tex:58`: ['1']  |  `\input{tables/tabS1b_plusR_du}`
+- `supplementary.tex:59`: ['2']  |  `\input{tables/tabS2a_noR_test}`
+- `supplementary.tex:60`: ['2']  |  `\input{tables/tabS2b_plusR_test}`
+- `supplementary.tex:61`: ['3']  |  `\input{tables/tabS3_keep_known}`
+- `supplementary.tex:62`: ['4']  |  `\input{tables/tabS4_micro_all_du}`
+- `supplementary.tex:64`: ['4']  |  `\section{Self-Estimated Room and Matched 4-Room AvgLink Comparison}`
+- `supplementary.tex:65`: ['4', '-5', '7', '6', '8', '4', '4']  |  `% TODO (Phụ lục B, 4-5 dòng): dẫn Bảng S7 (SelfR vs SharedR trên 6 luật) và Bảng S8 (so cùng 4 kiểu room MNG vs AvgLink `
+- `supplementary.tex:66`: ['4']  |  `\noindent\textbf{[TODO --- Appendix B: introduce Tables~\ref{tab:supp_self_room} and \ref{tab:supp_matched_4room}.]}`
+- `supplementary.tex:68`: ['5']  |  `\input{tables/tabS5_self_room}`
+- `supplementary.tex:69`: ['6', '4']  |  `\input{tables/tabS6_matched_4room}`
+- `supplementary.tex:71`: ['16', '2']  |  `\section{Complete DINO ViT-B/16 and Frozen DINOv2 Results}`
+- `supplementary.tex:72`: ['4', '-5', '9', '10', '2', '6']  |  `% TODO (Phụ lục C, 4-5 dòng): dẫn Bảng S9 (DINO đủ Test_trans, Test_ind, D_U) và Bảng S10 (DINOv2 đóng băng 6 tập, cả kh`
+- `supplementary.tex:75`: ['7']  |  `\input{tables/tabS7_dino_full}`
+- `supplementary.tex:76`: ['8', '2']  |  `\input{tables/tabS8_frozen_dinov2}`
+- `supplementary.tex:79`: ['5', '-6', '11', '12', '0', '13', '6', '14', '0', '3', '7', '14']  |  `% TODO (Phụ lục D, 5-6 dòng): dẫn Bảng S11 (kiểm toán tràn room & gán lại cosin), Bảng S12 (thời gian tách pha & RAM/VRA`
+- `supplementary.tex:82`: ['9']  |  `\input{tables/tabS9_overflow_audit}`
+- `supplementary.tex:83`: ['10']  |  `\input{tables/tabS10_runtime_memory}`
+- `supplementary.tex:84`: ['11']  |  `\input{tables/tabS11_datasets_cfg}`
+- `supplementary.tex:85`: ['12']  |  `\input{tables/tabS12_seed_deltas}`
+- `supplementary.tex:90`: ['2', '5']  |  `% - Đặc biệt bắt buộc có công thức đầy đủ cho Cap-Ward (2C & 5C) vì không có nguồn trích xuất bản.`
+- `supplementary.tex:91`: ['2', '0', '1', '2', '5', '5']  |  `% - Tất cả các baseline dùng cùng đặc trưng chuẩn hóa L2 và cùng hạt giống gom cụm (0, 1, 2); các phương pháp 5C chia sẻ`
+- `supplementary.tex:95`: ['1', '2', '2', '2', '100']  |  `\item \textbf{$k$-means:} $\arg\min_{\{\mu_g\}} \sum_{i=1}^N \|x_i - \mu_{y_i}\|_2^2$ on $\ell_2$-normalized $X_U$ (gree`
+- `supplementary.tex:96`: ['0', '1']  |  `\item \textbf{SSKM:} Semi-supervised $k$-means initialized with $K$ fixed known centroids from $D_L$ and $C{-}K$ novel c`
+- `supplementary.tex:97`: ['-2', '-5', '2', '5']  |  `\item \textbf{Cap-Ward (CW-2C, CW-5C):} Over-cluster $X_U$ into $M_U = \min(N, mC)$ micro-prototypes ($m \in \{2, 5\}$),`
+- `supplementary.tex:99`: ['2', '2']  |  `d_{\mathrm{CW}}(a,b) &= \frac{n_{\mathrm{eff}}(a)\,n_{\mathrm{eff}}(b)}{n_{\mathrm{eff}}(a)+n_{\mathrm{eff}}(b)}\,\|\mu_`
+- `supplementary.tex:102`: ['5']  |  `\item \textbf{AvgLink / AvgLink+R:} On identical $5C$ micro-prototypes and $K$ locked anchors, greedily merge active pai`
+- `supplementary.tex:104`: ['1', '5']  |  `\item \textbf{GDL / GDL+R:} Graph Degree Linkage on directed $k$-NN cosine graph $A_{\mathrm{dir}}$ ($k$ from Eq.~(1)), `
+- `supplementary.tex:109`: ['5', '5', '5', '5', '5']  |  `\item \textbf{GCA-Agg / GCA-Agg+R:} Directed $k$-NN adjacency $A_5$ ($k=5$, following official GCA aggregation), symmetr`
+- `supplementary.tex:110`: ['5']  |  `\item \textbf{GANC / GANC+R:} Exact greedy agglomerative normalized-cut criterion on identical mutual $k$-NN graph $W$ (`
+- `supplementary.tex:112`: ['2']  |  `\Delta\mathrm{NAssoc}(a,b) &= \frac{W_{aa}{+}W_{bb}{+}2W_{ab}}{\mathrm{vol}(a){+}\mathrm{vol}(b)} \nonumber \\`
+- `supplementary.tex:116`: ['1', '1', '1', '1', '1']  |  `\item \textbf{FINCH:} Parameter-free 1-NN adjacency $A_1 + A_1^\top + A_1 A_1^\top$ iterated via connected components un`
+- `supplementary.tex:120`: ['6', '-8', '1', '7.4', '10.2', '2', '15', '3', '100', '100', '16', '4', '100', '81', '1.2', '17', '2', '+5', '1', '200', '0.33', '17.6', '18', '2']  |  `% TODO (Phụ lục F, 6-8 dòng): dẫn Hình S1 (từng tổ hợp quét IR & stress tỷ lệ + CUB 7.4x/10.2x), Hình S2 (cơ chế thể tíc`
+- `supplementary.tex:125`: ['1']  |  `\includegraphics[width=\textwidth]{figures/figS1_per_pool_ir_and_ratio.pdf}`
+- `supplementary.tex:126`: ['1', '7.4', '10.2']  |  `\caption{\textbf{[TODO: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon l`
+- `supplementary.tex:132`: ['2']  |  `\includegraphics[width=\textwidth]{figures/figS2_volume_mechanism.pdf}`
+- `supplementary.tex:133`: ['2', '3', '2']  |  `\caption{\textbf{[TODO: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnosti`
+- `supplementary.tex:137`: ['13']  |  `\input{tables/tabS13a_sensitivity}`
+- `supplementary.tex:138`: ['13']  |  `\input{tables/tabS13b_chat_sweep}`
+- `supplementary.tex:139`: ['14']  |  `\input{tables/tabS14_stress_s_offset}`
+- `supplementary.tex:140`: ['15']  |  `\input{tables/tabS15_sens_heldout}`
+- `supplementary.tex:144`: ['3']  |  `\includegraphics[width=\textwidth]{figures/figS3_sensitivity.pdf}`
+- `supplementary.tex:145`: ['3', '-2', '100', '100', '3']  |  `\caption{\textbf{[TODO: Figure S3 caption --- one-at-a-time hyperparameter sensitivity of locked MNG-2p-s (BaCon, mean o`
+- `supplementary.tex:151`: ['4']  |  `\includegraphics[width=\textwidth]{figures/figS4_chat_sweep.pdf}`
+- `supplementary.tex:152`: ['4', '0.8', '1.2', '3', '3']  |  `\caption{\textbf{[TODO: Figure S4 caption --- robustness to mis-estimated class count $\hat{C}/C \in [0.8, 1.2]$ across `

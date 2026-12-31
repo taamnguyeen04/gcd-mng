@@ -1,5 +1,5 @@
-%%%% Supplementary Material Skeleton for IJCAI--27 Submission (Phase 5)
-%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs, Table S1..S16 / Figure S1..S4, ZERO author name.
+%%%% Supplementary Material Skeleton for IJCAI--27 Submission
+%%%% STRICTLY IJCAI-27 COMPLIANT: 9pt tables/figures, 100% vector PDFs, Table S1..S18 / Figure S1..S4, ZERO author name.
 
 \documentclass{article}
 \pdfpagewidth=8.5in
@@ -21,9 +21,10 @@
 \linenumbers
 \urlstyle{same}
 
-% Correct S-prefix numbering (Phase 5 A8)
+% Correct S-prefix numbering
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{tocdepth}{1}
 
 \pdfinfo{
 /TemplateVersion (IJCAI.2027.1)
@@ -42,6 +43,11 @@
 \maketitle
 \appendix
 
+{\small
+\tableofcontents
+}
+\medskip
+
 \section{Full Room-Free and Room-Augmented Comparisons, Keep-Known, and Micro Accuracy}
 % TODO (Phụ lục A, 5-7 dòng):
 % - Dẫn Bảng S1 (D_U 11 baseline KHÔNG room, gồm CW-2C, FINCH, Sparse-AvgLink vắng ở Bảng 1), Bảng S2 (D_U các bản +R + MNG-2p cũ + hạng trung bình & p_Holm), Bảng S3 (Test quy nạp 11 baseline không room), Bảng S4 (Test quy nạp các bản +R + MNG-2p cũ), Bảng S5 (Keep-Known đầy đủ), Bảng S6 (Micro All trên D_U).
@@ -55,7 +61,6 @@
 \input{tables/tabS3_keep_known}
 \input{tables/tabS4_micro_all_du}
 
-\clearpage
 \section{Self-Estimated Room and Matched 4-Room AvgLink Comparison}
 % TODO (Phụ lục B, 4-5 dòng): dẫn Bảng S7 (SelfR vs SharedR trên 6 luật) và Bảng S8 (so cùng 4 kiểu room MNG vs AvgLink trên đủ 4 host gồm RLCD).
 \noindent\textbf{[TODO --- Appendix B: introduce Tables~\ref{tab:supp_self_room} and \ref{tab:supp_matched_4room}.]}
@@ -63,7 +68,6 @@
 \input{tables/tabS5_self_room}
 \input{tables/tabS6_matched_4room}
 
-\clearpage
 \section{Complete DINO ViT-B/16 and Frozen DINOv2 Results}
 % TODO (Phụ lục C, 4-5 dòng): dẫn Bảng S9 (DINO đủ Test_trans, Test_ind, D_U) và Bảng S10 (DINOv2 đóng băng 6 tập, cả không room và +R).
 \noindent\textbf{[TODO --- Appendix C: introduce Tables~\ref{tab:supp_dino_full} and \ref{tab:supp_frozen}.]}
@@ -71,9 +75,8 @@
 \input{tables/tabS7_dino_full}
 \input{tables/tabS8_frozen_dinov2}
 
-\clearpage
 \section{Room-Overflow Audit, Runtime/Memory, Datasets, and Seed-Level Variance}
-% TODO (Phụ lục D, 5-6 dòng): dẫn Bảng S11 (kiểm toán tràn room & gán lại cosin), Bảng S12 (thời gian tách pha & RAM/VRAM, bỏ cột FB vì toàn 0), Bảng S13 (thống kê 6 tập dữ liệu đo từ D_L+D_U, số epoch & seed từng host), và Bảng S14 (hiệu số ghép cặp theo từng seed train + ghi chú rlcd_cars seed 0 mất ổn định sớm ở epoch 3 & 7).
+% TODO (Phụ lục D, 5-6 dòng): dẫn Bảng S11 (kiểm toán tràn room & gán lại cosin), Bảng S12 (thời gian tách pha & RAM/VRAM, bỏ cột FB vì toàn 0), Bảng S13 (thống kê 6 tập dữ liệu đo từ D_L+D_U, số epoch & seed từng host), và Bảng S14 (hiệu số ghép cặp theo từng seed train + ghi chú rlcd_cars seed 0 mất ổn định sớm ở epoch 3, 7, 14).
 \noindent\textbf{[TODO --- Appendix D: introduce Tables~\ref{tab:supp_overflow}, \ref{tab:supp_runtime}, \ref{tab:supp_datasets}, and \ref{tab:supp_seed_deltas}.]}
 
 \input{tables/tabS9_overflow_audit}
@@ -81,7 +84,6 @@
 \input{tables/tabS11_datasets_cfg}
 \input{tables/tabS12_seed_deltas}
 
-\clearpage
 \section{Baseline Formulations and Hyperparameters}
 \label{app:baselines}
 % TODO (Phụ lục E --- Công thức & tham số từng baseline, tác giả viết lời dẫn ngắn cho từng mục bên dưới):
@@ -114,19 +116,18 @@
     \item \textbf{FINCH:} Parameter-free 1-NN adjacency $A_1 + A_1^\top + A_1 A_1^\top$ iterated via connected components until $\le C$ clusters, followed by greedy cosine centroid merging from the last partition $> C$ down to exactly $C$ clusters.
 \end{itemize}
 
-\clearpage
-\section{Per-Pool Sweeps, Volume Diagnostic, Sensitivity, and Mis-Estimated \texorpdfstring{$\hat{C}/C$}{C-hat/C}}
-% TODO (Phụ lục F, 5-6 dòng): dẫn Hình S1 (từng tổ hợp quét IR & stress tỷ lệ + CUB 7.4x/10.2x), Hình S2 (cơ chế thể tích nội bộ W_{aa}), Bảng S15 & Hình S3 (độ nhạy 6 hằng số của MNG-2p-s), Bảng S16 & Hình S4 (sai số số lớp \hat{C}/C \in [0.8, 1.2] cho 7 phương pháp). Ghi rõ nếu có giá trị hằng số khác mặc định cho điểm cao hơn, và gắn nhãn AI hỗ trợ vẽ hình.
-\noindent\textbf{[TODO --- Appendix F: introduce Figs.~\ref{fig:supp_per_pool}--\ref{fig:supp_chat} and Tables~\ref{tab:supp_sens}--\ref{tab:supp_chat}; include in-place AI-assistance note for figure/analysis scripts.]}
+\section{Per-Pool Sweeps, Volume Diagnostic, Sensitivity, Stress Tests, and Mis-Estimated \texorpdfstring{$\hat{C}/C$}{C-hat/C}}
+% TODO (Phụ lục F, 6-8 dòng): dẫn Hình S1 (từng tổ hợp quét IR & stress tỷ lệ + CUB 7.4x/10.2x), Hình S2 (cơ chế thể tích nội bộ W_{aa}), Bảng S15 & Hình S3 (độ nhạy BaCon: IN100 held-out, C100/CUB dev), Bảng S16 & Hình S4 (sai số số lớp \hat{C}/C từng tập & trung bình, nêu rõ C100 bị chặn ở 81 và CUB ở 1.2C), Bảng S17 (đối chứng e^{2s} và +5 trên quét IR 1..200 và tỷ lệ nhãn 0.33..17.6x + CUB), và Bảng S18 (độ nhạy trên 2 host hoàn toàn held-out SimGCD & RLCD). Gắn nhãn AI hỗ trợ vẽ hình.
+\noindent\textbf{[TODO --- Appendix F: introduce Figs.~\ref{fig:supp_per_pool}--\ref{fig:supp_chat} and Tables~\ref{tab:supp_sens}--\ref{tab:supp_sens_heldout}; include in-place AI-assistance note for figure/analysis scripts.]}
 
-\begin{figure*}[t]
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/figS1_per_pool_ir_and_ratio.pdf}
     \caption{\textbf{[TODO: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon low-label ratios (7.4$\times$, 10.2$\times$).]}}
     \label{fig:supp_per_pool}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/figS2_volume_mechanism.pdf}
     \caption{\textbf{[TODO: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnostic ($W_{aa}$).]}}
@@ -135,15 +136,17 @@
 
 \input{tables/tabS13a_sensitivity}
 \input{tables/tabS13b_chat_sweep}
+\input{tables/tabS14_stress_s_offset}
+\input{tables/tabS15_sens_heldout}
 
-\begin{figure*}[t]
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/figS3_sensitivity.pdf}
     \caption{\textbf{[TODO: Figure S3 caption --- one-at-a-time hyperparameter sensitivity of locked MNG-2p-s (BaCon, mean of IN100, C100, CUB, 3 seeds).]}}
     \label{fig:supp_sens}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/figS4_chat_sweep.pdf}
     \caption{\textbf{[TODO: Figure S4 caption --- robustness to mis-estimated class count $\hat{C}/C \in [0.8, 1.2]$ across seven grouping methods (BaCon, mean of 3 sets, 3 seeds).]}}

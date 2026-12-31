@@ -196,20 +196,20 @@
 - TODO (Chú thích Bảng 2, 3-4 dòng): PHIEU_DU_KIEN Mục 1.2 & 3.5. Cùng 5C micro, neo khóa và 1 trần R_a từ Pass 1 của MNG^-. Thêm +R tăng All ở 6/6 luật, 6/6 tập D_U và 5/5 tập Test (riêng CUB tăng ~0.06 pp ở AvgLink/Sp-Avg/GCA). Nêu cả 2 cách chấm: D_U Hungarian New gần không đổi (-0.46 đến +0.04) trong khi New_kp tăng +4.7 đến +7.2 pp (+5.7 đến +8.5 Test). Bản tự ước lượng room ở Bảng S7.
 - **Visible marker** (`tables/tab2_room_plugin.tex:32`): `\caption{\textbf{[TODO: Table 2 caption --- plug-in anchor room gate (+R) across 6 merge rules on $D_U$ (24) and inductive Test (20).]}}`
 
-### 21. `tables/tab3_dino_trans.tex:21`
+### 21. `tables/tab3_dino_trans.tex:22`
 - TODO (Chú thích Bảng 3, 3-4 dòng): PHIEU_DU_KIEN Mục 1.8 & 3.4. GA+R = GANC+R (có room R_a); M^- = MNG^-; 2p-s = MNG-2p-s mặc định (không cờ balanced). *1 seed cấu hình tác giả.
   - Nói thẳng: trên 6 hàng này room tự nới nên 2p-s sát M^- (-0.12 đến +0.42 pp); trên IN100 BaCon 100e thì GANC+R (80.4) & CW-2C (80.4) > 2p-s (80.3); trên 200e thì CW-2C (81.9, số gốc 81.9467) > 2p-s (81.5).
   - Nói thẳng về số đã công bố: trên IN100 cả BaCon-S (83.7) và LTL (88.4) đều cao hơn số tốt nhất của ta (81.5); trên C100 ta (69.4) hơn BaCon-S (67.2) nhưng thua LTL (74.4). Đủ 15 phương pháp và Test quy nạp ở Bảng S9.
-- **Visible marker** (`tables/tab3_dino_trans.tex:24`): `\caption{\textbf{[TODO: Table 3 caption --- DINO ViT-B/16 transductive Test (Class-average All \%, default MNG-2p-s; GA+R denotes GANC+R; *1`
+- **Visible marker** (`tables/tab3_dino_trans.tex:25`): `\caption{\textbf{[TODO: Table 3 caption --- DINO ViT-B/16 transductive Test (Class-average All \%, default MNG-2p-s; GA+R denotes GANC+R; *1`
 
 ### 22. `tables/tab4_ablation.tex:25`
 - TODO (Chú thích Bảng 4, 2-4 dòng): PHIEU_DU_KIEN Mục 1.6 & 3.6. Ablation 1 giao thức MNG-2p-s (54 lượt). High-IR = IN100/C100/Herb (Test: IN100/C100), FG = Cars/Air/CUB. KHÔNG nhận W_{aa} là ý tưởng mới. Room 50/50 & MNG-2p cao hơn nhẹ trên phân bố chuẩn nhưng sập khi lệch tỷ lệ/IR (Hình 2).
 - **Visible marker** (`tables/tab4_ablation.tex:26`): `\caption{\textbf{[TODO: Table 4 caption --- unified ablation under default MNG-2p-s (54 runs; High-IR vs.\ FG, $D_U$ and inductive Test).]}}`
 
-### 23. `tables/tab5_herb_200ep.tex:17`
+### 23. `tables/tab5_herb_200ep.tex:18`
 - TODO (Chú thích Bảng 5, 2-3 dòng): PHIEU_DU_KIEN Mục 1.8 & 3.3. Herbarium 19 (683 lớp, 200ep, 3 seed, trung bình theo ảnh Micro All %). GA+R = GANC+R.
   - PHẢI NÓI THẲNG: MNG-2p-s CHỈ hơn HEAD trên BaCon (59.2 vs 47.1; hơn GANC+R +4.5 pp; ngang CiPR 59.2, dưới RLCD công bố 60.2). Trên SimGCD thua HEAD 2.6 pp (55.3 vs 57.9), trên RLCD thua HEAD 6.5 pp (50.7 vs 57.2).
-- **Visible marker** (`tables/tab5_herb_200ep.tex:19`): `\caption{\textbf{[TODO: Table 5 caption --- Herbarium 19 (200 epochs, 3 seeds, image-average Micro All \%); GA+R denotes GANC+R.]}}`
+- **Visible marker** (`tables/tab5_herb_200ep.tex:20`): `\caption{\textbf{[TODO: Table 5 caption --- Herbarium 19 (200 epochs, 3 seeds, image-average Micro All \%); GA+R denotes GANC+R.]}}`
 
 ### 24. `tables/tabS10_runtime_memory.tex:55`
 - TODO (Chú thích Bảng Thời gian & Bộ nhớ): PHIEU_DU_KIEN Mục 1.8. Thời gian fallback bằng 0.000 s ở mọi tập nên bỏ cột FB. MNG-2p-s mất 0.95 s (CUB) đến 12.19 s (Herbarium 19).
@@ -220,93 +220,101 @@
 - **Visible marker** (`tables/tabS11_datasets_cfg.tex:19`): `\caption{\textbf{[TODO: Dataset statistics (measured on $D_L \cup D_U$) and per-host training epochs, seed counts, and dev/held-out split.]}`
 
 ### 26. `tables/tabS12_seed_deltas.tex:46`
-- TODO (Chú thích Bảng Dao động theo seed): PHIEU_DU_KIEN Mục 0.1, 1.3, 1.4. Hiệu số ghép cặp theo từng seed train (MNG-2p-s trừ đối chứng). Lưu ý rlcd_cars seed 0 có dao động loss sớm (ep 3, 7) nên HEAD = 31.4 so với 57.9/58.7 ở s1/s2; vẫn giữ nguyên không loại bỏ.
+- TODO (Chú thích Bảng Dao động theo seed): PHIEU_DU_KIEN Mục 0.1, 1.3, 1.4. Hiệu số ghép cặp theo từng seed train (MNG-2p-s trừ đối chứng). Lưu ý rlcd_cars seed 0 có dao động loss sớm (ep 3, 7, 14) nên HEAD = 31.4 so với 57.9/58.7 ở s1/s2; vẫn giữ nguyên không loại bỏ (nếu bỏ thì Cars RLCD D_U vẫn thắng 59.69 vs 59.17, nhưng Test thành thua sát 57.75 vs CW-2C 57.81).
 - **Visible marker** (`tables/tabS12_seed_deltas.tex:47`): `\caption{\textbf{[TODO: Seed-level paired differences ($\text{mean}\pm\text{sd}$, pp) of MNG-2p-s minus GANC, GANC+R, and $\mathrm{MNG}^-$ a`
 
 ### 27. `tables/tabS13a_sensitivity.tex:43`
-- TODO (Chú thích Bảng Độ nhạy MNG-2p-s): Đổi từng hằng số một lần trên BaCon IN100/C100/CUB (3 seed). Dấu * là giá trị mặc định khóa; giữ nguyên mặc định và ghi thẳng nếu giá trị khác cao hơn.
-- **Visible marker** (`tables/tabS13a_sensitivity.tex:44`): `\caption{\textbf{[TODO: One-at-a-time hyperparameter sensitivity of locked MNG-2p-s (* denotes locked default; BaCon, 3 seeds).]}}`
+- TODO (Chú thích Bảng S15): Đổi từng hằng số một lần trên BaCon IN100 (held-out), C100 (dev), CUB (dev) (3 seed). KHÔNG dùng mặc định ở đỉnh trên C100/CUB để chứng minh ổn định; nêu held-out IN100 (đổi tối đa 1.9 pp theo k, 1.4 theo MICRO, <0.6 các hằng số khác; k=2 hơn mặc định 0.3 pp) và dẫn Bảng S18 cho SimGCD/RLCD held-out.
+- **Visible marker** (`tables/tabS13a_sensitivity.tex:44`): `\caption{\textbf{[TODO: One-at-a-time hyperparameter sensitivity of locked MNG-2p-s on BaCon (* locked default; C100/CUB are dev rows, IN100`
 
-### 28. `tables/tabS13b_chat_sweep.tex:21`
-- TODO (Chú thích Bảng Sai số số lớp C_hat/C): BaCon trên IN100, C100, CUB (3 seed), so sánh 7 phương pháp khi số lớp ước lượng lệch +-20%.
-- **Visible marker** (`tables/tabS13b_chat_sweep.tex:22`): `\caption{\textbf{[TODO: Robustness to mis-estimated class count $\hat{C}/C \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$ (BaCon, mean of IN100, C100, CUB`
+### 28. `tables/tabS13b_chat_sweep.tex:41`
+- TODO (Chú thích Bảng S16): Ghi rõ 4 điểm từ PHIEU_DU_KIEN: (1) trên C100 tại 0.8C thì C_hat bị chặn ở 81 (K=80, còn đúng 1 cụm cho 20 lớp Novel); (2) trên IN100, MNG-2p-s vẫn cao nhất tại 0.8C (69.01 D_U, 70.27 Test); (3) trên Test trung bình MNG-2p-s ngang MNG^- (64.23 vs 64.18), câu tụt dưới bản không room chỉ đúng với trung bình D_U; (4) trên CUB tại 1.2C, MNG-2p-s (63.90) thấp hơn GANC (65.94).
+- **Visible marker** (`tables/tabS13b_chat_sweep.tex:42`): `\caption{\textbf{[TODO: Per-dataset and mean robustness to mis-estimated class count $\hat{C}/C \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$ (BaCon, 3 s`
 
-### 29. `tables/tabS1a_noR_du.tex:44`
+### 29. `tables/tabS14_stress_s_offset.tex:24`
+- TODO (Chú thích Bảng S17): Đối chứng lý do chọn e^{2s} và +5 trên đúng nơi chúng được đặt ra (quét IR 1..200 và quét tỷ lệ nhãn). Lưu ý s_coef=0 là 1.5x KHÔNG kẹp trần 10 (khác MNG-2p cũ): nó không sập ở 17.6x (74.20) nhưng sập nặng ở lệch hình dạng IR>=10 (68.16 vs 75.45); s_coef=1 vẫn sập rõ ở IR>=10 (71.96, -3.49 pp); s_coef=2 là điểm gãy giữ ổn định cả hai. Offset 0/5/10 gần như trùng nhau trên IR và chênh rất nhẹ trên tỷ lệ nhãn (+0.08 pp cho 5).
+- **Visible marker** (`tables/tabS14_stress_s_offset.tex:25`): `\caption{\textbf{[TODO: Stress-test justification of the $s$ exponent ($e^{c s}$) and additive offset ($+b$) under shape-skew IR $1$--$200$ `
+
+### 30. `tables/tabS15_sens_heldout.tex:43`
+- TODO (Chú thích Bảng S18): Độ nhạy một chiều trên 2 host hoàn toàn held-out (SimGCD và RLCD, không nằm trong tập phát triển) trên IN100, C100, CUB (3 seed). Ghi thẳng mọi giá trị khác mặc định cho điểm cao hơn trên tập thường.
+- **Visible marker** (`tables/tabS15_sens_heldout.tex:44`): `\caption{\textbf{[TODO: Held-out host hyperparameter sensitivity of locked MNG-2p-s on SimGCD and RLCD (IN100, C100, CUB, 3 seeds; * locked `
+
+### 31. `tables/tabS1a_noR_du.tex:44`
 - TODO (Chú thích Table S1): đủ 11 baseline KHÔNG room (gồm CW-2C, FINCH, Sparse-AvgLink không hiển thị ở Bảng 1) + MNG^- + MNG-2p-s trên D_U (24 hàng). HEAD (^\dagger) trên 18 hàng khác SelEx.
 - **Visible marker** (`tables/tabS1a_noR_du.tex:45`): `\caption{\textbf{[TODO: Table S1 caption --- all 11 room-free baselines versus $\mathrm{MNG}^-$ and MNG-2p-s on D U (24 settings).]}}`
 
-### 30. `tables/tabS1b_plusR_du.tex:45`
+### 32. `tables/tabS1b_plusR_du.tex:45`
 - TODO (Chú thích Table S2): các baseline gắn thêm room R_a (+R) cùng MNG^-, MNG-2p (bản 1.5x cũ không s) và MNG-2p-s trên D_U (24 hàng). Rank tính trên 13 phương pháp (MNG-2p-s + 12 baseline, không gồm MNG^- và MNG-2p). BẮT BUỘC giải thích vì sao MNG-2p cao nhất ở đa số hàng chuẩn nhưng KHÔNG được chọn: nó sập nặng khi D_U lệch mạnh (0/16 ô IR>=10, -7.33 pp) và ở tỷ lệ 17.5x (Hình 2).
 - **Visible marker** (`tables/tabS1b_plusR_du.tex:46`): `\caption{\textbf{[TODO: Table S2 caption --- baselines augmented with the shared room gate (+R), $\mathrm{MNG}^-$, MNG-2p (old fixed-1.5 var`
 
-### 31. `tables/tabS2a_noR_test.tex:39`
+### 33. `tables/tabS2a_noR_test.tex:39`
 - TODO (Chú thích Table S3): đủ 11 baseline KHÔNG room (gồm CW-2C, FINCH, Sparse-AvgLink không hiển thị ở Bảng 1) + MNG^- + MNG-2p-s trên Test_ind (20 hàng). HEAD (^\dagger) trên 15 hàng khác SelEx.
 - **Visible marker** (`tables/tabS2a_noR_test.tex:40`): `\caption{\textbf{[TODO: Table S3 caption --- all 11 room-free baselines versus $\mathrm{MNG}^-$ and MNG-2p-s on Test ind (20 settings).]}}`
 
-### 32. `tables/tabS2b_plusR_test.tex:40`
+### 34. `tables/tabS2b_plusR_test.tex:40`
 - TODO (Chú thích Table S4): các baseline gắn thêm room R_a (+R) cùng MNG^-, MNG-2p (bản 1.5x cũ không s) và MNG-2p-s trên Test_ind (20 hàng). Rank tính trên 13 phương pháp (MNG-2p-s + 12 baseline, không gồm MNG^- và MNG-2p). BẮT BUỘC giải thích vì sao MNG-2p cao nhất ở đa số hàng chuẩn nhưng KHÔNG được chọn: nó sập nặng khi D_U lệch mạnh (0/16 ô IR>=10, -7.33 pp) và ở tỷ lệ 17.5x (Hình 2).
 - **Visible marker** (`tables/tabS2b_plusR_test.tex:41`): `\caption{\textbf{[TODO: Table S4 caption --- baselines augmented with the shared room gate (+R), $\mathrm{MNG}^-$, MNG-2p (old fixed-1.5 var`
 
-### 33. `tables/tabS3_keep_known.tex:27`
+### 35. `tables/tabS3_keep_known.tex:27`
 - TODO (Chú thích Bảng S5): PHIEU_DU_KIEN Mục 1.5 (Keep-Known; HEAD ^\dagger trên 18/15 hàng khác SelEx).
 - **Visible marker** (`tables/tabS3_keep_known.tex:28`): `\caption{\textbf{[TODO: Keep-Known evaluation ($\text{All}_{\text{kp}}, \text{Old}_{\text{kp}}, \text{New}_{\text{kp}}$) on $D_U$ and induct`
 
-### 34. `tables/tabS4_micro_all_du.tex:43`
+### 36. `tables/tabS4_micro_all_du.tex:43`
 - TODO (Chú thích Bảng Micro All): PHIEU_DU_KIEN Mục 3.2 & 3.3. Nêu rõ 2p-s trung bình cao nhất (63.5) nhưng chỉ dẫn đầu 9/24; GCA+R cao hơn 5.3 pp (IN100 BaCon, gần ngang Macro 75.8 vs 76.8 và cao hơn Few/uFew) & 8.3 pp (IN100 SelEx); HEAD cao hơn ở Air SimGCD (-0.5) và Herb RLCD (-6.5).
 - **Visible marker** (`tables/tabS4_micro_all_du.tex:44`): `\caption{\textbf{[TODO: Image-average (Micro) All accuracy (\%) on $D_U$ across 24 settings; $^\dagger$HEAD mean over 18 non-SelEx rows.]}}`
 
-### 35. `tables/tabS5_self_room.tex:20`
+### 37. `tables/tabS5_self_room.tex:20`
 - TODO (Chú thích Bảng Self-Room): PHIEU_DU_KIEN Mục 1.2 (Suite 9). Mỗi luật tự tính room từ Pass 1 của chính nó; không luật nào vượt MNG-2p-s; SharedR từ MNG^- thực tế nhỉnh hơn SelfR (+0.03 đến +0.39 pp).
 - **Visible marker** (`tables/tabS5_self_room.tex:21`): `\caption{\textbf{[TODO: Self-estimated Pass-1 room (SelfR) versus shared $\mathrm{MNG}^-$ room (SharedR) across all six merge rules.]}}`
 
-### 36. `tables/tabS6_matched_4room.tex:18`
+### 38. `tables/tabS6_matched_4room.tex:18`
 - TODO (Chú thích Bảng Matched 4-room): PHIEU_DU_KIEN Mục 1.4 & 3.6. Cùng kiểu room, MNG thắng AvgLink 22-23/24 (+3.34 đến +4.21 pp) và 18-19/20 (+2.94 đến +3.76 pp).
 - **Visible marker** (`tables/tabS6_matched_4room.tex:19`): `\caption{\textbf{[TODO: Matched 4-room comparison between MNG and AvgLink across all four hosts.]}}`
 
-### 37. `tables/tabS7_dino_full.tex:32`
+### 39. `tables/tabS7_dino_full.tex:32`
 - TODO (Chú thích Bảng DINO đầy đủ): PHIEU_DU_KIEN Mục 1.8 & 3.4. Ghi rõ +R là có room R_a; trên Test_ind có 2 hàng hòa trong SD (IN100 RLCD 65.87 vs GA+R 65.86; C100 BaCon 100e 59.86 vs SA+R 59.76); trên IN100 BaCon 200e Test_trans thì CW-2C = 81.9 (81.9467) > 2p-s 81.5.
 - **Visible marker** (`tables/tabS7_dino_full.tex:33`): `\caption{\textbf{[TODO: Full DINO ViT-B/16 comparison across transductive Test, inductive Test, and $D_U$.]}}`
 
-### 38. `tables/tabS8_frozen_dinov2.tex:20`
+### 40. `tables/tabS8_frozen_dinov2.tex:20`
 - TODO (Chú thích Bảng Frozen DINOv2): PHIEU_DU_KIEN Mục 1.8 & 3.9. MNG-2p-s trung bình cao nhất (52.08%); không room MNG^- (50.80) > GANC (48.52) +2.28 pp; nói thẳng trên IN100 đóng băng Avg+R (84.91) & GDL+R (83.66) > 2p-s (82.65), trên C100 đóng băng GDL+R (74.42) > 2p-s (73.28).
 - **Visible marker** (`tables/tabS8_frozen_dinov2.tex:21`): `\caption{\textbf{[TODO: Frozen DINOv2 embeddings across 6 benchmarks ($D_U$ Class-average All \%, 1 run per dataset).]}}`
 
-### 39. `tables/tabS9_overflow_audit.tex:20`
+### 41. `tables/tabS9_overflow_audit.tex:20`
 - TODO (Chú thích Bảng Kiểm toán tràn room): PHIEU_DU_KIEN Mục 1.5.
 - **Visible marker** (`tables/tabS9_overflow_audit.tex:21`): `\caption{\textbf{[TODO: Pre- vs.\ post-reassignment accuracy, Known contamination, and anchor room-overflow audit on MNG-2p-s ($D_U$, 24 set`
 
-### 40. `supplementary.tex:32`
+### 42. `supplementary.tex:33`
 - TODO (Tiêu đề Phụ lục --- tác giả đồng bộ với tiêu đề chính sau khi tự đặt):
-- **Visible marker** (`supplementary.tex:33`): `\title{Supplementary Material: [TODO: Author Title]}`
+- **Visible marker** (`supplementary.tex:34`): `\title{Supplementary Material: [TODO: Author Title]}`
 
-### 41. `supplementary.tex:46`
+### 43. `supplementary.tex:52`
 - TODO (Phụ lục A, 5-7 dòng):
   - Dẫn Bảng S1 (D_U 11 baseline KHÔNG room, gồm CW-2C, FINCH, Sparse-AvgLink vắng ở Bảng 1), Bảng S2 (D_U các bản +R + MNG-2p cũ + hạng trung bình & p_Holm), Bảng S3 (Test quy nạp 11 baseline không room), Bảng S4 (Test quy nạp các bản +R + MNG-2p cũ), Bảng S5 (Keep-Known đầy đủ), Bảng S6 (Micro All trên D_U).
   - Bắt buộc nhắc lý do KHÔNG chọn MNG-2p (cao nhất ở đa số hàng chuẩn nhưng sụp đổ ở lệch IR/tỷ lệ), cảnh báo tương quan p-value, và HEAD ^\dagger trên 18/15 hàng khác SelEx.
-- **Visible marker** (`supplementary.tex:49`): `\noindent\textbf{[TODO --- Appendix A: introduce Tables~\ref{tab:supp_s1a_du_nor}, \ref{tab:supp_s1b_du_plusr}, \ref{tab:supp_s2a_test_nor},`
+- **Visible marker** (`supplementary.tex:55`): `\noindent\textbf{[TODO --- Appendix A: introduce Tables~\ref{tab:supp_s1a_du_nor}, \ref{tab:supp_s1b_du_plusr}, \ref{tab:supp_s2a_test_nor},`
 
-### 42. `supplementary.tex:60`
+### 44. `supplementary.tex:65`
 - TODO (Phụ lục B, 4-5 dòng): dẫn Bảng S7 (SelfR vs SharedR trên 6 luật) và Bảng S8 (so cùng 4 kiểu room MNG vs AvgLink trên đủ 4 host gồm RLCD).
-- **Visible marker** (`supplementary.tex:61`): `\noindent\textbf{[TODO --- Appendix B: introduce Tables~\ref{tab:supp_self_room} and \ref{tab:supp_matched_4room}.]}`
+- **Visible marker** (`supplementary.tex:66`): `\noindent\textbf{[TODO --- Appendix B: introduce Tables~\ref{tab:supp_self_room} and \ref{tab:supp_matched_4room}.]}`
 
-### 43. `supplementary.tex:68`
+### 45. `supplementary.tex:72`
 - TODO (Phụ lục C, 4-5 dòng): dẫn Bảng S9 (DINO đủ Test_trans, Test_ind, D_U) và Bảng S10 (DINOv2 đóng băng 6 tập, cả không room và +R).
-- **Visible marker** (`supplementary.tex:69`): `\noindent\textbf{[TODO --- Appendix C: introduce Tables~\ref{tab:supp_dino_full} and \ref{tab:supp_frozen}.]}`
+- **Visible marker** (`supplementary.tex:73`): `\noindent\textbf{[TODO --- Appendix C: introduce Tables~\ref{tab:supp_dino_full} and \ref{tab:supp_frozen}.]}`
 
-### 44. `supplementary.tex:76`
-- TODO (Phụ lục D, 5-6 dòng): dẫn Bảng S11 (kiểm toán tràn room & gán lại cosin), Bảng S12 (thời gian tách pha & RAM/VRAM, bỏ cột FB vì toàn 0), Bảng S13 (thống kê 6 tập dữ liệu đo từ D_L+D_U, số epoch & seed từng host), và Bảng S14 (hiệu số ghép cặp theo từng seed train + ghi chú rlcd_cars seed 0 mất ổn định sớm ở epoch 3 & 7).
-- **Visible marker** (`supplementary.tex:77`): `\noindent\textbf{[TODO --- Appendix D: introduce Tables~\ref{tab:supp_overflow}, \ref{tab:supp_runtime}, \ref{tab:supp_datasets}, and \ref{t`
+### 46. `supplementary.tex:79`
+- TODO (Phụ lục D, 5-6 dòng): dẫn Bảng S11 (kiểm toán tràn room & gán lại cosin), Bảng S12 (thời gian tách pha & RAM/VRAM, bỏ cột FB vì toàn 0), Bảng S13 (thống kê 6 tập dữ liệu đo từ D_L+D_U, số epoch & seed từng host), và Bảng S14 (hiệu số ghép cặp theo từng seed train + ghi chú rlcd_cars seed 0 mất ổn định sớm ở epoch 3, 7, 14).
+- **Visible marker** (`supplementary.tex:80`): `\noindent\textbf{[TODO --- Appendix D: introduce Tables~\ref{tab:supp_overflow}, \ref{tab:supp_runtime}, \ref{tab:supp_datasets}, and \ref{t`
 
-### 45. `supplementary.tex:87`
+### 47. `supplementary.tex:89`
 - TODO (Phụ lục E --- Công thức & tham số từng baseline, tác giả viết lời dẫn ngắn cho từng mục bên dưới):
   - Đặc biệt bắt buộc có công thức đầy đủ cho Cap-Ward (2C & 5C) vì không có nguồn trích xuất bản.
   - Tất cả các baseline dùng cùng đặc trưng chuẩn hóa L2 và cùng hạt giống gom cụm (0, 1, 2); các phương pháp 5C chia sẻ cùng tập micro-prototype 5C và khóa neo Known.
-- **Visible marker** (`supplementary.tex:90`): `\noindent\textbf{[TODO --- Appendix E prose: briefly introduce the exact baseline formulations and fixed hyperparameters below.]}`
+- **Visible marker** (`supplementary.tex:92`): `\noindent\textbf{[TODO --- Appendix E prose: briefly introduce the exact baseline formulations and fixed hyperparameters below.]}`
 
-### 46. `supplementary.tex:119`
-- TODO (Phụ lục F, 5-6 dòng): dẫn Hình S1 (từng tổ hợp quét IR & stress tỷ lệ + CUB 7.4x/10.2x), Hình S2 (cơ chế thể tích nội bộ W_{aa}), Bảng S15 & Hình S3 (độ nhạy 6 hằng số của MNG-2p-s), Bảng S16 & Hình S4 (sai số số lớp \hat{C}/C \in [0.8, 1.2] cho 7 phương pháp). Ghi rõ nếu có giá trị hằng số khác mặc định cho điểm cao hơn, và gắn nhãn AI hỗ trợ vẽ hình.
-- **Visible marker** (`supplementary.tex:120`): `\noindent\textbf{[TODO --- Appendix F: introduce Figs.~\ref{fig:supp_per_pool}--\ref{fig:supp_chat} and Tables~\ref{tab:supp_sens}--\ref{tab`
-- **Visible marker** (`supplementary.tex:125`): `\caption{\textbf{[TODO: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon low-label ratios (7.4`
-- **Visible marker** (`supplementary.tex:132`): `\caption{\textbf{[TODO: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnostic ($W_{aa}$).]}}`
-- **Visible marker** (`supplementary.tex:142`): `\caption{\textbf{[TODO: Figure S3 caption --- one-at-a-time hyperparameter sensitivity of locked MNG-2p-s (BaCon, mean of IN100, C100, CUB, `
-- **Visible marker** (`supplementary.tex:149`): `\caption{\textbf{[TODO: Figure S4 caption --- robustness to mis-estimated class count $\hat{C}/C \in [0.8, 1.2]$ across seven grouping metho`
+### 48. `supplementary.tex:120`
+- TODO (Phụ lục F, 6-8 dòng): dẫn Hình S1 (từng tổ hợp quét IR & stress tỷ lệ + CUB 7.4x/10.2x), Hình S2 (cơ chế thể tích nội bộ W_{aa}), Bảng S15 & Hình S3 (độ nhạy BaCon: IN100 held-out, C100/CUB dev), Bảng S16 & Hình S4 (sai số số lớp \hat{C}/C từng tập & trung bình, nêu rõ C100 bị chặn ở 81 và CUB ở 1.2C), Bảng S17 (đối chứng e^{2s} và +5 trên quét IR 1..200 và tỷ lệ nhãn 0.33..17.6x + CUB), và Bảng S18 (độ nhạy trên 2 host hoàn toàn held-out SimGCD & RLCD). Gắn nhãn AI hỗ trợ vẽ hình.
+- **Visible marker** (`supplementary.tex:121`): `\noindent\textbf{[TODO --- Appendix F: introduce Figs.~\ref{fig:supp_per_pool}--\ref{fig:supp_chat} and Tables~\ref{tab:supp_sens}--\ref{tab`
+- **Visible marker** (`supplementary.tex:126`): `\caption{\textbf{[TODO: Figure S1 caption --- per-pool imbalance sweeps, per-setting split-ratio curves, and CUB BaCon low-label ratios (7.4`
+- **Visible marker** (`supplementary.tex:133`): `\caption{\textbf{[TODO: Figure S2 caption --- candidate edge score ratios and $3\times 2$ volume-normalization diagnostic ($W_{aa}$).]}}`
+- **Visible marker** (`supplementary.tex:145`): `\caption{\textbf{[TODO: Figure S3 caption --- one-at-a-time hyperparameter sensitivity of locked MNG-2p-s (BaCon, mean of IN100, C100, CUB, `
+- **Visible marker** (`supplementary.tex:152`): `\caption{\textbf{[TODO: Figure S4 caption --- robustness to mis-estimated class count $\hat{C}/C \in [0.8, 1.2]$ across seven grouping metho`

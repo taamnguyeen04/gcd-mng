@@ -1,24 +1,44 @@
-% Auto-generated from suite11b_chat_sweep.csv (Phase 5 B2)
-\begin{table*}[t]
+% Auto-generated from chat_sweep.csv (per-dataset breakdown + mean)
+\begin{table*}[!htbp]
 \centering
 \small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrrrrrrr}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{llrrrrrrrrrr}
 \toprule
- & \multicolumn{5}{c}{$D_U$ (mean of IN100/C100/CUB, All \%)} & \multicolumn{5}{c}{Inductive Test (mean of 3 sets, All \%)} \\
-\cmidrule(lr){2-6}\cmidrule(lr){7-11}
-Method & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ \\
+ & & \multicolumn{5}{c}{$D_U$ (All \%)} & \multicolumn{5}{c}{Inductive Test (All \%)} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Set & Method & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ \\
 \midrule
-$k$-means & 54.87 & 57.89 & 59.46 & 60.44 & 61.24 & 55.93 & 58.50 & 59.84 & 60.76 & 61.52 \\
-SSKM & 57.51 & 60.26 & 61.94 & 62.86 & 63.25 & 58.63 & 61.01 & 62.62 & 63.54 & 63.91 \\
-CW-5C & 60.44 & 63.45 & 65.26 & 66.37 & 67.19 & 61.05 & 63.52 & 65.43 & 66.56 & 67.00 \\
-GANC & \textbf{63.24} & 66.22 & 67.87 & 68.83 & 69.14 & \textbf{64.44} & 67.02 & 68.52 & 69.15 & 69.20 \\
-GANC+R & 61.84 & 66.66 & 69.40 & 70.17 & \textbf{70.26} & 64.01 & 68.19 & 70.27 & 70.59 & \textbf{70.41} \\
-MNG$^-$ & 62.67 & 66.37 & 68.01 & 68.65 & 68.61 & 64.18 & 67.52 & 68.75 & 69.11 & 68.71 \\
-MNG-2p-s & 62.06 & \textbf{66.95} & \textbf{70.37} & \textbf{70.33} & 70.17 & 64.23 & \textbf{68.56} & \textbf{70.88} & \textbf{70.74} & 70.03 \\
+IN100 & CW-5C & 63.59 & 68.37 & 71.48 & 73.48 & 74.59 & 65.21 & 69.36 & 72.92 & 74.66 & 75.82 \\
+ & GANC & 68.37 & 71.99 & 74.49 & 76.04 & 77.07 & 69.42 & 73.18 & 75.54 & 77.17 & 77.72 \\
+ & GANC+R & 67.39 & 72.76 & 75.56 & 76.94 & 77.50 & 69.32 & 74.26 & 76.57 & 77.85 & 78.21 \\
+ & MNG$^-$ & 68.85 & 72.13 & 74.41 & 76.10 & 76.98 & 69.95 & 73.46 & 75.80 & 77.13 & 77.73 \\
+ & MNG-2p-s & \textbf{69.01} & \textbf{74.08} & \textbf{76.79} & \textbf{77.79} & \textbf{78.46} & \textbf{70.27} & \textbf{74.99} & \textbf{77.87} & \textbf{78.76} & \textbf{79.12} \\
+\midrule
+C100$^*$ & CW-5C & 59.62 & 61.58 & 63.19 & 63.64 & 64.83 & 60.31 & 61.78 & 62.95 & 63.84 & 64.08 \\
+ & GANC & \textbf{60.71} & 63.44 & 63.81 & 64.17 & 64.40 & \textbf{62.91} & 64.65 & 65.22 & 65.29 & 65.58 \\
+ & GANC+R & 57.69 & 63.67 & 66.41 & 67.15 & 67.38 & 61.78 & 66.73 & 68.72 & 68.77 & \textbf{68.72} \\
+ & MNG$^-$ & 58.55 & \textbf{63.91} & 64.31 & 64.66 & 64.97 & 61.51 & 66.00 & 66.06 & 66.02 & 66.03 \\
+ & MNG-2p-s & 57.23 & 63.41 & \textbf{68.42} & \textbf{68.08} & \textbf{68.17} & 61.68 & \textbf{67.09} & \textbf{69.68} & \textbf{69.09} & 68.56 \\
+\midrule
+CUB & CW-5C & 58.12 & 60.42 & 61.10 & 61.99 & 62.16 & 57.64 & 59.42 & 60.41 & 61.19 & 61.10 \\
+ & GANC & \textbf{60.64} & 63.22 & 65.30 & 66.28 & \textbf{65.94} & 60.98 & 63.23 & 64.80 & 65.00 & \textbf{64.30} \\
+ & GANC+R & 60.44 & \textbf{63.56} & \textbf{66.23} & \textbf{66.40} & 65.90 & 60.92 & 63.58 & \textbf{65.52} & \textbf{65.15} & 64.29 \\
+ & MNG$^-$ & 60.60 & 63.08 & 65.32 & 65.18 & 63.89 & \textbf{61.08} & 63.10 & 64.40 & 64.19 & 62.38 \\
+ & MNG-2p-s & 59.93 & 63.37 & 65.90 & 65.13 & 63.90 & 60.76 & \textbf{63.60} & 65.10 & 64.37 & 62.42 \\
+\midrule
+Mean & $k$-means & 54.87 & 57.89 & 59.46 & 60.44 & 61.24 & 55.93 & 58.50 & 59.84 & 60.76 & 61.52 \\
+ & SSKM & 57.51 & 60.26 & 61.94 & 62.86 & 63.25 & 58.63 & 61.01 & 62.62 & 63.54 & 63.91 \\
+ & CW-5C & 60.44 & 63.45 & 65.26 & 66.37 & 67.19 & 61.05 & 63.52 & 65.43 & 66.56 & 67.00 \\
+ & GANC & \textbf{63.24} & 66.22 & 67.87 & 68.83 & 69.14 & \textbf{64.44} & 67.02 & 68.52 & 69.15 & 69.20 \\
+ & GANC+R & 61.84 & 66.66 & 69.40 & 70.17 & \textbf{70.26} & 64.01 & 68.19 & 70.27 & 70.59 & \textbf{70.41} \\
+ & MNG$^-$ & 62.67 & 66.37 & 68.01 & 68.65 & 68.61 & 64.18 & 67.52 & 68.75 & 69.11 & 68.71 \\
+ & MNG-2p-s & 62.06 & \textbf{66.95} & \textbf{70.37} & \textbf{70.33} & 70.17 & 64.23 & \textbf{68.56} & \textbf{70.88} & \textbf{70.74} & 70.03 \\
+\midrule
+\multicolumn{12}{l}{$^*$On C100 ($K{=}80$), $0.8C$ is clamped to $\hat{C}{=}81$ ($1$ novel cluster for $20$ novel classes).} \\
 \bottomrule
 \end{tabular}
-% TODO (Chú thích Bảng Sai số số lớp C_hat/C): BaCon trên IN100, C100, CUB (3 seed), so sánh 7 phương pháp khi số lớp ước lượng lệch +-20%.
-\caption{\textbf{[TODO: Robustness to mis-estimated class count $\hat{C}/C \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$ (BaCon, mean of IN100, C100, CUB, 3 seeds).]}}
+% TODO (Chú thích Bảng S16): Ghi rõ 4 điểm từ PHIEU_DU_KIEN: (1) trên C100 tại 0.8C thì C_hat bị chặn ở 81 (K=80, còn đúng 1 cụm cho 20 lớp Novel); (2) trên IN100, MNG-2p-s vẫn cao nhất tại 0.8C (69.01 D_U, 70.27 Test); (3) trên Test trung bình MNG-2p-s ngang MNG^- (64.23 vs 64.18), câu tụt dưới bản không room chỉ đúng với trung bình D_U; (4) trên CUB tại 1.2C, MNG-2p-s (63.90) thấp hơn GANC (65.94).
+\caption{\textbf{[TODO: Per-dataset and mean robustness to mis-estimated class count $\hat{C}/C \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$ (BaCon, 3 seeds; $^*$C100 clamped at $\hat{C}{=}81$ for $0.8C$).]}}
 \label{tab:supp_chat}
 \end{table*}

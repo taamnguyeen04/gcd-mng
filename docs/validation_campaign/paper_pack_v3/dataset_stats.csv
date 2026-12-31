@@ -1,0 +1,7 @@
+dataset_key,dataset,K,C,n_lab,n_du,n_test,max_class,min_class,true_ir,n_known_lt3,epochs_ba_si_se_rl,seeds_split
+in100,IN100,50,100,3166,9039,5000,1280,6,213.33,0,100 / 100 / 20 / 100,3 (all); held-out
+c100ir100,C100,80,100,3788,5966,10000,450,4,112.5,3,100 / 100 / 20 / 100,3 (all); BaCon dev
+herb,Herb,341,683,8869,25356,0,646,14,46.14,0,50 / 50 / 50 / 200*,3 (all); held-out
+cars,Cars,98,196,767,2303,8041,40,4,10.0,10,100 / 100 / 50 / 100,"5 BaCon (dev), 3 rest"
+air,Air,50,100,645,1948,3333,66,7,9.43,0,100 / 100 / 50 / 100,"5 BaCon (dev), 3 rest"
+cub,CUB,100,200,571,1698,5794,29,3,9.67,23,100 / 100 / 50 / 100,"5 BaCon (dev), 3 rest"

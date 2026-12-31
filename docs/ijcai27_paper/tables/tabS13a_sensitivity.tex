@@ -1,13 +1,13 @@
-% Auto-generated from suite11a_sensitivity.csv + suite11b_chat_sweep.csv (Phase 5 B2)
-\begin{table*}[t]
+% Auto-generated from sensitivity_bacon.csv
+\begin{table*}[!htbp]
 \centering
 \small
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{llrrrrrrrr}
 \toprule
  & & \multicolumn{4}{c}{$D_U$ (All \%)} & \multicolumn{4}{c}{Inductive Test (All \%)} \\
 \cmidrule(lr){3-6}\cmidrule(lr){7-10}
-Parameter & Value & IN100 & C100 & CUB & Mean & IN100 & C100 & CUB & Mean \\
+Parameter & Value & IN100 & C100$^{\text{dev}}$ & CUB$^{\text{dev}}$ & Mean & IN100 & C100$^{\text{dev}}$ & CUB$^{\text{dev}}$ & Mean \\
 \midrule
 Micro mult. & 3 & 75.36 & 67.46 & 65.07 & 69.29 & 76.76 & 69.46 & 64.55 & 70.26 \\
  & 5* & 76.79 & 68.42 & 65.90 & \textbf{70.37} & 77.87 & 69.68 & 65.10 & \textbf{70.88} \\
@@ -40,7 +40,7 @@ Room offset & 0 & 76.61 & 68.55 & 66.64 & \textbf{70.60} & 77.75 & 70.12 & 65.93
  & 10 & 76.64 & 68.22 & 65.33 & 70.06 & 77.78 & 69.37 & 64.46 & 70.54 \\
 \bottomrule
 \end{tabular}
-% TODO (Chú thích Bảng Độ nhạy MNG-2p-s): Đổi từng hằng số một lần trên BaCon IN100/C100/CUB (3 seed). Dấu * là giá trị mặc định khóa; giữ nguyên mặc định và ghi thẳng nếu giá trị khác cao hơn.
-\caption{\textbf{[TODO: One-at-a-time hyperparameter sensitivity of locked MNG-2p-s (* denotes locked default; BaCon, 3 seeds).]}}
+% TODO (Chú thích Bảng S15): Đổi từng hằng số một lần trên BaCon IN100 (held-out), C100 (dev), CUB (dev) (3 seed). KHÔNG dùng mặc định ở đỉnh trên C100/CUB để chứng minh ổn định; nêu held-out IN100 (đổi tối đa 1.9 pp theo k, 1.4 theo MICRO, <0.6 các hằng số khác; k=2 hơn mặc định 0.3 pp) và dẫn Bảng S18 cho SimGCD/RLCD held-out.
+\caption{\textbf{[TODO: One-at-a-time hyperparameter sensitivity of locked MNG-2p-s on BaCon (* locked default; C100/CUB are dev rows, IN100 is held-out; 3 seeds).]}}
 \label{tab:supp_sens}
 \end{table*}

@@ -1,96 +1,186 @@
-"""Build & strictly scan anonymous IJCAI-27 supplementary zip (Phase 5 C4).
+"""Build and strictly scan the anonymous IJCAI-27 supplementary zip archive.
 
-Contents (ZERO .tex files! ZERO Vietnamese comments! ZERO local paths/usernames!):
-  - supplementary.pdf (metadata scrubbed cleanly if needed)
-  - README.md (short English reproduction guide)
-  - code/mng_group.py (sanitized copy of core MNG reference implementation)
-  - code/mng_v3_core.py (sanitized copy: MNG-2p-s + GANC + GDL + Sparse-AvgLink + GCA-Agg + overflow audit)
-  - code/generate_ijcai_tables.py (sanitized copy: reads ../csv/*.csv)
-  - csv/suite1..11*.csv (all CSVs used to generate paper tables & figures, sanitized of any paths/usernames)
+Zip layout (0 .tex files, 0 Vietnamese diacritics, 0 internal notes/paths/usernames):
+  - README.md               : Self-contained reproduction instructions
+  - requirements.txt        : Minimal Python dependencies
+  - supplementary.pdf       : Compiled supplementary material
+  - code/mng_group.py       : Base mutual k-NN Jaccard graph & volume-normalized merging primitives
+  - code/mng_methods.py     : Self-contained MNG-2p-s + 12 post-hoc baselines + Hungarian & Keep-Known metrics
+  - code/demo.py            : Fast CPU demo on synthetic long-tail normalized embeddings (<10 s)
+  - code/generate_tables.py : Standalone LaTeX table generator supporting --csv-dir and --out-dir
+  - csv/*.csv               : Complete sanitized result CSVs + dataset_stats.csv
 
-Scans EVERY file (including CSVs, Python files, README, and decompressed PDF streams + PDF metadata)
-for: author names, Windows paths, Users/ directories, GitHub/Drive IDs, local folder names.
+Strict scanner checks EVERY file (PDF metadata + decompressed streams, Python, CSV, README, requirements) for:
+  - .tex files (must be 0)
+  - Windows paths, Users/ directories, GitHub/Drive/Modal identifiers, local workspace names, author names
+  - Vietnamese accented characters / diacritics
+  - Internal workflow labels (Phase N, Suite, Review N, gca_frozen)
+  - Optional --require-no-todo flag that fails if 'TODO' still appears in supplementary.pdf
 """
 from __future__ import annotations
 
+import argparse
 import re
+import subprocess
 import sys
+import tempfile
 import zipfile
-import zlib
 from pathlib import Path
 
 PAPER = Path(r"D:\gcd-hosts\Tong_hop_3_huong\Huong_2_ProtoTail_MNG\ijcai27_mng_paper")
 P3 = Path(r"D:\gcd-hosts\Tong_hop_3_huong\Huong_2_ProtoTail_MNG\ket_qua_khong_train\paper_pack_v3")
 SCRIPTS = Path(r"D:\gcd-hosts\Tong_hop_3_huong\Huong_2_ProtoTail_MNG\mng_validation_campaign\scripts")
+ANON_REL = SCRIPTS / "anon_release"
 MNG_SRC = Path(r"D:\gcd-hosts\gcd-mng\chung\v14\mng_group.py")
 ZIP_OUT = PAPER / "ijcai27_supplementary_anonymous.zip"
+
+CSV_PACK_MAP = [
+    ("dataset_stats.csv", "dataset_stats.csv"),
+    ("suite1_main_98runs.csv", "main_results.csv"),
+    ("suite2_unified_ablation.csv", "ablation_unified.csv"),
+    ("suite3_e3_fair_ir_sweep.csv", "stress_ir_sweep.csv"),
+    ("suite4_stress_033_to_18x.csv", "stress_split_ratio.csv"),
+    ("suite5_runtime_memory.csv", "runtime_memory.csv"),
+    ("suite6_room_plugin.csv", "room_plugin.csv"),
+    ("suite7_table4_dino_trans.csv", "dino_transductive.csv"),
+    ("suite8_avglink_old_room.csv", "avglink_old_room.csv"),
+    ("suite9_self_room.csv", "self_room.csv"),
+    ("suite10_mng_room50.csv", "mng_room50.csv"),
+    ("suite11a_sensitivity.csv", "sensitivity_bacon.csv"),
+    ("suite11b_chat_sweep.csv", "chat_sweep.csv"),
+    ("suite12a_stress_s_offset.csv", "stress_s_offset.csv"),
+    ("suite12b_sensitivity_simgcd_rlcd.csv", "sensitivity_heldout.csv"),
+]
 
 README_TXT = """# Supplementary Code and Data for Anonymous IJCAI-27 Submission
 
 ## Contents
-- `supplementary.pdf`: Full supplementary tables (Tables S1--S16), baseline formulations, and figures (Figures S1--S4).
+- `supplementary.pdf`: Full supplementary tables (Tables S1--S18), baseline formulations, and figures (Figures S1--S4).
+- `requirements.txt`: Minimal Python dependencies (`numpy`, `scipy`, `pandas`, `torch`).
 - `code/mng_group.py`: Base mutual k-NN Jaccard graph and volume-normalized merging primitives.
-- `code/mng_v3_core.py`: Locked dispersion-adaptive Two-Pass MNG (`MNG-2p-s`), same-graph baselines (`GANC`, `GDL`, `Sparse-AvgLink`, `GCA-Agg`), Keep-Known evaluation, and room-overflow audit.
-- `code/generate_ijcai_tables.py`: Deterministic script regenerating all paper tables from `csv/*.csv`.
-- `csv/*.csv`: Complete numerical results across all evaluation suites (Suites 1--11).
+- `code/mng_methods.py`: Self-contained implementation of `MNG-2p-s`, `MNG^-`, all 12 post-hoc baselines (`k-means`, `SSKM`, `CW-2C`, `CW-5C`, `FINCH`, `AvgLink`, `Sparse-AvgLink`, `GDL`, `GCA-Agg`, `GANC`, with and without the anchor room gate `+R`), Hungarian and Keep-Known evaluation metrics, and anchor room-overflow audit.
+- `code/demo.py`: Self-contained CPU demonstration generating synthetic long-tail embeddings and evaluating all methods (<15 s on CPU).
+- `code/generate_tables.py`: Deterministic script regenerating all main and supplementary LaTeX tables directly from `csv/*.csv`.
+- `csv/*.csv`: Complete numerical results and dataset summary statistics used in the paper.
 
-## Reproducing Paper Tables from CSV
+## Quick Start (CPU)
 ```bash
-python code/generate_ijcai_tables.py --csv-dir csv --out-dir out_tables
+pip install -r requirements.txt
+python code/demo.py
+python code/generate_tables.py --csv-dir csv --out-dir out_tables
 ```
 
 ## Notes
 - All post-hoc grouping experiments operate directly on L2-normalized host embeddings without retraining.
-- Evaluation scripts and plotting utilities were developed with AI coding assistance (disclosed in the main paper's Use of AI section).
+- Evaluation scripts and table/figure generation utilities were developed with AI coding assistance (disclosed in the main paper's Use of AI section).
 """
 
 
-def sanitize_code(text: str, rel_csv: bool = False) -> str:
-    """Replace any hardcoded Windows workspace paths with clean relative paths."""
-    text = re.sub(r'r?"[A-Za-z]:\\[^"\n]*"', '"./data"', text)
-    text = re.sub(r"r?'[A-Za-z]:\\[^'\n]*'", "'./data'", text)
-    text = re.sub(r"D:\\[^\s)\"']+", "./data", text)
-    text = re.sub(r"C:\\[^\s)\"']+", "./data", text)
-    text = re.sub(r"G:\\[^\s)\"']+", "./data", text)
-    if rel_csv:
-        # Allow CLI override or default ./csv and ./out_tables
-        text = text.replace(
-            'P3 = Path("./data")',
-            'P3 = Path(__file__).resolve().parent.parent / "csv"',
-        )
-        text = text.replace(
-            'OUT_TAB = Path("./data")',
-            'OUT_TAB = Path(__file__).resolve().parent.parent / "out_tables"',
-        )
-        # Drop the Vietnamese TODO comment lines inside generated tex strings? Keep ASCII only
-        lines = []
-        for l in text.splitlines():
-            if "% TODO (" in l:
-                lines.append('        "% [Table caption placeholder]",')
-            else:
-                lines.append(l)
-        text = "\n".join(lines) + "\n"
-    return text
+def build_clean_generate_tables(src_text: str) -> str:
+    """Create a 100% standalone, English-only, clean copy of generate_ijcai_tables.py."""
+    # Strip module docstring and replace with clean English docstring
+    body = re.sub(r'^""".*?"""\s*', "", src_text, count=1, flags=re.S)
+    header = (
+        '"""Deterministic LaTeX table generator regenerating all paper tables from CSV results."""\n'
+    )
+    text = header + body
+
+    # Replace hardcoded default paths with relative ./csv and ./out_tables
+    text = re.sub(
+        r'P3\s*=\s*Path\([^\n]+\)',
+        'P3 = Path(__file__).resolve().parent.parent / "csv"',
+        text,
+    )
+    text = re.sub(
+        r'OUT_TAB\s*=\s*Path\([^\n]+\)',
+        'OUT_TAB = Path(__file__).resolve().parent.parent / "out_tables"',
+        text,
+    )
+    # Remove ONLY the top-level mkdir at import time so --out-dir controls output directory cleanly
+    text = text.replace("OUT_TAB.mkdir(parents=True, exist_ok=True)\n", "", 1)
+
+    # Use clean descriptive CSV names only inside the zip copy
+    text = re.sub(
+        r"CSV_MAP\s*=\s*\{.*?\}",
+        """CSV_MAP = {
+    "s1": ("main_results.csv",),
+    "s2": ("ablation_unified.csv",),
+    "s5": ("runtime_memory.csv",),
+    "s6": ("room_plugin.csv",),
+    "s7": ("dino_transductive.csv",),
+    "s8": ("avglink_old_room.csv",),
+    "s9": ("self_room.csv",),
+    "s10": ("mng_room50.csv",),
+    "s11a": ("sensitivity_bacon.csv",),
+    "s11b": ("chat_sweep.csv",),
+    "s12a": ("stress_s_offset.csv",),
+    "s12b": ("sensitivity_heldout.csv",),
+    "ds_stats": ("dataset_stats.csv",),
+}""",
+        text,
+        count=1,
+        flags=re.S,
+    )
+
+    # Scrub internal/Vietnamese comment lines & internal words from generated TeX comments
+    clean_lines = []
+    for line in text.splitlines():
+        s = line.strip()
+        # Drop any line containing Vietnamese TODO comment strings inside list literals
+        if '"% TODO (' in line or 'f"% TODO (' in line or '"% - ' in line:
+            continue
+        # Scrub internal labels in Python comments and auto-generated header comments
+        line = re.sub(r"\bPhase\s*\d+\b", "", line, flags=re.I)
+        line = re.sub(r"\bSuite\s*\d+[A-Za-z]?\b", "evaluation", line, flags=re.I)
+        line = re.sub(r"suite\d+[a-z]?_[a-z0-9_]+\.csv", "csv results", line, flags=re.I)
+        line = re.sub(r"\bsuite\d+[a-z]?\b", "csv", line, flags=re.I)
+        line = re.sub(r"def gen_supp_suite11\(", "def gen_supp_sensitivity_chat(", line)
+        line = re.sub(r"gen_supp_suite11\(", "gen_supp_sensitivity_chat(", line)
+        line = re.sub(r"def gen_supp_suite12\(", "def gen_supp_stress_heldout(", line)
+        line = re.sub(r"gen_supp_suite12\(", "gen_supp_stress_heldout(", line)
+        line = re.sub(r"#\s*B\d+:\s*", "# ", line)
+        # Clean caption placeholders to plain English descriptions
+        line = re.sub(r"\\textbf\{\[TODO:\s*([^\]]*)\]\}", r"\1", line)
+        line = line.replace("\\textbf{[TODO: ", "")
+        clean_lines.append(line)
+
+    out = "\n".join(clean_lines) + "\n"
+    # Final safety pass: ensure no residual Windows paths
+    out = re.sub(r'r?"[A-Za-z]:\\[^"\n]*"', '"./data"', out)
+    return out
 
 
-def scrub_pdf_metadata(pdf_bytes: bytes) -> bytes:
-    """Verify PDF Info dict contains no author/path metadata; return bytes."""
-    return pdf_bytes
+def sanitize_csv_bytes(raw: bytes) -> bytes:
+    """Sanitize internal provenance tags in CSV copies packed into the zip."""
+    txt = raw.decode("utf-8-sig", errors="replace")
+    txt = re.sub(r"suite\d+_reused", "reused_main", txt, flags=re.I)
+    txt = re.sub(r"suite\d+_new", "computed", txt, flags=re.I)
+    txt = re.sub(r"suite\d+", "eval", txt, flags=re.I)
+    return txt.encode("utf-8")
 
 
 def extract_pdf_text(raw: bytes) -> str:
-    """Scan PDF header/metadata/object dicts (outside compressed streams) + decompressed FlateDecode streams."""
+    """Extract actual rendered UTF-8 text via pdftotext PLUS PDF /Info metadata dictionary."""
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
+        tf.write(raw)
+        tmp_pdf = Path(tf.name)
+    try:
+        proc = subprocess.run(
+            ["pdftotext", "-enc", "UTF-8", str(tmp_pdf), "-"],
+            capture_output=True,
+            check=True,
+        )
+        rendered = proc.stdout.decode("utf-8", errors="ignore")
+    finally:
+        tmp_pdf.unlink(missing_ok=True)
+    # Also scan PDF /Info metadata entries (Author, Creator, Producer, Title, Subject, Keywords)
     outside = re.sub(rb"stream\r?\n.*?\r?\nendstream", b" ", raw, flags=re.S)
-    chunks = [outside.decode("latin-1", errors="ignore")]
-    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw, re.S):
-        try:
-            chunks.append(zlib.decompress(m.group(1)).decode("latin-1", errors="ignore"))
-        except Exception:
-            pass
-    return "\n".join(chunks)
+    meta_hits = re.findall(rb"/(?:Author|Creator|Producer|Title|Subject|Keywords)\s*\([^)]*\)", outside)
+    meta_txt = "\n".join(m.decode("latin-1", errors="ignore") for m in meta_hits)
+    return rendered + "\n" + meta_txt
 
 
-PATTERNS = [
+ANONYMITY_PATTERNS = [
     ("win_drive_path", re.compile(r"[CDG]:\\[A-Za-z0-9_.\-]", re.I)),
     ("users_dir", re.compile(r"Users[/\\][A-Za-z0-9_.\-]+", re.I)),
     ("github_id", re.compile(r"taamnguyeen|github\.com/taam|nguyentranminhtam", re.I)),
@@ -98,47 +188,83 @@ PATTERNS = [
     ("local_ws", re.compile(r"gcd-hosts|Huong_2_ProtoTail|Tong_hop_3_huong|Ke_hoach_y_tuong", re.I)),
     ("author_name", re.compile(r"\btam\b|\bminh\s+tam\b|\bnguyen\s+tran\b", re.I)),
     ("modal_acct", re.compile(r"wstwoplh|wsthreeplh|aloalo01|hieuphanle", re.I)),
+    (
+        "vietnamese_accent",
+        re.compile(r"[ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯư\u1EA0-\u1EFF]"),
+    ),
+]
+
+INTERNAL_CODE_PATTERNS = [
+    ("internal_phase", re.compile(r"\bphase\s*\d+\b", re.I)),
+    ("internal_suite", re.compile(r"\bsuite\d*\b", re.I)),
+    ("internal_review", re.compile(r"\breview\s*\d+\b", re.I)),
+    ("internal_note", re.compile(r"PHAI NOI THANG|TAM\s*VIET|gca_frozen", re.I)),
 ]
 
 
-def main():
-    csv_files = sorted(P3.glob("suite*.csv"))
-    assert len(csv_files) >= 10, f"Expected >=10 suite CSVs, got {len(csv_files)}"
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Package and strictly scan anonymous IJCAI-27 supplementary zip.")
+    ap.add_argument(
+        "--require-no-todo",
+        action="store_true",
+        help="Fail if literal 'TODO' still appears inside supplementary.pdf (for final submission).",
+    )
+    args = ap.parse_args()
+
+    missing = [src for src, _ in CSV_PACK_MAP if not (P3 / src).is_file()]
+    if missing:
+        print(f"[ERR] Missing CSV files in {P3}: {missing}")
+        sys.exit(1)
 
     with zipfile.ZipFile(ZIP_OUT, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("README.md", README_TXT.encode("utf-8"))
-        zf.writestr("supplementary.pdf", scrub_pdf_metadata((PAPER / "supplementary.pdf").read_bytes()))
-        zf.writestr("code/mng_group.py", sanitize_code(MNG_SRC.read_text(encoding="utf-8")).encode("utf-8"))
-        zf.writestr("code/mng_v3_core.py", sanitize_code((SCRIPTS / "mng_v3_core.py").read_text(encoding="utf-8")).encode("utf-8"))
-        zf.writestr("code/generate_ijcai_tables.py", sanitize_code((SCRIPTS / "generate_ijcai_tables.py").read_text(encoding="utf-8"), rel_csv=True).encode("utf-8"))
-        for cf in csv_files:
-            zf.writestr(f"csv/{cf.name}", cf.read_bytes())
+        zf.writestr("requirements.txt", (ANON_REL / "requirements.txt").read_bytes())
+        zf.writestr("supplementary.pdf", (PAPER / "supplementary.pdf").read_bytes())
+        zf.writestr("code/mng_group.py", MNG_SRC.read_bytes())
+        zf.writestr("code/mng_methods.py", (ANON_REL / "mng_methods.py").read_bytes())
+        zf.writestr("code/demo.py", (ANON_REL / "demo.py").read_bytes())
+        gen_clean = build_clean_generate_tables((SCRIPTS / "generate_ijcai_tables.py").read_text(encoding="utf-8"))
+        zf.writestr("code/generate_tables.py", gen_clean.encode("utf-8"))
+        for src_name, dst_name in CSV_PACK_MAP:
+            zf.writestr(f"csv/{dst_name}", sanitize_csv_bytes((P3 / src_name).read_bytes()))
 
-    # Full anonymity scan of EVERY entry inside the zip!
     leaks = []
     tex_found = []
+    pdf_todos = 0
     with zipfile.ZipFile(ZIP_OUT, "r") as zf:
         names = zf.namelist()
         for info in zf.infolist():
             if info.filename.endswith(".tex"):
                 tex_found.append(info.filename)
             raw = zf.read(info.filename)
-            txt = extract_pdf_text(raw) if info.filename.endswith(".pdf") else raw.decode("utf-8", errors="ignore")
-            for pname, rx in PATTERNS:
+            is_pdf = info.filename.endswith(".pdf")
+            txt = extract_pdf_text(raw) if is_pdf else raw.decode("utf-8", errors="ignore")
+            if is_pdf:
+                pdf_todos = len(re.findall(r"\bTODO\b", txt))
+            for pname, rx in ANONYMITY_PATTERNS:
                 for m in rx.finditer(txt):
                     ctx = txt[max(0, m.start() - 20):min(len(txt), m.end() + 25)].replace("\n", " ")
                     leaks.append((info.filename, pname, m.group(0), ctx))
+            if not is_pdf:
+                for pname, rx in INTERNAL_CODE_PATTERNS:
+                    for m in rx.finditer(txt):
+                        ctx = txt[max(0, m.start() - 20):min(len(txt), m.end() + 25)].replace("\n", " ")
+                        leaks.append((info.filename, pname, m.group(0), ctx))
 
     print(f"Built {ZIP_OUT} ({len(names)} files, {ZIP_OUT.stat().st_size:,} bytes):")
     for n in names:
         print(f"  - {n}")
     print(f".tex files inside zip: {len(tex_found)} (must be 0)")
-    print(f"Anonymity leaks across ALL files (PDF metadata+streams, code, CSV, README): {len(leaks)}")
-    for fn, pn, tok, ctx in leaks[:20]:
+    print(f"Anonymity / Vietnamese / internal-term leaks across ALL files: {len(leaks)}")
+    for fn, pn, tok, ctx in leaks[:25]:
         print(f"  [LEAK] {fn} ({pn}): {tok!r} | {ctx!r}")
+    print(f"Rendered 'TODO' count in supplementary.pdf: {pdf_todos}")
     if tex_found or leaks:
         sys.exit(1)
-    print("ANONYMITY & PACKAGING SCAN 100% CLEAN (0 leaks, 0 .tex files).")
+    if args.require_no_todo and pdf_todos != 0:
+        print("[FAIL] Final submission check: supplementary.pdf still contains 'TODO' markers!")
+        sys.exit(2)
+    print("ANONYMITY & PACKAGING SCAN 100% CLEAN (0 leaks, 0 .tex files, 0 Vietnamese accents).")
 
 
 if __name__ == "__main__":

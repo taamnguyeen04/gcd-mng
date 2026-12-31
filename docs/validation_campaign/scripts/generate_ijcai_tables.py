@@ -34,6 +34,7 @@ Supplementary tables (S1..S13, numbered Table S1..S13 via \renewcommand{\thetabl
 """
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -75,21 +76,41 @@ DISP_NAME = {
 }
 
 
-def load_csvs():
-    out = {
-        "s1": pd.read_csv(P3 / "suite1_main_98runs.csv"),
-        "s2": pd.read_csv(P3 / "suite2_unified_ablation.csv"),
-        "s5": pd.read_csv(P3 / "suite5_runtime_memory.csv"),
-        "s6": pd.read_csv(P3 / "suite6_room_plugin.csv"),
-        "s7": pd.read_csv(P3 / "suite7_table4_dino_trans.csv"),
-        "s8": pd.read_csv(P3 / "suite8_avglink_old_room.csv"),
-        "s9": pd.read_csv(P3 / "suite9_self_room.csv"),
-        "s10": pd.read_csv(P3 / "suite10_mng_room50.csv"),
-    }
-    if (P3 / "suite11a_sensitivity.csv").is_file():
-        out["s11a"] = pd.read_csv(P3 / "suite11a_sensitivity.csv")
-    if (P3 / "suite11b_chat_sweep.csv").is_file():
-        out["s11b"] = pd.read_csv(P3 / "suite11b_chat_sweep.csv")
+CSV_MAP = {
+    "s1": ("suite1_main_98runs.csv", "main_results.csv"),
+    "s2": ("suite2_unified_ablation.csv", "ablation_unified.csv"),
+    "s5": ("suite5_runtime_memory.csv", "runtime_memory.csv"),
+    "s6": ("suite6_room_plugin.csv", "room_plugin.csv"),
+    "s7": ("suite7_table4_dino_trans.csv", "dino_transductive.csv"),
+    "s8": ("suite8_avglink_old_room.csv", "avglink_old_room.csv"),
+    "s9": ("suite9_self_room.csv", "self_room.csv"),
+    "s10": ("suite10_mng_room50.csv", "mng_room50.csv"),
+    "s11a": ("suite11a_sensitivity.csv", "sensitivity_bacon.csv"),
+    "s11b": ("suite11b_chat_sweep.csv", "chat_sweep.csv"),
+    "s12a": ("suite12a_stress_s_offset.csv", "stress_s_offset.csv"),
+    "s12b": ("suite12b_sensitivity_simgcd_rlcd.csv", "sensitivity_heldout.csv"),
+    "ds_stats": ("dataset_stats.csv", "dataset_stats.csv"),
+}
+
+
+def _resolve_csv(csv_dir: Path, key: str) -> Path | None:
+    for name in CSV_MAP[key]:
+        cand = csv_dir / name
+        if cand.is_file():
+            return cand
+    return None
+
+
+def load_csvs(csv_dir: Path | None = None):
+    base = csv_dir if csv_dir is not None else P3
+    out = {}
+    required = ("s1", "s2", "s5", "s6", "s7", "s8", "s9", "s10", "ds_stats")
+    for key in CSV_MAP:
+        fp = _resolve_csv(base, key)
+        if fp is not None:
+            out[key] = pd.read_csv(fp)
+        elif key in required:
+            raise FileNotFoundError(f"Missing required CSV for '{key}' in {base}: tried {CSV_MAP[key]}")
     return out
 
 
@@ -317,7 +338,8 @@ def gen_tab3(dfs):
         lines.append(f"{lbl} & " + " & ".join(fmt_bold_ties(vals, 1)) + " \\\\")
     lines.extend([
         "\\midrule",
-        "\\multicolumn{7}{l}{Published (C100 / IN100): BaCon-S 67.2 / 83.7; LTL 74.4 / 88.4} \\\\",
+        "\\multicolumn{7}{l}{Published (C100): BaCon-S 67.2; LTL 74.4} \\\\",
+        "\\multicolumn{7}{l}{Published (IN100): BaCon-S 83.7; LTL 88.4} \\\\",
         "\\bottomrule",
         "\\end{tabular}",
         "% TODO (Chú thích Bảng 3, 3-4 dòng): PHIEU_DU_KIEN Mục 1.8 & 3.4. GA+R = GANC+R (có room R_a); M^- = MNG^-; 2p-s = MNG-2p-s mặc định (không cờ balanced). *1 seed cấu hình tác giả.",
@@ -414,7 +436,8 @@ def gen_tab5(dfs):
         lines.append(f"{hlbl} & " + " & ".join(fmt_bold_ties(vals, 1)) + " \\\\")
     lines.extend([
         "\\midrule",
-        "\\multicolumn{6}{l}{Published (micro All): SimGCD 58.7; CiPR 59.2; RLCD 60.2} \\\\",
+        "\\multicolumn{6}{l}{Published (micro All): SimGCD 58.7;} \\\\",
+        "\\multicolumn{6}{l}{\\quad CiPR 59.2; RLCD 60.2} \\\\",
         "\\bottomrule",
         "\\end{tabular}",
         "% TODO (Chú thích Bảng 5, 2-3 dòng): PHIEU_DU_KIEN Mục 1.8 & 3.3. Herbarium 19 (683 lớp, 200ep, 3 seed, trung bình theo ảnh Micro All %). GA+R = GANC+R.",
@@ -442,7 +465,7 @@ def gen_supp_noR_table(dfs, split_name: str, exp_n: int, fname: str, label: str,
 
     lines = [
         f"% Auto-generated from suite1 + suite6 ({split_name}, room-free Group A)",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{2.4pt}",
@@ -492,7 +515,7 @@ def gen_supp_plusR_table(dfs, split_name: str, exp_n: int, fname: str, label: st
 
     lines = [
         f"% Auto-generated from suite1_main_98runs.csv ({split_name}, +R baselines & MNG variants)",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{4.0pt}",
@@ -539,7 +562,7 @@ def gen_supp_keep_known(dfs):
 
     lines = [
         "% Auto-generated from suite1_main_98runs.csv",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{3.5pt}",
@@ -580,7 +603,7 @@ def gen_supp_micro(dfs):
           "GDL-5C": "GDL+R", "GCA-Agg-5C+R": "GCA+R", "GANC-5C": "GA+R", "FINCH": "FI", "MNG-": "M$^-$", "MNG-2p-s": "2p-s"}
     lines = [
         "% Auto-generated from suite1_main_98runs.csv (micro_All)",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{2.5pt}",
@@ -618,7 +641,7 @@ def gen_supp_self_room(dfs):
     rules = [("MNG", "MNG"), ("GANC", "GANC"), ("GDL", "GDL"), ("Sparse-AvgLink", "Sparse-AvgLink"), ("AvgLink-5C", "AvgLink"), ("GCA-Agg", "GCA-Agg")]
     lines = [
         "% Auto-generated from suite6_room_plugin.csv + suite9_self_room.csv",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{3.0pt}",
@@ -655,7 +678,7 @@ def gen_supp_matched_4room(dfs):
     s1, s6, s8, s10 = dfs["s1"], dfs["s6"], dfs["s8"], dfs["s10"]
     lines = [
         "% Auto-generated from suite1 + suite6 + suite8 + suite10",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{3.5pt}",
@@ -712,7 +735,7 @@ def gen_supp_dino_full(dfs):
     ]
     lines = [
         "% Auto-generated from suite1_main_98runs.csv + suite7_table4_dino_trans.csv",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{1.8pt}",
@@ -750,7 +773,7 @@ def gen_supp_frozen(dfs):
           "GDL-5C": "GDL+R", "GANC-5C-noR": "GANC", "GANC-5C": "GANC+R", "MNG-": "MNG$^-$", "MNG-2p-s": "2p-s"}
     lines = [
         "% Auto-generated from suite1_main_98runs.csv + suite6_room_plugin.csv",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{3.0pt}",
@@ -784,7 +807,7 @@ def gen_supp_overflow(dfs):
     ov_ds = ov_cell.groupby("set")[ov_cols].mean()
     lines = [
         "% Auto-generated from suite1_main_98runs.csv",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{2.5pt}",
@@ -823,7 +846,7 @@ def gen_supp_runtime(dfs):
     s5 = dfs["s5"]
     lines = [
         "% Auto-generated from suite5_runtime_memory.csv (FB column omitted: 0.000s everywhere)",
-        "\\begin{table*}[t]",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{3.5pt}",
@@ -858,24 +881,12 @@ def gen_supp_runtime(dfs):
     (OUT_TAB / "tabS10_runtime_memory.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-# B3: Dataset statistics & Host configuration table (measured directly from NPZ files!)
-def gen_supp_datasets_cfg():
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import run_ijcai_v3_suites as s1mod
-    jobs, _ = s1mod.discover_all_runs()
-
-    ds_rows = []
-    for ds in MAIN_DS:
-        j = next(x for x in jobs if x[0] == ds and x[1] == "BaCon" and x[2] == 0)
-        xl, yl, xu, yu, k, c, counts, has_test, xt, yt, _, _ = s1mod.load_npz(j[4])
-        n_lt3 = int((np.bincount(yl, minlength=k) < 3).sum())
-        ds_rows.append((DS_LABEL[ds], k, c, len(yl), len(yu), len(yt) if has_test else 0,
-                        int(counts.max()), int(counts.min()), counts.max() / counts.min(), n_lt3))
-
+# B3: Dataset statistics & Host configuration table (read from dataset_stats.csv!)
+def gen_supp_datasets_cfg(dfs):
+    ds_df = dfs["ds_stats"]
     lines = [
-        "% Auto-generated directly from final_features.npz files (Phase 5 B3)",
-        "\\begin{table*}[t]",
+        "% Auto-generated from dataset_stats.csv",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{2.4pt}",
@@ -884,19 +895,13 @@ def gen_supp_datasets_cfg():
         "Set & $K$ & $C$ & $|D_L|$ & $|D_U|$ & $|\\text{Test}|$ & Max & Min & IR & ${<}3$ & Epochs (Ba/Si/Se/RL) & Seeds \\\\",
         "\\midrule",
     ]
-    # Already 12 cols
-    ep_map = {
-        "IN100": ("100 / 100 / 20 / 100", "3 (all); held-out"),
-        "C100": ("100 / 100 / 20 / 100", "3 (all); BaCon dev"),
-        "Herb": ("50 / 50 / 50 / 200*", "3 (all); held-out"),
-        "Cars": ("100 / 100 / 50 / 100", "5 BaCon (dev), 3 rest"),
-        "Air": ("100 / 100 / 50 / 100", "5 BaCon (dev), 3 rest"),
-        "CUB": ("100 / 100 / 50 / 100", "5 BaCon (dev), 3 rest"),
-    }
-    for name, k, c, nl, nu, nte, mx, mn, ir, nlt3 in ds_rows:
-        te_s = "---" if nte == 0 else str(nte)
-        ep_s, sd_s = ep_map[name]
-        lines.append(f"{name} & {k} & {c} & {nl} & {nu} & {te_s} & {mx} & {mn} & {ir:.1f} & {nlt3} & {ep_s} & {sd_s} \\\\")
+    for _, r in ds_df.iterrows():
+        te_s = "---" if int(r["n_test"]) == 0 else str(int(r["n_test"]))
+        lines.append(
+            f"{r['dataset']} & {int(r['K'])} & {int(r['C'])} & {int(r['n_lab'])} & {int(r['n_du'])} & {te_s} & "
+            f"{int(r['max_class'])} & {int(r['min_class'])} & {float(r['true_ir']):.1f} & {int(r['n_known_lt3'])} & "
+            f"{r['epochs_ba_si_se_rl']} & {r['seeds_split']} \\\\"
+        )
     lines.extend([
         "\\bottomrule",
         "\\end{tabular}",
@@ -928,8 +933,8 @@ def gen_supp_seed_deltas(dfs):
         return f"{fmt_num(m, 2, True)}$\\pm${s:.2f}"
 
     lines = [
-        "% Auto-generated from suite1 + suite6 (Phase 5 B5: seed-level paired deltas)",
-        "\\begin{table*}[t]",
+        "% Auto-generated from suite1 + suite6 (seed-level paired deltas)",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
         "\\setlength{\\tabcolsep}{2.6pt}",
@@ -967,7 +972,7 @@ def gen_supp_seed_deltas(dfs):
         "\\multicolumn{3}{l}{Run-level wins} & " + " & ".join(win_du) + " & " + " & ".join(win_te) + " \\\\",
         "\\bottomrule",
         "\\end{tabular}",
-        "% TODO (Chú thích Bảng Dao động theo seed): PHIEU_DU_KIEN Mục 0.1, 1.3, 1.4. Hiệu số ghép cặp theo từng seed train (MNG-2p-s trừ đối chứng). Lưu ý rlcd_cars seed 0 có dao động loss sớm (ep 3, 7) nên HEAD = 31.4 so với 57.9/58.7 ở s1/s2; vẫn giữ nguyên không loại bỏ.",
+        "% TODO (Chú thích Bảng Dao động theo seed): PHIEU_DU_KIEN Mục 0.1, 1.3, 1.4. Hiệu số ghép cặp theo từng seed train (MNG-2p-s trừ đối chứng). Lưu ý rlcd_cars seed 0 có dao động loss sớm (ep 3, 7, 14) nên HEAD = 31.4 so với 57.9/58.7 ở s1/s2; vẫn giữ nguyên không loại bỏ (nếu bỏ thì Cars RLCD D_U vẫn thắng 59.69 vs 59.17, nhưng Test thành thua sát 57.75 vs CW-2C 57.81).",
         "\\caption{\\textbf{[TODO: Seed-level paired differences ($\\text{mean}\\pm\\text{sd}$, pp) of MNG-2p-s minus GANC, GANC+R, and $\\mathrm{MNG}^-$ across all 78 $D_U$ and 66 inductive Test runs.]}}",
         "\\label{tab:supp_seed_deltas}",
         "\\end{table*}",
@@ -975,27 +980,25 @@ def gen_supp_seed_deltas(dfs):
     (OUT_TAB / "tabS12_seed_deltas.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-# B2: Suite 11 Sensitivity & C_hat/C table (generated once CSVs exist)
 def gen_supp_suite11(dfs):
     if "s11a" not in dfs or "s11b" not in dfs:
         return
     s11a, s11b = dfs["s11a"], dfs["s11b"]
-    # Sensitivity table: 6 parameters x values (mean over IN100, C100, CUB x 3 seeds = 9 runs)
     p_lbl = {
         "MICRO": "Micro mult.", "k_factor": "$k$ factor", "m_div": "$m_{\\min}$ div.",
         "floor": "Room floor", "s_coef": "$s$ exponent", "offset": "Room offset",
     }
     lines = [
-        "% Auto-generated from suite11a_sensitivity.csv + suite11b_chat_sweep.csv (Phase 5 B2)",
-        "\\begin{table*}[t]",
+        "% Auto-generated from sensitivity_bacon.csv",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
-        "\\setlength{\\tabcolsep}{3.5pt}",
+        "\\setlength{\\tabcolsep}{3.0pt}",
         "\\begin{tabular}{llrrrrrrrr}",
         "\\toprule",
         " & & \\multicolumn{4}{c}{$D_U$ (All \\%)} & \\multicolumn{4}{c}{Inductive Test (All \\%)} \\\\",
         "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}",
-        "Parameter & Value & IN100 & C100 & CUB & Mean & IN100 & C100 & CUB & Mean \\\\",
+        "Parameter & Value & IN100 & C100$^{\\text{dev}}$ & CUB$^{\\text{dev}}$ & Mean & IN100 & C100$^{\\text{dev}}$ & CUB$^{\\text{dev}}$ & Mean \\\\",
         "\\midrule",
     ]
     for idx_p, pname in enumerate(("MICRO", "k_factor", "m_div", "floor", "s_coef", "offset")):
@@ -1005,7 +1008,6 @@ def gen_supp_suite11(dfs):
         p_du = sub[sub["split"] == "D_U"].groupby(["value", "set"])["All"].mean().unstack("set")
         p_te = sub[sub["split"] == "Test_ind"].groupby(["value", "set"])["All"].mean().unstack("set")
         defs = sub.groupby("value")["is_default"].first()
-        # Bold best Mean in each parameter block
         du_means = p_du[["in100", "c100ir100", "cub"]].mean(axis=1)
         te_means = p_te[["in100", "c100ir100", "cub"]].mean(axis=1)
         mx_du, mx_te = round(du_means.max(), 2), round(te_means.max(), 2)
@@ -1022,51 +1024,186 @@ def gen_supp_suite11(dfs):
     lines.extend([
         "\\bottomrule",
         "\\end{tabular}",
-        "% TODO (Chú thích Bảng Độ nhạy MNG-2p-s): Đổi từng hằng số một lần trên BaCon IN100/C100/CUB (3 seed). Dấu * là giá trị mặc định khóa; giữ nguyên mặc định và ghi thẳng nếu giá trị khác cao hơn.",
-        "\\caption{\\textbf{[TODO: One-at-a-time hyperparameter sensitivity of locked MNG-2p-s (* denotes locked default; BaCon, 3 seeds).]}}",
+        "% TODO (Chú thích Bảng S15): Đổi từng hằng số một lần trên BaCon IN100 (held-out), C100 (dev), CUB (dev) (3 seed). KHÔNG dùng mặc định ở đỉnh trên C100/CUB để chứng minh ổn định; nêu held-out IN100 (đổi tối đa 1.9 pp theo k, 1.4 theo MICRO, <0.6 các hằng số khác; k=2 hơn mặc định 0.3 pp) và dẫn Bảng S18 cho SimGCD/RLCD held-out.",
+        "\\caption{\\textbf{[TODO: One-at-a-time hyperparameter sensitivity of locked MNG-2p-s on BaCon (* locked default; C100/CUB are dev rows, IN100 is held-out; 3 seeds).]}}",
         "\\label{tab:supp_sens}",
         "\\end{table*}",
     ])
     (OUT_TAB / "tabS13a_sensitivity.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # C_hat/C table (mean over IN100, C100, CUB x 3 seeds)
+    # C_hat/C table with per-dataset breakdown (IN100, C100 clamped at 81, CUB, Mean)
     meths_c = ["k-means", "SSKM", "CW-5C", "GANC", "GANC+R", "MNG-", "MNG-2p-s"]
     ratios = [0.8, 0.9, 1.0, 1.1, 1.2]
     lines2 = [
-        "% Auto-generated from suite11b_chat_sweep.csv (Phase 5 B2)",
-        "\\begin{table*}[t]",
+        "% Auto-generated from chat_sweep.csv (per-dataset breakdown + mean)",
+        "\\begin{table*}[!htbp]",
         "\\centering",
         "\\small",
-        "\\setlength{\\tabcolsep}{3.5pt}",
-        "\\begin{tabular}{lrrrrrrrrrr}",
+        "\\setlength{\\tabcolsep}{2.8pt}",
+        "\\begin{tabular}{llrrrrrrrrrr}",
         "\\toprule",
-        " & \\multicolumn{5}{c}{$D_U$ (mean of IN100/C100/CUB, All \\%)} & \\multicolumn{5}{c}{Inductive Test (mean of 3 sets, All \\%)} \\\\",
-        "\\cmidrule(lr){2-6}\\cmidrule(lr){7-11}",
-        "Method & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ \\\\",
+        " & & \\multicolumn{5}{c}{$D_U$ (All \\%)} & \\multicolumn{5}{c}{Inductive Test (All \\%)} \\\\",
+        "\\cmidrule(lr){3-7}\\cmidrule(lr){8-12}",
+        "Set & Method & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ & 0.8$C$ & 0.9$C$ & 1.0$C$ & 1.1$C$ & 1.2$C$ \\\\",
         "\\midrule",
     ]
-    c_du = s11b[s11b["split"] == "D_U"].groupby(["c_ratio", "method", "set"])["All"].mean().groupby(["c_ratio", "method"]).mean().unstack("c_ratio")
-    c_te = s11b[s11b["split"] == "Test_ind"].groupby(["c_ratio", "method", "set"])["All"].mean().groupby(["c_ratio", "method"]).mean().unstack("c_ratio")
-    du_mx = {r: round(c_du.loc[meths_c, r].max(), 2) for r in ratios}
-    te_mx = {r: round(c_te.loc[meths_c, r].max(), 2) for r in ratios}
-    for m in meths_c:
-        mlbl = "MNG$^-$" if m == "MNG-" else ("$k$-means" if m == "k-means" else m)
-        dvals = [f"\\textbf{{{c_du.loc[m, r]:.2f}}}" if abs(round(c_du.loc[m, r], 2) - du_mx[r]) < 1e-9 else f"{c_du.loc[m, r]:.2f}" for r in ratios]
-        tvals = [f"\\textbf{{{c_te.loc[m, r]:.2f}}}" if abs(round(c_te.loc[m, r], 2) - te_mx[r]) < 1e-9 else f"{c_te.loc[m, r]:.2f}" for r in ratios]
-        lines2.append(f"{mlbl} & " + " & ".join(dvals) + " & " + " & ".join(tvals) + " \\\\")
+    blocks = [("in100", "IN100"), ("c100ir100", "C100$^*$"), ("cub", "CUB"), ("MEAN", "Mean")]
+    for b_idx, (bkey, blbl) in enumerate(blocks):
+        if b_idx > 0:
+            lines2.append("\\midrule")
+        if bkey == "MEAN":
+            c_du = s11b[s11b["split"] == "D_U"].groupby(["c_ratio", "method", "set"])["All"].mean().groupby(["c_ratio", "method"]).mean().unstack("c_ratio")
+            c_te = s11b[s11b["split"] == "Test_ind"].groupby(["c_ratio", "method", "set"])["All"].mean().groupby(["c_ratio", "method"]).mean().unstack("c_ratio")
+            show_m = meths_c
+        else:
+            c_du = s11b[(s11b["split"] == "D_U") & (s11b["set"] == bkey)].groupby(["c_ratio", "method"])["All"].mean().unstack("c_ratio")
+            c_te = s11b[(s11b["split"] == "Test_ind") & (s11b["set"] == bkey)].groupby(["c_ratio", "method"])["All"].mean().unstack("c_ratio")
+            show_m = ["CW-5C", "GANC", "GANC+R", "MNG-", "MNG-2p-s"]
+        du_mx = {r: round(c_du.loc[show_m, r].max(), 2) for r in ratios}
+        te_mx = {r: round(c_te.loc[show_m, r].max(), 2) for r in ratios}
+        for m_i, m in enumerate(show_m):
+            mlbl = "MNG$^-$" if m == "MNG-" else ("$k$-means" if m == "k-means" else m)
+            slbl = blbl if m_i == 0 else ""
+            dvals = [f"\\textbf{{{c_du.loc[m, r]:.2f}}}" if abs(round(c_du.loc[m, r], 2) - du_mx[r]) < 1e-9 else f"{c_du.loc[m, r]:.2f}" for r in ratios]
+            tvals = [f"\\textbf{{{c_te.loc[m, r]:.2f}}}" if abs(round(c_te.loc[m, r], 2) - te_mx[r]) < 1e-9 else f"{c_te.loc[m, r]:.2f}" for r in ratios]
+            lines2.append(f"{slbl} & {mlbl} & " + " & ".join(dvals) + " & " + " & ".join(tvals) + " \\\\")
     lines2.extend([
+        "\\midrule",
+        "\\multicolumn{12}{l}{$^*$On C100 ($K{=}80$), $0.8C$ is clamped to $\\hat{C}{=}81$ ($1$ novel cluster for $20$ novel classes).} \\\\",
         "\\bottomrule",
         "\\end{tabular}",
-        "% TODO (Chú thích Bảng Sai số số lớp C_hat/C): BaCon trên IN100, C100, CUB (3 seed), so sánh 7 phương pháp khi số lớp ước lượng lệch +-20%.",
-        "\\caption{\\textbf{[TODO: Robustness to mis-estimated class count $\\hat{C}/C \\in \\{0.8, 0.9, 1.0, 1.1, 1.2\\}$ (BaCon, mean of IN100, C100, CUB, 3 seeds).]}}",
+        "% TODO (Chú thích Bảng S16): Ghi rõ 4 điểm từ PHIEU_DU_KIEN: (1) trên C100 tại 0.8C thì C_hat bị chặn ở 81 (K=80, còn đúng 1 cụm cho 20 lớp Novel); (2) trên IN100, MNG-2p-s vẫn cao nhất tại 0.8C (69.01 D_U, 70.27 Test); (3) trên Test trung bình MNG-2p-s ngang MNG^- (64.23 vs 64.18), câu tụt dưới bản không room chỉ đúng với trung bình D_U; (4) trên CUB tại 1.2C, MNG-2p-s (63.90) thấp hơn GANC (65.94).",
+        "\\caption{\\textbf{[TODO: Per-dataset and mean robustness to mis-estimated class count $\\hat{C}/C \\in \\{0.8, 0.9, 1.0, 1.1, 1.2\\}$ (BaCon, 3 seeds; $^*$C100 clamped at $\\hat{C}{=}81$ for $0.8C$).]}}",
         "\\label{tab:supp_chat}",
         "\\end{table*}",
     ])
     (OUT_TAB / "tabS13b_chat_sweep.tex").write_text("\n".join(lines2) + "\n", encoding="utf-8")
 
 
-def main():
-    dfs = load_csvs()
+def gen_supp_suite12(dfs):
+    # Table S17: s_coef & offset stress test (IR 1..200 + Split-ratio 0.33..17.6x + CUB low-label)
+    if "s12a" in dfs:
+        df = dfs["s12a"]
+        ir = df[df["track"] == "ir_sweep"]
+        sr = df[(df["track"] == "split_ratio") & (df["setting"] != "cub_BaCon")]
+        cub = df[(df["track"] == "split_ratio") & (df["setting"] == "cub_BaCon")]
+        order = ["MNG-", "s_coef=0", "s_coef=1", "s_coef=2*", "s_coef=3", "offset=0", "offset=5*", "offset=10"]
+        disp = {
+            "MNG-": "MNG$^-$ (no room)",
+            "s_coef=0": "$s$ coef $= 0$ (1.5$\\times$, unclipped)",
+            "s_coef=1": "$s$ coef $= 1$",
+            "s_coef=2*": "$s$ coef $= 2^*$ (default)",
+            "s_coef=3": "$s$ coef $= 3$",
+            "offset=0": "offset $= 0$",
+            "offset=5*": "offset $= 5^*$ (default)",
+            "offset=10": "offset $= 10$",
+        }
+        piv_ir = ir.groupby(["config", "level"])["All"].mean().unstack("level")
+        ir_ge10 = ir[ir["level"] >= 10].groupby("config")["All"].mean()
+        piv_sr = sr.groupby(["config", "level"])["All"].mean().unstack("level")
+        sr_all = sr.groupby("config")["All"].mean()
+        piv_cub = cub.groupby(["config", "level"])["All"].mean().unstack("level")
+
+        ir_cols = [1.0, 10.0, 50.0, 100.0, 200.0]
+        sr_cols = [0.33, 1.0, 3.0, 9.0, 18.0]
+        lines = [
+            "% Auto-generated from stress_s_offset.csv",
+            "\\begin{table*}[!htbp]",
+            "\\centering",
+            "\\small",
+            "\\setlength{\\tabcolsep}{2.2pt}",
+            "\\begin{tabular}{lrrrrrrrrrrrrrr}",
+            "\\toprule",
+            " & \\multicolumn{6}{c}{Shape-Skew IR Sweep (4 pools, $D_U$ All \\%)} & \\multicolumn{6}{c}{Split-Ratio Stress (4 cfgs, true $r$)} & \\multicolumn{2}{c}{CUB} \\\\",
+            "\\cmidrule(lr){2-7}\\cmidrule(lr){8-13}\\cmidrule(lr){14-15}",
+            "Setting & 1 & 10 & 50 & 100 & 200 & $\\ge$10 & 0.33 & 1.0 & 3.0 & 9.0 & 17.6 & Mean & 7.4 & 10.2 \\\\",
+            "\\midrule",
+        ]
+        for idx, cfg in enumerate(order):
+            if cfg in ("s_coef=0", "offset=0"):
+                lines.append("\\midrule")
+            ir_v = [f"{piv_ir.loc[cfg, lv]:.2f}" for lv in ir_cols] + [f"{ir_ge10.loc[cfg]:.2f}"]
+            sr_v = [f"{piv_sr.loc[cfg, lv]:.2f}" for lv in sr_cols] + [f"{sr_all.loc[cfg]:.2f}"]
+            cb_v = [f"{piv_cub.loc[cfg, 9.0]:.2f}", f"{piv_cub.loc[cfg, 18.0]:.2f}"]
+            lines.append(f"{disp[cfg]} & " + " & ".join(ir_v + sr_v + cb_v) + " \\\\")
+        lines.extend([
+            "\\bottomrule",
+            "\\end{tabular}",
+            "% TODO (Chú thích Bảng S17): Đối chứng lý do chọn e^{2s} và +5 trên đúng nơi chúng được đặt ra (quét IR 1..200 và quét tỷ lệ nhãn). Lưu ý s_coef=0 là 1.5x KHÔNG kẹp trần 10 (khác MNG-2p cũ): nó không sập ở 17.6x (74.20) nhưng sập nặng ở lệch hình dạng IR>=10 (68.16 vs 75.45); s_coef=1 vẫn sập rõ ở IR>=10 (71.96, -3.49 pp); s_coef=2 là điểm gãy giữ ổn định cả hai. Offset 0/5/10 gần như trùng nhau trên IR và chênh rất nhẹ trên tỷ lệ nhãn (+0.08 pp cho 5).",
+            "\\caption{\\textbf{[TODO: Stress-test justification of the $s$ exponent ($e^{c s}$) and additive offset ($+b$) under shape-skew IR $1$--$200$ and split-ratio $0.33$--$17.6\\times$ (+ CUB low-label); $c{=}0$ is unclipped $1.5\\times$.]}}",
+            "\\label{tab:supp_stress_s_offset}",
+            "\\end{table*}",
+        ])
+        (OUT_TAB / "tabS14_stress_s_offset.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Table S18: Held-out host sensitivity (SimGCD & RLCD on IN100, C100, CUB, 3 seeds)
+    if "s12b" in dfs:
+        s12b = dfs["s12b"]
+        p_lbl = {
+            "MICRO": "Micro mult.", "k_factor": "$k$ factor", "m_div": "$m_{\\min}$ div.",
+            "floor": "Room floor", "s_coef": "$s$ exponent", "offset": "Room offset",
+        }
+        lines = [
+            "% Auto-generated from sensitivity_heldout.csv (SimGCD & RLCD, 100% held-out)",
+            "\\begin{table*}[!htbp]",
+            "\\centering",
+            "\\small",
+            "\\setlength{\\tabcolsep}{2.4pt}",
+            "\\begin{tabular}{llrrrrrrrrrrrr}",
+            "\\toprule",
+            " & & \\multicolumn{4}{c}{SimGCD $D_U$ (All \\%)} & \\multicolumn{2}{c}{SimGCD Test} & \\multicolumn{4}{c}{RLCD $D_U$ (All \\%)} & \\multicolumn{2}{c}{RLCD Test} \\\\",
+            "\\cmidrule(lr){3-6}\\cmidrule(lr){7-8}\\cmidrule(lr){9-12}\\cmidrule(lr){13-14}",
+            "Parameter & Value & IN100 & C100 & CUB & Mean & IN100 & Mean & IN100 & C100 & CUB & Mean & IN100 & Mean \\\\",
+            "\\midrule",
+        ]
+        for idx_p, pname in enumerate(("MICRO", "k_factor", "m_div", "floor", "s_coef", "offset")):
+            if idx_p > 0:
+                lines.append("\\midrule")
+            sub = s12b[s12b["param"] == pname]
+            defs = sub.groupby("value")["is_default"].first()
+            sg_du = sub[(sub["host"] == "SimGCD") & (sub["split"] == "D_U")].groupby(["value", "set"])["All"].mean().unstack("set")
+            sg_te = sub[(sub["host"] == "SimGCD") & (sub["split"] == "Test_ind")].groupby(["value", "set"])["All"].mean().unstack("set")
+            rl_du = sub[(sub["host"] == "RLCD") & (sub["split"] == "D_U")].groupby(["value", "set"])["All"].mean().unstack("set")
+            rl_te = sub[(sub["host"] == "RLCD") & (sub["split"] == "Test_ind")].groupby(["value", "set"])["All"].mean().unstack("set")
+
+            sg_dm = sg_du[["in100", "c100ir100", "cub"]].mean(axis=1)
+            sg_tm = sg_te[["in100", "c100ir100", "cub"]].mean(axis=1)
+            rl_dm = rl_du[["in100", "c100ir100", "cub"]].mean(axis=1)
+            rl_tm = rl_te[["in100", "c100ir100", "cub"]].mean(axis=1)
+
+            mx_sgd, mx_sgt = round(sg_dm.max(), 2), round(sg_tm.max(), 2)
+            mx_rld, mx_rlt = round(rl_dm.max(), 2), round(rl_tm.max(), 2)
+
+            for j, val in enumerate(sorted(sg_du.index)):
+                v_str = f"{val:g}" + ("*" if defs.loc[val] == 1 else "")
+                lbl = p_lbl[pname] if j == 0 else ""
+                f_b = lambda v, mx: f"\\textbf{{{v:.2f}}}" if abs(round(v, 2) - mx) < 1e-9 else f"{v:.2f}"
+                lines.append(
+                    f"{lbl} & {v_str} & {sg_du.loc[val,'in100']:.2f} & {sg_du.loc[val,'c100ir100']:.2f} & {sg_du.loc[val,'cub']:.2f} & "
+                    f"{f_b(sg_dm.loc[val], mx_sgd)} & {sg_te.loc[val,'in100']:.2f} & {f_b(sg_tm.loc[val], mx_sgt)} & "
+                    f"{rl_du.loc[val,'in100']:.2f} & {rl_du.loc[val,'c100ir100']:.2f} & {rl_du.loc[val,'cub']:.2f} & "
+                    f"{f_b(rl_dm.loc[val], mx_rld)} & {rl_te.loc[val,'in100']:.2f} & {f_b(rl_tm.loc[val], mx_rlt)} \\\\"
+                )
+        lines.extend([
+            "\\bottomrule",
+            "\\end{tabular}",
+            "% TODO (Chú thích Bảng S18): Độ nhạy một chiều trên 2 host hoàn toàn held-out (SimGCD và RLCD, không nằm trong tập phát triển) trên IN100, C100, CUB (3 seed). Ghi thẳng mọi giá trị khác mặc định cho điểm cao hơn trên tập thường.",
+            "\\caption{\\textbf{[TODO: Held-out host hyperparameter sensitivity of locked MNG-2p-s on SimGCD and RLCD (IN100, C100, CUB, 3 seeds; * locked default).]}}",
+            "\\label{tab:supp_sens_heldout}",
+            "\\end{table*}",
+        ])
+        (OUT_TAB / "tabS15_sens_heldout.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main(csv_dir: Path | None = None, out_dir: Path | None = None):
+    global P3, OUT_TAB
+    if csv_dir is not None:
+        P3 = Path(csv_dir).resolve()
+    if out_dir is not None:
+        OUT_TAB = Path(out_dir).resolve()
+    OUT_TAB.mkdir(parents=True, exist_ok=True)
+
+    dfs = load_csvs(P3)
     gen_tab1(dfs)
     gen_tab2(dfs)
     gen_tab3(dfs)
@@ -1084,11 +1221,17 @@ def main():
     gen_supp_frozen(dfs)
     gen_supp_overflow(dfs)
     gen_supp_runtime(dfs)
-    gen_supp_datasets_cfg()
+    gen_supp_datasets_cfg(dfs)
     gen_supp_seed_deltas(dfs)
     gen_supp_suite11(dfs)
-    print(f"Generated all Phase 5 main & supplementary tables in {OUT_TAB}")
+    gen_supp_suite12(dfs)
+    n_written = len(list(OUT_TAB.glob("tab*.tex")))
+    print(f"Generated {n_written} main & supplementary tables in {OUT_TAB}")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description="Regenerate all paper LaTeX tables from CSV results.")
+    ap.add_argument("--csv-dir", type=Path, default=None, help="Directory containing result CSV files.")
+    ap.add_argument("--out-dir", type=Path, default=None, help="Output directory for generated .tex tables.")
+    args = ap.parse_args()
+    main(csv_dir=args.csv_dir, out_dir=args.out_dir)

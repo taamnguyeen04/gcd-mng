@@ -1,0 +1,27 @@
+% Auto-generated from stress_s_offset.csv
+\begin{table*}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{6}{c}{Shape-Skew IR Sweep (4 pools, $D_U$ All \%)} & \multicolumn{6}{c}{Split-Ratio Stress (4 cfgs, true $r$)} & \multicolumn{2}{c}{CUB} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}\cmidrule(lr){14-15}
+Setting & 1 & 10 & 50 & 100 & 200 & $\ge$10 & 0.33 & 1.0 & 3.0 & 9.0 & 17.6 & Mean & 7.4 & 10.2 \\
+\midrule
+MNG$^-$ (no room) & 80.75 & 79.66 & 75.58 & 74.10 & 72.66 & 75.50 & 66.26 & 66.31 & 69.75 & 70.99 & 70.84 & 68.83 & 64.04 & 65.15 \\
+\midrule
+$s$ coef $= 0$ (1.5$\times$, unclipped) & 81.99 & 73.75 & 66.82 & 66.05 & 66.03 & 68.16 & 69.75 & 69.83 & 73.57 & 74.87 & 74.20 & 72.44 & 64.87 & 65.15 \\
+$s$ coef $= 1$ & 81.99 & 76.74 & 72.52 & 70.01 & 68.57 & 71.96 & 69.66 & 69.94 & 73.43 & 74.89 & 74.20 & 72.42 & 64.58 & 65.15 \\
+$s$ coef $= 2^*$ (default) & 81.99 & 79.57 & 75.70 & 74.07 & 72.45 & 75.45 & 68.84 & 69.00 & 73.23 & 74.76 & 74.31 & 72.03 & 64.68 & 65.15 \\
+$s$ coef $= 3$ & 81.90 & 79.59 & 75.58 & 74.10 & 72.66 & 75.48 & 68.51 & 68.73 & 72.51 & 74.65 & 74.02 & 71.68 & 64.18 & 65.15 \\
+\midrule
+offset $= 0$ & 82.02 & 79.58 & 75.70 & 74.07 & 72.45 & 75.45 & 68.77 & 68.78 & 73.39 & 74.60 & 74.18 & 71.95 & 64.65 & 65.15 \\
+offset $= 5^*$ (default) & 81.99 & 79.57 & 75.70 & 74.07 & 72.45 & 75.45 & 68.84 & 69.00 & 73.23 & 74.76 & 74.31 & 72.03 & 64.68 & 65.15 \\
+offset $= 10$ & 81.96 & 79.57 & 75.68 & 74.08 & 72.45 & 75.44 & 68.46 & 68.83 & 72.98 & 74.57 & 73.99 & 71.77 & 64.36 & 65.15 \\
+\bottomrule
+\end{tabular}
+% TODO (Chú thích Bảng S17): Đối chứng lý do chọn e^{2s} và +5 trên đúng nơi chúng được đặt ra (quét IR 1..200 và quét tỷ lệ nhãn). Lưu ý s_coef=0 là 1.5x KHÔNG kẹp trần 10 (khác MNG-2p cũ): nó không sập ở 17.6x (74.20) nhưng sập nặng ở lệch hình dạng IR>=10 (68.16 vs 75.45); s_coef=1 vẫn sập rõ ở IR>=10 (71.96, -3.49 pp); s_coef=2 là điểm gãy giữ ổn định cả hai. Offset 0/5/10 gần như trùng nhau trên IR và chênh rất nhẹ trên tỷ lệ nhãn (+0.08 pp cho 5).
+\caption{\textbf{[TODO: Stress-test justification of the $s$ exponent ($e^{c s}$) and additive offset ($+b$) under shape-skew IR $1$--$200$ and split-ratio $0.33$--$17.6\times$ (+ CUB low-label); $c{=}0$ is unclipped $1.5\times$.]}}
+\label{tab:supp_stress_s_offset}
+\end{table*}
