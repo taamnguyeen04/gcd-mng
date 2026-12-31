@@ -1,0 +1,92 @@
+\section{Method: Mutual-Neighbour Grouping}
+\label{sec:method}
+
+\paragraph{Problem Setup.}
+Let $D_L = \{(x_i, y_i)\}_{i=1}^{N_L}$ denote $\ell_2$-normalized embeddings and labels from $K$ known classes ($y_i \in \{0,\dots,K{-}1\}$), and let $X_U = \{x_j\}_{j=1}^{N}$ denote $\ell_2$-normalized embeddings of an unlabelled split ($D_U$ or Test) spanning $C$ total classes. MNG never accesses any label of $X_U$. Figure~\ref{fig:arch} illustrates the pipeline and Algorithm~\ref{alg:mng} lists the exact procedure.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/fig0_mng_architecture.pdf}
+    \caption{Two-Pass Volume-Normalized Mutual-Neighbour Grouping (MNG). From frozen host embeddings, MNG (1) over-clusters $X_U$ into $5C$ micro-prototypes alongside $K$ labelled known anchors, (2) constructs a mutual $k$-NN Jaccard graph whose node volume $\mathrm{vol}(a)=\sum_b W_{ab}$ retains internal links $W_{aa}$, (3) runs a room-free Pass~1 ($\text{MNG}^-$) to estimate the unlabelled-to-labelled known ratio $\hat{r}_{\mathrm{2p}}$ and re-runs only the heap merge in Pass~2 with room $R_a = 1.5\,\hat{r}_{\mathrm{2p}}\,n_{L,a} + 5$, and (4) cuts the tree at $C{-}K$ free novel groups for inductive or transductive cosine assignment.}
+    \label{fig:arch}
+\end{figure*}
+
+\subsection{Stage 1: Multi-Prototype Initialization (\texorpdfstring{$M$}{M})}
+Because $C$-way $k$-means suffers from the uniform effect~\cite{xiong2009kmeans}, MNG first over-clusters $X_U$ via greedy cosine $k$-means into $M_U = \min(N, 5C)$ micro-prototypes. Simultaneously, the labelled embeddings of each known class $a \in \{0,\dots,K{-}1\}$ form a known \emph{anchor}, giving $M = K + M_U$ initial nodes on $X_A = [X_L; X_U]$.
+
+\subsection{Stage 2: Mutual \texorpdfstring{$k$}{k}-NN Graph and Internal Volume}
+On $X_A$, we compute the $k$ nearest cosine neighbours of each sample (excluding self), with density-adaptive neighbourhood size and minimum novel group size:
+\begin{align}
+    k &= \max\big(4,\; \mathrm{round}(2.5\sqrt{N/C})\big), \\
+    m_{\min} &= \max\big(3,\; \mathrm{round}(k/4)\big).
+\end{align}
+Let $A \in \{0,1\}^{(N_L+N)\times(N_L+N)}$ be the directed $k$-NN adjacency matrix and $B = A + I$. Retaining only \emph{mutual} edges $M_{\mathrm{mut}} = A \odot A^\top$ suppresses hub-to-tail noise bridges; each mutual edge is weighted by neighbourhood Jaccard overlap:
+\begin{equation}
+    w_{ij} = \frac{(B B^\top)_{ij}}{2(k+1) - (B B^\top)_{ij}} \quad \text{if } (M_{\mathrm{mut}})_{ij} = 1, \text{ else } 0.
+\end{equation}
+With node indicator matrix $Q \in \{0,1\}^{(N_L+N)\times M}$, the sparse prototype affinity matrix is $W = Q^\top w Q \in \mathbb{R}^{M\times M}$. Crucially, each node's initial volume sums \emph{all} incident weights \textbf{including internal links $W_{aa}$}:
+\begin{equation}
+    \mathrm{vol}(a) = \sum_{b=0}^{M-1} W_{ab} = W_{aa} + \sum_{b \neq a} W_{ab},
+    \label{eq:vol}
+\end{equation}
+and whenever nodes $a$ and $b$ are merged into $a$, their volumes accumulate additively: $\mathrm{vol}(a) \leftarrow \mathrm{vol}(a) + \mathrm{vol}(b)$. Keeping internal links $W_{aa}$ in Eq.~\eqref{eq:vol} is the load-bearing engine: if $W_{aa}$ were omitted, a tight rare tail cluster with only a single weak outgoing edge would yield $s(a,b) = 1.0$ and be merged first (performing worse than unnormalized raw links); retaining $W_{aa}$ elevates median same-class tail edge scores from $0.56\times$ to $3.25\times$ head-same (Table~\ref{tab:ablation_main}; Suppl.~Section~G). By contrast, Jaccard edge weighting itself is a minor detail ($+0.22$ pp vs.\ unit mutual edges).
+
+\subsection{Stage 3: Volume-Normalized Merging (\texorpdfstring{$T$}{T}) and Two-Pass K/N Gate (\texorpdfstring{$K$}{K})}
+MNG ranks every linked pair $(a,b)$ ($a \neq b$) in a max-heap by the volume-normalized affinity (closely related to conductance~\cite{shi2000ncut}):
+\begin{equation}
+    s(a, b) = \frac{W_{ab}}{\max\big(\min(\mathrm{vol}(a), \mathrm{vol}(b)),\; \epsilon\big)}, \quad \epsilon = 10^{-9}.
+    \label{eq:ratio}
+\end{equation}
+Two known/novel gates constrain merges:
+\begin{itemize}
+    \item \textbf{Anchor Lock:} Two known anchors ($a < K, b < K$) never merge. (Our Cap-Ward baseline shares this exact rule.)
+    \item \textbf{Anchor Room:} An anchor $a < K$ may absorb free node $b \ge K$ only if its unlabelled count stays within:
+    \begin{equation}
+        \mathrm{size}(a) + \mathrm{size}(b) - n_{L,a} \;\le\; R_a = 1.5\,e_a + 5.
+        \label{eq:room}
+    \end{equation}
+\end{itemize}
+
+\paragraph{Two-Pass Ratio Estimation ($\hat{r}_{\mathrm{2p}}$).}
+Standard GCD benchmarks label 50\% of known images ($e_a = n_{L,a}$), which fails when the deployment split ratio differs. To remove any split-ratio assumption while remaining robust to host-specific $D_L$ tightening, MNG executes two lightweight heap passes reusing the \emph{exact same} $5C$ micro-prototypes and graph $W$:
+\begin{enumerate}
+    \item \textbf{Pass 1 ($\text{MNG}^-$, room off):} Run greedy merging with $R_a = +\infty$ to obtain preliminary assignments $\hat{y}^{(1)} \in \{0,\dots,C{-}1\}^N$ without any size prior.
+    \item \textbf{Ratio Estimate \& Pass 2:} Count the unlabelled images assigned to each known anchor $a$ with $n_{L,a} \ge 3$ and take the median ratio:
+    \begin{equation}
+        \hat{r}_{\mathrm{2p}} = \mathrm{clip}\!\left(\mathrm{med}_{a:\, n_{L,a}\ge 3}\!\left(\frac{|\{j:\hat{y}^{(1)}_j{=}a\}|}{n_{L,a}}\right), 0.1, 10\right).
+        \label{eq:r2p}
+    \end{equation}
+    Pass 2 re-runs \emph{only} the heap merge on the cached graph $W$ with $e_a = \hat{r}_{\mathrm{2p}}\,n_{L,a}$ ($<0.1\text{s}$ overhead; never accesses any label of $X_U$).
+\end{enumerate}
+In Table~\ref{tab:ablation_main}, we ablate $\hat{r}_{\mathrm{2p}}$ against both the fixed 50/50 prior ($e_a{=}n_{L,a}$) and a single-pass mutual-link estimator:
+\begin{equation}
+    \hat{r}_{\mathrm{link}} = \mathrm{clip}\!\left(\mathrm{med}_{a:\, n_{L,a}\ge 3}\!\left(\frac{n_{L,a}{-}1}{n_{L,a}}\frac{L_{LU}(a)}{L_{LL}(a)}\right), 0.1, 10\right),
+    \label{eq:rlink}
+\end{equation}
+where $L_{LL}(a)$ and $L_{LU}(a)$ count mutual links from $D_L$ class $a$ to itself and to $X_U$. Because supervised training often tightens $D_L$ relative to $D_U$, $L_{LL}(a)$ inflates and $\hat{r}_{\mathrm{link}}$ under-estimates; counting Pass-1 cluster assignments in Eq.~\eqref{eq:r2p} avoids this density bias completely.
+
+\subsection{Stage 4: Tree Cut, Inductive Mode, and Author-Built Baselines}
+After the heap empties, if $> C{-}K$ free novel groups of size $\ge m_{\min}$ remain, closest active cosine centres merge (excluding anchor--anchor pairs). The merge history is cut at the last step retaining $\ge C{-}K$ free groups ($\mathrm{size} \ge m_{\min}$), yielding $\ell_2$-normalized centres $P$ and predictions $\hat{y}_i = \arg\max_g \langle x_i, P_g \rangle$. Under our primary \textbf{inductive} Test protocol (\textbf{MNG-ind}), $P$ is computed once on $D_U$ via two-pass MNG and frozen to classify Test without ever clustering Test.
+
+\paragraph{Definition of Author-Built Baselines.}
+To isolate MNG's contributions fairly, we define two strong anchored baselines alongside standard $k$-means, SSKM, and FINCH~\cite{sarfraz2019finch}:
+(i) \textbf{Cap-Ward} (evaluated at both $2C$ and $5C$ micro-prototypes) uses the same $K$ locked anchors and merges pairs minimizing $w(a,b)\|\mu_a - \mu_b\|_2^2$ with capped effective counts $n_{\mathrm{eff}}(a) = \min(n_a, N/C)$ and $w(a,b) = \frac{n_{\mathrm{eff}}(a)n_{\mathrm{eff}}(b)}{n_{\mathrm{eff}}(a)+n_{\mathrm{eff}}(b)}$ (it dampens Ward's size penalty rather than imposing a hard cluster-size ceiling).
+(ii) \textbf{AvgLink-5C} uses identical $5C$ micro-prototypes, locked anchors, and room $R_a$, but merges by mean cosine similarity $\langle \mu_a, \mu_b \rangle$ without a mutual-$k$-NN graph.
+
+\begin{algorithm}[tb]
+    \caption{Two-Pass Mutual-Neighbour Grouping (MNG)}
+    \label{alg:mng}
+    \textbf{Input}: $\ell_2$-normed $(X_L, Y_L)$ ($K$ known), $X_U$ ($N$ images), total $C$\\
+    \textbf{Output}: Predictions $\hat{y} \in \{0,\dots,C{-}1\}^N$ and unit centres $P$
+    \begin{algorithmic}[1]
+        \STATE $k \leftarrow \max(4, \mathrm{round}(2.5\sqrt{N/C}))$; $m_{\min} \leftarrow \max(3, \mathrm{round}(k/4))$
+        \STATE Over-cluster $X_U$ into $\min(N, 5C)$ micros; add $K$ anchors from $D_L$
+        \STATE Build mutual $k$-NN Jaccard graph $W$ on $[X_L; X_U]$; $\mathrm{vol}(a) \leftarrow \sum_b W_{ab}$ (incl.\ $W_{aa}$)
+        \STATE \textbf{Pass 1 ($\text{MNG}^-$):} Greedy-merge on $W$ by $s(a,b)$ (Eq.~\eqref{eq:ratio}) with $R_a{=}+\infty$ (lock anchors); cut at $C{-}K$ free groups ($\ge m_{\min}$) $\to \hat{y}^{(1)}$
+        \STATE Estimate $\hat{r}_{\mathrm{2p}}$ from $\hat{y}^{(1)}$ via Eq.~\eqref{eq:r2p}; set $R_a \leftarrow 1.5\,\hat{r}_{\mathrm{2p}}\,n_{L,a} + 5$
+        \STATE \textbf{Pass 2:} Re-run greedy merge on cached $W$ with room check $\mathrm{size}(a)+\mathrm{size}(b)-n_{L,a} \le R_a$ for anchors $a < K$
+        \STATE If free groups ($\ge m_{\min}$) $> C{-}K$, merge closest cosine centres
+        \STATE Cut at last step with $\ge C{-}K$ free groups ($\ge m_{\min}$); compute $P$
+        \STATE \textbf{return} $\hat{y}_i = \arg\max_g \langle x_i, P_g \rangle$ and $P$
+    \end{algorithmic}
+\end{algorithm}

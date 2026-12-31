@@ -1,0 +1,49 @@
+\begin{table*}[t]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{0.88}
+    \setlength{\tabcolsep}{2.8pt}
+    \begin{tabular}{llrrrrrrrr}
+        \toprule
+        Dataset (IR) & Host & $k$-means & SSKM & CW-2C & CW-5C & Avg-5C & MNG$^-$ & MNG (50/50) & MNG (Two-Pass, Old/New) \\
+        \midrule
+        \multirow{5}{*}{IN100-LT (213)} & BaCon & 65.3$\pm$0.2 & 67.4$\pm$1.6 & 71.3$\pm$0.6 & 71.5$\pm$1.2 & 70.0$\pm$2.1 & \underline{74.4$\pm$0.2} & \textbf{76.8$\pm$0.2} & \textbf{76.8$\pm$0.2} (87.3/66.3) \\
+         & SimGCD & 54.3$\pm$1.4 & 56.1$\pm$1.2 & 54.2$\pm$1.7 & 54.2$\pm$1.6 & 61.9$\pm$0.5 & 60.7$\pm$0.7 & \underline{64.1$\pm$0.5} & \textbf{64.3$\pm$0.7} (76.7/51.9) \\
+         & SelEx & 58.4$\pm$3.2 & 61.5$\pm$2.3 & 65.3$\pm$3.6 & 66.5$\pm$3.4 & 69.5$\pm$4.6 & 69.3$\pm$4.1 & \underline{72.8$\pm$3.7} & \textbf{72.9$\pm$3.8} (84.4/61.4) \\
+         & RLCD & 59.4$\pm$1.3 & 60.8$\pm$1.1 & 60.4$\pm$1.4 & 60.4$\pm$1.8 & 69.1$\pm$0.3 & 69.4$\pm$2.0 & \textbf{74.0$\pm$0.8} & \underline{73.9$\pm$1.0} (87.1/60.7) \\
+         & DINOv2 (0ep) & 65.9 & 72.9 & 74.0 & 73.0 & \textbf{84.9} & 79.5 & \underline{82.7} & \underline{82.7} (92.0/73.3) \\
+        \midrule
+        \multirow{5}{*}{C100-LT (100)} & BaCon & 54.7$\pm$0.1 & 62.6$\pm$0.8 & 61.8$\pm$1.1 & 63.1$\pm$0.9 & 68.7$\pm$2.1 & 64.3$\pm$0.3 & \underline{69.5$\pm$1.1} & \textbf{69.7$\pm$1.4} (71.7/61.7) \\
+         & SimGCD & 50.2$\pm$0.7 & 54.1$\pm$1.4 & 53.1$\pm$1.1 & 53.9$\pm$1.0 & 59.4$\pm$1.5 & 56.9$\pm$0.3 & \textbf{60.1$\pm$1.6} & \underline{60.0$\pm$1.4} (60.9/56.6) \\
+         & SelEx & 49.1$\pm$2.3 & 61.3$\pm$2.0 & 60.4$\pm$1.8 & 61.9$\pm$2.4 & \underline{68.0$\pm$2.3} & 64.0$\pm$1.9 & \textbf{68.6$\pm$1.4} & \textbf{68.6$\pm$1.2} (69.8/63.7) \\
+         & RLCD & 54.9$\pm$1.6 & 59.7$\pm$1.3 & 57.3$\pm$1.2 & 58.5$\pm$1.5 & \underline{65.8$\pm$0.6} & 63.3$\pm$1.9 & \textbf{66.7$\pm$2.3} & \textbf{66.7$\pm$2.4} (70.1/52.7) \\
+         & DINOv2 (0ep) & 46.5 & 65.3 & 55.4 & 60.0 & \underline{70.7} & 69.4 & \textbf{73.3} & \textbf{73.3} (76.8/59.2) \\
+        \midrule
+        \multirow{5}{*}{Herbarium (46)} & BaCon & 37.8$\pm$0.5 & 45.7$\pm$0.2 & 42.6$\pm$0.6 & 44.1$\pm$0.7 & 45.5$\pm$0.7 & 48.9$\pm$0.6 & \textbf{51.2$\pm$0.7} & \underline{50.6$\pm$0.9} (58.6/42.5) \\
+         & SimGCD & 43.9$\pm$0.3 & 45.3$\pm$0.4 & 47.0$\pm$0.4 & 48.0$\pm$0.4 & 49.1$\pm$0.2 & 48.6$\pm$0.3 & \textbf{51.7$\pm$0.6} & \underline{50.7$\pm$0.3} (64.5/37.0) \\
+         & SelEx & 37.1$\pm$0.5 & 43.7$\pm$0.0 & 40.9$\pm$0.5 & 42.4$\pm$1.0 & 43.4$\pm$0.8 & 46.4$\pm$0.5 & \textbf{48.5$\pm$0.7} & \underline{48.0$\pm$0.5} (56.4/39.5) \\
+         & RLCD (200ep) & 46.1$\pm$1.0 & 45.2$\pm$0.8 & 45.3$\pm$0.6 & 45.7$\pm$0.7 & 48.8$\pm$0.6 & 47.3$\pm$1.1 & \textbf{49.9$\pm$1.0} & \underline{49.1$\pm$0.9} (62.1/36.2) \\
+         & DINOv2 (0ep) & 19.9 & 24.9 & 21.0 & 21.9 & 24.4 & 26.9 & \textbf{27.6} & \underline{27.4} (33.7/21.2) \\
+        \midrule
+        \multirow{5}{*}{Cars (10)} & BaCon & 48.2$\pm$1.0 & 53.0$\pm$0.5 & 51.8$\pm$1.0 & 54.1$\pm$0.8 & 55.3$\pm$1.3 & \underline{59.4$\pm$0.8} & \textbf{60.4$\pm$0.9} & \textbf{60.4$\pm$0.9} (71.9/48.9) \\
+         & SimGCD & 54.1$\pm$2.8 & 53.1$\pm$2.8 & 56.2$\pm$2.0 & 56.8$\pm$1.3 & 57.3$\pm$1.7 & 58.8$\pm$2.7 & \underline{59.8$\pm$2.2} & \textbf{59.9$\pm$2.1} (71.5/48.2) \\
+         & SelEx & 44.0$\pm$5.6 & 46.1$\pm$4.7 & 46.4$\pm$6.9 & 46.8$\pm$6.9 & 48.5$\pm$6.6 & 47.9$\pm$5.7 & \textbf{49.1$\pm$5.4} & \underline{48.8$\pm$5.6} (58.4/39.3) \\
+         & RLCD & 51.0$\pm$10.5 & 52.1$\pm$10.1 & 52.6$\pm$11.3 & 53.1$\pm$10.6 & 52.7$\pm$9.5 & 54.4$\pm$8.9 & \textbf{54.8$\pm$9.7} & \underline{54.6$\pm$10.1} (63.8/45.4) \\
+         & DINOv2 (0ep) & 29.3 & 31.7 & 28.9 & 31.0 & 29.7 & \underline{35.3} & \textbf{35.7} & \textbf{35.7} (39.6/31.9) \\
+        \midrule
+        \multirow{5}{*}{Aircraft (10)} & BaCon & 44.4$\pm$0.6 & 46.1$\pm$0.6 & 44.2$\pm$1.7 & 44.7$\pm$1.3 & 46.2$\pm$1.1 & 48.6$\pm$1.5 & \underline{49.5$\pm$1.3} & \textbf{49.6$\pm$1.3} (55.4/43.8) \\
+         & SimGCD & 47.1$\pm$1.5 & 48.4$\pm$1.0 & 47.5$\pm$1.2 & 47.9$\pm$1.9 & 50.6$\pm$1.5 & 48.3$\pm$2.0 & \underline{51.5$\pm$1.9} & \textbf{51.7$\pm$2.1} (57.9/45.6) \\
+         & SelEx & 46.2$\pm$0.6 & 44.8$\pm$0.9 & 46.3$\pm$2.2 & 46.4$\pm$1.6 & \textbf{48.9$\pm$1.7} & 47.6$\pm$2.6 & \underline{48.7$\pm$1.7} & 48.3$\pm$1.9 (53.2/43.4) \\
+         & RLCD & 50.2$\pm$1.3 & 50.1$\pm$1.4 & 51.8$\pm$2.0 & 51.7$\pm$1.7 & \textbf{53.7$\pm$1.7} & 51.6$\pm$2.9 & \underline{53.4$\pm$1.9} & \underline{53.4$\pm$2.1} (56.6/50.1) \\
+         & DINOv2 (0ep) & 22.5 & 22.0 & 20.6 & 20.7 & 21.0 & \underline{23.7} & 23.4 & \textbf{23.8} (24.2/23.4) \\
+        \midrule
+        \multirow{5}{*}{CUB-200 (10)} & BaCon & 57.9$\pm$0.7 & 55.6$\pm$1.4 & 60.4$\pm$1.7 & 61.2$\pm$1.2 & 56.1$\pm$1.3 & \underline{65.0$\pm$0.4} & \textbf{65.5$\pm$0.6} & \textbf{65.5$\pm$0.4} (73.9/57.1) \\
+         & SimGCD & 59.2$\pm$0.4 & 58.3$\pm$1.0 & 62.1$\pm$0.7 & \textbf{63.6$\pm$0.2} & 57.2$\pm$0.9 & 61.6$\pm$0.4 & \underline{62.9$\pm$0.4} & \underline{62.9$\pm$0.3} (68.6/57.1) \\
+         & SelEx & 59.7$\pm$1.2 & 59.8$\pm$1.3 & 65.5$\pm$2.0 & \textbf{66.4$\pm$0.9} & 60.2$\pm$0.3 & 63.2$\pm$1.4 & \underline{65.8$\pm$1.8} & \underline{65.8$\pm$1.8} (70.0/61.6) \\
+         & RLCD & 61.4$\pm$1.8 & 60.8$\pm$2.7 & 65.1$\pm$3.9 & \textbf{66.3$\pm$3.7} & 57.8$\pm$3.4 & 64.4$\pm$2.6 & 66.0$\pm$4.4 & \underline{66.1$\pm$4.2} (66.5/65.6) \\
+         & DINOv2 (0ep) & 58.4 & 63.2 & 65.9 & 68.3 & 62.9 & \underline{69.6} & \textbf{71.3} & \textbf{71.3} (75.0/67.6) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Full $D_U$ class-average All mean$\pm$std ($\mathrm{ddof}{=}1$, omitted on 1-seed Frozen DINOv2) across all main-table baselines, fixed 50/50 MNG, and unified Two-Pass MNG, complementing Table~1 of the main paper.}
+    \label{tab:supp_main_full_stats}
+\end{table*}

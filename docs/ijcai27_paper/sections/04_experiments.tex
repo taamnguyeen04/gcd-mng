@@ -1,0 +1,62 @@
+\section{Experiments}
+\label{sec:exp}
+
+\input{tables/main_du}
+\input{tables/main_test}
+
+\subsection{Experimental Setup and Disclosure}
+\paragraph{Benchmarks, Hosts, and Training Budgets.}
+We evaluate on six benchmarks: \textbf{ImageNet-100-LT} (IR 213, $C{=}100$), \textbf{CIFAR-100-LT} (IR 100, $C{=}100$), \textbf{Herbarium 19} (natural IR 46, $C{=}683$), \textbf{Stanford Cars} (IR 10, $C{=}196$), \textbf{FGVC-Aircraft} (IR 10, $C{=}100$), and \textbf{CUB-200} (IR 10, $C{=}200$); Supplementary Section~A adds CIFAR-100-LT (IR 50) and slow-backbone runs. Features use DINOv2 ViT-B/14~\cite{oquab2024dinov2} from four trained hosts plus \textbf{Frozen DINOv2 (0 epochs, 1 run)} as a reference host: BaCon~\cite{bacon2023dagcd}, SimGCD~\cite{wen2023simgcd}, and RLCD~\cite{liu2025rlcd} (reimplemented following the official ICML 2025 codebase on our shared long-tailed splits) train for 100 epochs (50 on Herbarium for BaCon/SimGCD in Table~\ref{tab:main_du}; 200 for RLCD and Table~\ref{tab:herb200}); SelEx~\cite{rastegar2024selex} trains for 20 epochs on IN100/C100 and 50 epochs on Cars/Aircraft/CUB/Herbarium. Trained hosts use 3 random seeds (5 seeds for BaCon on Cars/Aircraft/CUB); all multi-seed results report mean and sample standard deviation ($\mathrm{ddof}{=}1$).
+
+\paragraph{Hyperparameter Provenance and Evaluation.}
+MNG's four constants ($5C$, $\alpha{=}2.5$, $\beta{=}1.5$, $d{=}4$) were chosen on 7 early development runs (4 main-table rows---BaCon seed 0 on Aircraft, Cars, CUB, and CIFAR-100-LT---plus 3 exploratory runs) using $D_U$/Test class-average accuracy, checked on 13 additional runs, and held strictly fixed thereafter across all benchmarks and hosts. Because those 4 rows involved Novel accuracy during selection, we also report held-out gains excluding them. We report Hungarian-matched~\cite{kuhn1955hungarian} class-average All, Old, and New accuracy (\%) on $D_U$ and \textbf{strictly inductive Test} (primary Test metric, prototypes frozen from two-pass MNG on $D_U$; transductive Test is in Supplementary Table~4). On 200-epoch Herbarium 19 we report image-average All to match~\cite{liu2025rlcd}.
+
+\subsection{Main Results, New Baselines, and Frozen DINOv2}
+\paragraph{Unlabelled $D_U$ and Inductive Test.}
+Across all 24 trained rows of Table~\ref{tab:main_du}, unified two-pass MNG (zero 50/50 prior) outperforms all four classic baselines (HEAD, $k$-m, SSKM, CW-2C) on \textbf{24/24 rows}, CW-5C on \textbf{21/24} ($+4.6$ pp mean), AvgLink-5C on \textbf{22/24} ($+3.1$ pp mean), and the \textbf{strongest of all seven post-hoc baselines per row on 19/24 rows} ($+1.9$ pp mean, $+1.3$ pp median; \textbf{15/20 held-out rows}, $+1.6$ pp mean). On RLCD features specifically, MNG leads the strongest non-MNG baseline on IN100-LT ($+4.8$ pp: $73.9$ vs.\ $69.1$), C100-LT ($+0.9$ pp), Herbarium 200ep ($+0.3$ pp macro: $49.1$ vs.\ AvgLink-5C $48.8$ and HEAD $44.8$), and Cars ($+1.5$ pp), while trailing narrowly on Aircraft ($53.4$ vs.\ $53.7$) and CUB ($66.1$ vs.\ $66.3$). The five $D_U$ losses are $-0.2$ to $-0.7$ pp (AvgLink-5C on Aircraft SelEx/RLCD; CW-5C on CUB SimGCD/SelEx/RLCD); FINCH lags across all hosts. Under strictly inductive Test evaluation (Table~\ref{tab:main_test}), \textbf{MNG-ind} beats all four classic baselines and CW-5C on \textbf{20/20 trained rows}, AvgLink-5C on \textbf{17/20}, and the \textbf{strongest of seven baselines on 17/20 rows} ($+1.8$ pp mean; \textbf{13/16 held-out}, $+1.5$ pp), trailing AvgLink-5C by $0.1$--$0.5$ pp only on Cars SelEx and Aircraft SelEx/RLCD.
+
+\paragraph{Old vs.\ New Balance, Micro-All, and Frozen DINOv2.}
+Head-to-head Old/New decomposition across Table~\ref{tab:main_du} shows each 5C competitor excels on only one half, whereas MNG balances both: MNG beats \textbf{CW-5C by $+7.6$ pp Old and $+1.1$ pp New} ($+5.0$ / $+4.9$ on inductive Test) and \textbf{AvgLink-5C by $+1.1$ pp Old and $+5.5$ pp New} ($+0.3$ / $+5.8$ on inductive Test). Under known-identity-preserving evaluation, MNG retains strong New accuracy on CUB BaCon $D_U$ ($51.9\%$ vs.\ AvgLink-5C $37.4\%$). On \textbf{image-average (micro) $D_U$ All} (Suppl.~Table~2), MNG beats CW-5C on \textbf{20/24 rows} ($+3.8$ pp) and AvgLink-5C on \textbf{16/24} ($+2.5$ pp). Table~\ref{tab:main_du} also discloses \textbf{Frozen DINOv2 (0ep)}, showing a sharp 3-vs.-3 split: frozen DINOv2 + MNG outperforms all trained hosts on pretraining-aligned IN100-LT ($82.7\%$, trailed by Frozen AvgLink-5C $84.9\%$), C100-LT ($73.3\%$), and CUB-200 ($71.3\%$), whereas host fine-tuning adds $+23$--$30$ pp on domain-shifted Herbarium, Cars, and Aircraft.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.60\textwidth]{figures/fig5_error_mechanism.pdf}
+    \caption{Diagnostic breakdown across 3 plain hosts (BaCon, SimGCD, SelEx): All-Class Tail (\texttt{Few}$\uparrow$), Rare Novel (\texttt{uFew}$\uparrow$), Novel$\to$Known ($N\to K$$\downarrow$), and Starved Classes ($\downarrow$).}
+    \label{fig:errors}
+\end{figure*}
+
+\subsection{Comparison with Published SOTA}
+\input{tables/herb200}
+\input{tables/sota_ltgcd}
+On 200-epoch Herbarium 19 (DINOv2 ViT-B/14, Table~\ref{tab:herb200}), assumption-free Two-Pass MNG on BaCon reaches \textbf{$60.2\pm0.5\%$} image-average All, matching published RLCD ($60.2\%$) and exceeding SimGCD ($58.7\%$) and CiPR ($59.2\%$)~\cite{liu2025rlcd} without a 50/50 prior (adding the 50/50 prior reaches $61.3\pm0.3\%$). On our 200-epoch RLCD reproduction, MNG-2p lifts class-average macro All ($44.8\to 49.1\%$, Table~\ref{tab:main_du}) and \texttt{uFew} ($16.6\to 26.3\%$), whereas HEAD leads image-average micro All ($57.2\%$ vs.\ MNG-2p $52.2\%$, MNG-50/50 $55.1\%$) because RLCD's classifier optimizes image-level loss on frequent classes and $\hat{r}_{\mathrm{2p}}{=}1.74$ slightly over-estimates room on 683 classes. Table~\ref{tab:sota_ltgcd} compares controlled DINO ViT-B/16~\cite{caron2021dino} runs against published BaCon-S~\cite{bacon2023dagcd} and LTL~\cite{hoang2025ltl}. LTL remains highest overall ($88.4\%$ / $74.4\%$; no public code). Plugging MNG onto reproduced BaCon adds $+4.1$--$6.7$ pp (100ep) and $+5.4$--$6.3$ pp (200ep, lifting C100-LT to $70.3\%$ above BaCon-S $67.2\%$). On 200-epoch RLCD (DINO ViT-B/16, differential LR, 3 seeds), MNG lifts IN100-LT over HEAD on transductive Test ($59.2\to 68.9\%$; AvgLink-5C $66.2\%$), inductive Test ($65.9\%$ vs.\ $64.3\%$), and $D_U$ ($65.0\%$ vs.\ $57.7\%$, AvgLink-5C $63.3\%$); on C100-LT, MNG leads transductive Test ($56.6\%$ vs.\ $55.4\%$) while AvgLink-5C leads $D_U$ ($53.2$ vs.\ $49.8\%$) and inductive Test ($56.1$ vs.\ $52.4\%$).
+
+\subsection{Ablation, Mechanism Validation, Diagnostics, and Runtime}
+\input{tables/ablation_main}
+\input{tables/runtime}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/fig6_qualitative_tsne.pdf}
+    \caption{Qualitative t-SNE on IN100-LT $D_U$ (BaCon, 2 head + 6 rare tail classes selected via ground-truth labels). $k$-means and Cap-Ward fracture Head-N (1,280 images), while MNG preserves head and tail clusters.}
+    \label{fig:qual_tsne}
+\end{figure*}
+\paragraph{Leave-One-Out and Controlled Mechanism Validation (E1--E6B).}
+Table~\ref{tab:ablation_main} shows every core block is load-bearing across 3 plain hosts (Shapley in Suppl.~C): removing Multi-Prototype drops $-2.3$--$2.9$ pp, Volume Ratio $-4.1$--$8.7$ pp, and Internal Volume $W_{aa}$ $-4.3$ pp ($D_U$) / $-7.1$ pp (Test). Controlled validation (E1--E6B; full tables/plots in Suppl.~G) isolates five causal facts:
+(i) \textbf{Graph/volume synergy (E2, 34 exact cells):} On identical $5C$ micros, anchors, and room, mutuality adds $+0.25$ pp under raw scores (17/34) vs.\ $+3.44$ pp under Vol-Norm (28/34, $2.3\times$ fewer edges); Vol-Norm on mutual $k$-NN wins \textbf{34/34} ($+4.56$ pp), whereas Jaccard weighting is minor ($+0.22$ pp, 19/34). MNG beats AvgLink-5C by $+4.10$ pp (31/34) at $12\times$ faster graph merge.
+(ii) \textbf{Internal volume $W_{aa}$ (E4, 18 cells):} Omitting $W_{aa}$ (\emph{external-only}) trails raw links ($54.4\%$ vs.\ $59.8\%$ Room Off); keeping $W_{aa}$ adds $+9.4$ pp All ($+8.6$ Tail, $+6.9$ \texttt{uFew}, $-8.0$ Tail$\to$Head) Room Off and $+4.7$ pp Room On.
+(iii) \textbf{Anchor isolation (E5A--E5B, 21 cells):} Enabling Two-Pass Room raises Old ($69.8{\to}75.3\%$) while preserving New ($58.8{\to}59.3\%$), cutting $N{\to}K$ ($23.9{\to}14.4\%$), and halving Known contamination ($24.0{\to}13.3\%$); held-out $(\beta,\delta)$ is flat ($65.5$--$67.1\%$ vs.\ $\beta{=}\infty$ $63.6\%$).
+(iv) \textbf{Controlled IR sweep (E3, $\text{IR}{=}1{\to}240$, fixed $N_{D_U}$, balanced $D_L$):} $\text{MNG}^-$ leads 19/20 cells (10/10 BaCon; $+17.8$ / $+23.1$ pp over $k$-means at IR 200/240), while exposing that a single global $\hat{r}_{\mathrm{2p}}$ trails $\text{MNG}^-$ when $D_L$ is balanced and $D_U$ heavily skewed ($65.4\%$ vs.\ $74.3\%$ on IN100 IR 200).
+(v) \textbf{Epoch-1 shock \& $D_L/D_U$ compactness (E6B--E6C, 26 runs):} On all 3 pretraining-aligned sets (IN100/C100/CUB, 3s), 1 epoch of default-LR SGD shocks the manifold ($\Delta\text{kNN}_{\text{new}}{=}-9.1$ to $-29.1$ pp, never recovering to ep~0), while Cars/Herbarium gain $+21$--$25$ pp. Meanwhile, $D_L/D_U$ compactness rises monotonically ($0.98{\to}1.13$), causing $\hat{r}_{\mathrm{link}}$ (Eq.~\eqref{eq:rlink}) to collapse on SimGCD/SelEx while $\hat{r}_{\mathrm{2p}}$ tracks Oracle within $0.6$ pp to $9\times$ (Fig.~\ref{fig:room_stress}; Suppl.~G).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.86\columnwidth]{figures/fig4_room_stress_test.pdf}
+    \caption{Split-ratio stress-test on $D_U$ (BaCon, 3 seeds, $0.33\times$--$9\times$). Fixed MNG (50/50) crashes past $1.5\times$, whereas Two-Pass MNG ranks \#1 on 11/16 settings (6/6 at $\ge 2\times$) and within $0.8$ pp of fixed 50/50 otherwise.}
+    \label{fig:room_stress}
+\end{figure}
+
+\paragraph{Diagnostics, \texttt{uFew} Caveat, Robustness, and Runtime.}
+Fig.~\ref{fig:errors} shows MNG lifts \texttt{Few} across all regimes and cuts $N{\to}K$ vs.\ Cap-Ward ($27.7{\to}18.0\%$). On rare novel (\texttt{uFew}, 18 plain $D_U$ cells), MNG beats HEAD (18/18), AvgLink-5C (16/18, $+5.1$ pp), SSKM (15/18, $+4.4$ pp), and FINCH (12/18, $+2.7$ pp), but trails CW-5C ($-1.6$ pp, 5/18; winning 3/3 IN100-LT). E1 shows \texttt{uFew} rewards over-fragmentation ($k$-means hits $52.3$--$58.6\%$ \texttt{uFew} on C100-LT despite $17.7$--$25.5\%$ \texttt{Tail Acc}), whereas MNG beats CW-5C on \textbf{8/8 LT cells} in \texttt{Tail Acc} ($+11.4$ pp) and \texttt{Tail$\to$Head} ($-4.5$ pp). Suppl.~D shows stability for $\alpha{\ge}2.0$ and $1.1C$--$1.2C$ (weaker at $0.8C$ on C100-LT). Table~\ref{tab:runtime} shows fast inference ($0.53$--$0.90\text{s}$ on 100--200 classes; $7.78\text{s}$ on Herbarium; $<0.1\text{s}$ pass-2).
+
+\paragraph{Qualitative Analysis.}
+Fig.~\ref{fig:qual_tsne} (IN100-LT BaCon s0; 2 head + 6 tail classes) shows $k$-means and Cap-Ward fracture \texttt{Head-N} (Head $46.2\%$ / $55.8\%$), while MNG preserves both heads ($92.9\%$) and scores $82.4\%$ on tails (CUB-200 failure cases in Suppl.~E).

@@ -1,0 +1,25 @@
+\section{Introduction}
+\label{sec:intro}
+
+Generalized Category Discovery (GCD)~\cite{vaze2022gcd} addresses the open-world setting in which a learner receives a partially labelled set $D_L$ from $K$ known classes and must partition an unlabelled set $D_U$ containing all $C > K$ classes (known and novel). Recent advances such as SimGCD~\cite{wen2023simgcd}, SelEx~\cite{rastegar2024selex}, BaCon~\cite{bacon2023dagcd}, RLCD~\cite{liu2025rlcd}, and LTL~\cite{hoang2025ltl} have markedly strengthened self-supervised Vision Transformer representations~\cite{caron2021dino,oquab2024dinov2}.
+
+Despite better embeddings, a major bottleneck in \emph{long-tailed} and \emph{fine-grained} GCD lies in the final \emph{post-hoc grouping stage}. Standard $k$-means and Semi-Supervised $k$-means (SSKM)~\cite{vaze2022gcd} exhibit the well-documented \emph{uniform effect}~\cite{xiong2009kmeans}: minimizing spherical within-cluster variance pushes clusters toward equal sizes. On long-tailed datasets where head classes outnumber tail classes by $50\times$--$200\times$, this bias fragments large head classes into multiple clusters while collapsing rare tail classes into nearby larger groups (Figure~\ref{fig:teaser}). Even on \emph{frozen} pretrained DINOv2 ViT-B/14 features with zero training, replacing $k$-means with MNG raises ImageNet-100-LT $D_U$ class-average accuracy by $+16.8$ percentage points ($65.9\% \to 82.7\%$).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/fig1_rank_size_teaser.pdf}
+    \caption{Predicted cluster size distribution versus ground truth on long-tailed $D_U$ (seed 0, log scale). $k$-means flattens head and tail sizes toward $N/C$ ($\log_{10}$-MAE $0.22$), and Cap-Ward (capped effective counts $n_{\mathrm{eff}}=\min(n, N/C)$ in Ward linkage) reduces this to $0.16$ / $0.09$. MNG tracks the true long-tailed curve closely ($0.08$ on IN100-LT, $2.0\times$ below Cap-Ward; $0.02$ on 683-class Herbarium 19, $3.9\times$ below Cap-Ward and $9.7\times$ below $k$-means).}
+    \label{fig:teaser}
+\end{figure*}
+
+To address this bottleneck without modifying training objectives, we propose \textbf{Mutual-Neighbour Grouping (MNG)}, a volume-normalized, agglomerative post-hoc clustering algorithm related to conductance and normalized cut~\cite{shi2000ncut,tabatabaei2011ganc}, tailored to GCD via three components:
+\begin{enumerate}
+    \item \textbf{Multi-Prototype Over-Clustering ($M$):} Over-cluster $X_U$ into $5C$ fine micro-prototypes alongside $K$ labelled known anchors so head classes split into multiple pure components while rare tail classes retain uncontaminated prototypes.
+    \item \textbf{Volume-Normalized Mutual-$k$-NN Merging ($T$):} On a mutual $k$-NN Jaccard graph over $[X_L; X_U]$, merge pairs by $W_{ab}/\min(\mathrm{vol}(a),\mathrm{vol}(b))$ where $\mathrm{vol}(a) = \sum_b W_{ab}$ \emph{retains internal links $W_{aa}$} and accumulates on merge, protecting cohesive rare tail clusters from premature absorption.
+    \item \textbf{Two-Pass Anchored K/N Gate ($K$):} Keep the $K$ known anchors locked against anchor--anchor merges and gate anchor growth by a room bound $R_a = 1.5\,\hat{r}_{\mathrm{2p}}\,n_{L,a} + 5$, where $\hat{r}_{\mathrm{2p}}$ is estimated directly from an initial room-free pass ($\text{MNG}^-$) reusing the same $5C$ micro-prototypes and graph $W$. This completely eliminates the benchmark 50/50 split-ratio assumption while remaining robust down to $10\%$ labelled data ($9\times$ ratio), alongside a strictly \textbf{inductive} Test protocol ($\text{MNG-ind}$).
+\end{enumerate}
+
+\paragraph{Contributions.}
+(1) Across all $6{\times}4{=}24$ trained benchmark--host combinations (BaCon, SimGCD, SelEx, RLCD) plus frozen DINOv2, we show post-hoc grouping is a primary bottleneck in long-tailed GCD.
+(2) We introduce unified two-pass volume-normalized MNG---removing the 50/50 split-ratio prior via pass-1 anchor counts ($\hat{r}_{\mathrm{2p}}$)---and separate the distinct roles of its two mechanisms: internal-link volume $W_{aa}$ protects tail clusters against head absorption, while the two-pass room gate isolates known anchors (raising Old while cutting $N{\to}K$ and halving known-cluster contamination).
+(3) Through both seven-baseline comparisons and controlled mechanism validation (fixed-$N_{D_U}$ IR sweeps, $3{\times}2$ volume/graph ablations, and 26-run training trajectories), we verify each claim and report candid limitations (rare-novel \texttt{uFew} vs.\ CW-5C, global-$\hat{r}_{\mathrm{2p}}$ mismatch under balanced $D_L$, and Herbarium micro accuracy).

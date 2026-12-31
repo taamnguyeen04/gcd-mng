@@ -1,0 +1,172 @@
+%%%% Supplementary Material for IJCAI--27 Submission: MNG
+%%%% Submitted separately via CMT (not counted in the 7-page main paper limit)
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[switch]{lineno}
+\linenumbers
+\urlstyle{same}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Supplementary Material: Volume-Normalized Mutual-Neighbour Grouping for\\Long-Tail and Fine-Grained Generalized Category Discovery}
+
+\author{
+    Anonymous Submission
+    \affiliations
+    Paper ID: XXXX
+}
+
+\begin{document}
+\maketitle
+
+\appendix
+
+\section{Additional Benchmarks, Full Per-Baseline Statistics, Micro-All, and Transductive Test}
+Table~\ref{tab:supp_main_full_stats} reports full class-average mean$\pm$std ($\mathrm{ddof}{=}1$) across all baselines, fixed 50/50 MNG, and unified Two-Pass MNG on $D_U$ complementing main Table~1. Table~\ref{tab:supp_micro_du} reports image-average (micro) All accuracy on $D_U$. Table~\ref{tab:supp_extra} reports slow-backbone BaCon and CIFAR-100-LT (IR 50), and Table~\ref{tab:supp_trans_test} reports transductive Test clustering (clustering Test directly with $e_a{=}N/C$, complementing the primary inductive Test table in the main paper). All multi-seed standard deviations use sample $\mathrm{ddof}{=}1$; 1-seed rows omit $\pm$.
+
+\input{tables/supp_main_full_stats}
+\input{tables/supp_micro_du}
+\input{tables/supp_extra_benchmarks}
+\input{tables/supp_trans_test}
+
+\section{Complete 3-Host Leave-One-Out Ablation (102 Runs)}
+Tables~\ref{tab:supp_abl_du} and~\ref{tab:supp_abl_test} report the full leave-one-out ablation across all 102 trained runs spanning BaCon, SimGCD, and SelEx.
+
+\input{tables/supp_ablation_tables}
+
+\section{Exact 8-Coalition Shapley Attribution}
+For completeness, Table~\ref{tab:supp_shapley} and Figures~\ref{fig:supp_shap_du}--\ref{fig:supp_shap_grid_test} report exact Shapley attribution over the $2^3=8$ binary coalitions $(M, T, K)$. Note that $\{T\}$ alone equals $\emptyset$ (with $C$ micro-prototypes and no anchors, zero merges occur) and $\{M\}$ without $T$ degrades sharply, resulting in negative average $\phi_M$ while $\phi_T$ and $\phi_K$ absorb the joint gain. On CIFAR-100-LT SimGCD $D_U$, $\{T, K\}$ ($60.28\%$) slightly edges out $\{M, T, K\}$ ($60.14\%$).
+
+\input{tables/supp_shapley_table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/shapley_mng_main_D_U.pdf}
+    \caption{Exact Shapley attribution over $2^3 = 8$ coalitions on $D_U$ (class-average All, pp).}
+    \label{fig:supp_shap_du}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/shapley_mng_main_Test.pdf}
+    \caption{Exact Shapley attribution over $2^3 = 8$ coalitions on balanced Test.}
+    \label{fig:supp_shap_test}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/shapley_mng_coalitions_heatmap.pdf}
+    \caption{Gain over empty coalition $v(S) - v(\emptyset)$ across all $2^3 = 8$ coalitions on $D_U$ (left) and Test (right).}
+    \label{fig:supp_coal_heat}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/shapley_mng_grid_D_U.pdf}
+    \caption{Per-(Dataset $\times$ Host) exact Shapley attribution matrix on $D_U$.}
+    \label{fig:supp_shap_grid_du}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/shapley_mng_grid_Test.pdf}
+    \caption{Per-(Dataset $\times$ Host) exact Shapley attribution matrix on balanced Test.}
+    \label{fig:supp_shap_grid_test}
+\end{figure*}
+
+\section{Hyperparameter Sensitivity and Unknown Class Count}
+Figures~\ref{fig:supp_sens} and~\ref{fig:supp_unkc} report hyperparameter sweeps around defaults ($\text{MICRO}=5$, $\alpha=2.5$, $\beta=1.5$, $d=4$; stable for $\alpha \ge 2.0$, dropping at $\alpha=1.5$ on IN100 Test) and class-count estimation $\hat{C}/C \in [0.8, 1.2]$ (robust to over-estimation, weaker at $0.8C$ on C100-LT $D_U$).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_hyperparam_sensitivity.pdf}
+    \caption{Hyperparameter sensitivity of MNG across IN100-LT, C100-LT (IR 100), and CUB-200 (BaCon, 3 seeds, $D_U$ and Test).}
+    \label{fig:supp_sens}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig3_unknown_c.pdf}
+    \caption{Robustness to estimated class count $\hat{C}/C \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$ across $D_U$ (top) and Test (bottom), BaCon 3 seeds.}
+    \label{fig:supp_unkc}
+\end{figure*}
+
+\section{Fine-Grained Qualitative Analysis and Failure Cases}
+Figure~\ref{fig:supp_cub_qual} shows qualitative t-SNE on fine-grained CUB-200 ($D_U$, BaCon seed 0), illustrating 4 rescued rare bird species (T1--T4) and 2 visually overlapping species (T5--T6) where residual fine-grained confusion persists.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig7_qualitative_cub_failure.pdf}
+    \caption{Qualitative t-SNE on fine-grained CUB-200 $D_U$ (BaCon): rescued rare tail species (T1--T4) and residual fine-grained confusion cases (T5--T6).}
+    \label{fig:supp_cub_qual}
+\end{figure*}
+
+\section{Leakage Audit and Reproducibility}
+Static AST inspection confirms that \texttt{mng\_groups()} receives only $(X_L, Y_L, X, K, C, \text{micro}, \text{balanced}, \text{size\_check})$ and never accesses $Y_U$ or $Y_{\text{test}}$. An automated E6A audit across all 6 benchmarks further verified 100\% exact label alignment on $Y_L$, $Y_{D_U}$, and $Y_{\text{test}}$ (768-D unit-normalized embeddings, zero NaNs; Herbarium Test equals $D_U$). All training runs save last-epoch checkpoints without Test-based model selection.
+
+\section{Controlled Mechanism Validation Campaign (E1--E6B)}
+To isolate each mechanism in MNG without confounding factors, we ran a controlled validation suite (E1--E6B):
+\begin{itemize}
+    \item \textbf{E1 (Direct Uniform-Effect Diagnosis, Fig.~\ref{fig:supp_e1}):} Across 8 long-tailed 100-epoch cells, Two-Pass MNG beats CW-5C on \textbf{8/8 cells} in \texttt{Tail Acc} ($+11.4$ pp) and lowers \texttt{Tail$\to$Head} ($-4.5$ pp), while showing why \texttt{uFew} alone is confounded by over-fragmentation ($k$-means scores $52.3\%$--$58.6\%$ \texttt{uFew} on C100-LT despite \texttt{Tail Acc} collapsing to $17.7\%$--$25.5\%$).
+    \item \textbf{E2 (Graph/Linkage Synergy, Table~\ref{tab:supp_e2}):} On identical $5C$ micros, anchors, room, and seed across 34 cells, mutuality adds $+0.25$ pp under raw scores (G2$-$G1, 17/34) but $+3.44$ pp under unit Vol-Norm (G4$-$G3, 28/34) while cutting edges $2.3\times$ ($3{,}425{\to}1{,}470$). Vol-Norm on mutual $k$-NN wins \textbf{34/34 cells} ($+4.56$ pp, G4$-$G2), whereas Jaccard weighting is minor ($+0.22$ pp, 19/34).
+    \item \textbf{E3 (Controlled IR Sweep, Table~\ref{tab:supp_e3}, Fig.~\ref{fig:supp_e3}):} Fixing a common $N_{D_U}$ ($9{,}167$ C100; $13{,}371$ IN100) and balanced $D_L$ across $\text{IR}\in[1,240]$ (3 resampling seeds, zero duplication), room-free MNG$^-$ ranks \#1 on 19/20 cells (10/10 BaCon) and beats $k$-means by $+17.8$ pp (IN100 IR 200) and $+23.1$ pp (C100 IR 240). However, when $D_L$ is balanced and $D_U$ is heavily skewed, a single global scalar $\hat{r}_{\mathrm{2p}}$ over-constrains head anchors, causing MNG-2p to trail MNG$^-$ ($65.4\%$ vs.\ $74.3\%$ on IN100 BaCon IR 200).
+    \item \textbf{E4 (Internal Volume $W_{aa}$, Table~\ref{tab:supp_e4}, Fig.~\ref{fig:supp_e4}):} Omitting $W_{aa}$ (\textit{External-only}) performs worse than unnormalized raw links; retaining $W_{aa}$ raises median same-class tail edge scores from $0.56\times$ to $3.25\times$ head-same and improves All by $+9.4$ pp (Room Off) / $+4.7$ pp (Room On) while cutting \texttt{Tail$\to$Head} ($24.7\%{\to}16.7\%$).
+    \item \textbf{E5A--E5C (Anchor Isolation, Sensitivity, Failure Hosts, Table~\ref{tab:supp_e5a}, Fig.~\ref{fig:supp_e5}):} Enabling Two-Pass Room raises Old ($+5.5$ pp) while keeping New ($+0.5$ pp), cutting $N{\to}K$ ($-9.5$ pp), and halving Known cluster contamination ($24.0\%{\to}13.3\%$). The $(\beta,\delta)$ grid on 4 held-out sets is flat ($65.5\%$--$67.1\%$ vs.\ $\beta{=}\infty$ $63.6\%$), and on Eq.~8 failure hosts (C100 SimGCD, IN100 SelEx), MNG-2p tracks Oracle room within $0.6$ pp up to $9\times$.
+    \item \textbf{E6B--E6C (Training Trajectories, Table~\ref{tab:supp_e6b}, Fig.~\ref{fig:supp_e6b}):} Across 26 full runs (180 epoch snapshots), a single epoch of default-LR SGD shocks the DINOv2 manifold on all 3 pretraining-aligned sets ($\Delta\text{kNN}_{\text{new}} = -9.1$ to $-29.1$ pp) while domain-shifted Cars and Herbarium gain $+21$--$25$ pp; meanwhile the $D_L/D_U$ compactness ratio rises monotonically ($0.98{\to}1.13$), explaining Eq.~8 link-ratio collapse.
+\end{itemize}
+
+\input{tables/supp_validation_e1_e6}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/figA_e1_sorted_sizes.png}
+    \caption{E1 direct uniform-effect diagnosis: sorted predicted cluster sizes versus ground truth across long-tailed benchmarks.}
+    \label{fig:supp_e1}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/figD_e4_volume_mechanism.png}
+    \caption{E4 internal-volume ($W_{aa}$) mechanism: (a) candidate edge score ratios (same-class vs.\ cross-class), (b) $3{\times}2$ volume ablation on All/Tail/uFew, and (c) Tail$\to$Head and $N{\to}K$ error reductions.}
+    \label{fig:supp_e4}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/figC_e3_ir_sweep.png}
+    \caption{E3 controlled same-dataset, same-checkpoint IR sweep ($\text{IR}=1$ to $240$) with fixed common $N_{D_U}$ and fixed balanced $D_L$.}
+    \label{fig:supp_e3}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/figE_e5bc_sensitivity_stress.png}
+    \caption{E5B/E5C room robustness: (a) held-out $(\beta,\delta)$ sensitivity heatmap, and (b--c) $0.33\times$--$9\times$ split-ratio stress tests on Eq.~8 failure hosts (C100 SimGCD, IN100 SelEx), where Two-Pass MNG-2p tracks Oracle within $0.6$ pp.}
+    \label{fig:supp_e5}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/figF2_e6b_trajectories.png}
+    \caption{E6B controlled training trajectories (epochs $0, 1, 5, 10, 20, 50, 100$) across 26 runs (3 seeds on IN100/C100/Cars/CUB, 1 seed on Herbarium 50ep). All 6 pretraining-aligned panels exhibit an immediate epoch-1 LR shock, whereas domain-shifted Cars and Herbarium climb smoothly; Two-Pass MNG leads across all 10 panels.}
+    \label{fig:supp_e6b}
+\end{figure*}
+
+\end{document}

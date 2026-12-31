@@ -1,0 +1,91 @@
+%%%% IJCAI--27 Submission: Volume-Normalized Mutual-Neighbour Grouping (MNG)
+%%%% Strictly follows FormattingGuidelines-IJCAI-27 (7 content pages + at most 2 pages for ethics/AI/references)
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+
+% Official IJCAI-27 packages
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[switch]{lineno}
+
+% Enable line numbers for review submission (comment out for camera-ready)
+\linenumbers
+
+\urlstyle{same}
+
+% Compact float spacing (no margin/font modifications; strictly IJCAI-27 compliant)
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\dblfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{10}
+\setcounter{dbltopnumber}{4}
+
+% Leave \pdfinfo untouched per IJCAI-27 instructions (no author info)
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Volume-Normalized Mutual-Neighbour Grouping for Long-Tail and Fine-Grained\\Generalized Category Discovery}
+
+% Anonymous submission syntax for IJCAI-27 blind review
+\author{
+    Anonymous Submission
+    \affiliations
+    Paper ID: XXXX
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Generalized Category Discovery (GCD) partitions unlabelled images spanning known and novel categories given a partially labelled set. Under long-tailed distributions, standard post-hoc clustering ($k$-means and SSKM) suffers from the uniform effect, fragmenting head classes and absorbing rare tails. We present \emph{Mutual-Neighbour Grouping} (MNG), a zero-training post-hoc algorithm that over-clusters unlabelled embeddings into $5C$ micro-prototypes, builds a mutual $k$-NN graph jointly with labelled known anchors, and greedily merges pairs by volume-normalized affinity $W_{ab}/\min(\mathrm{vol}(a),\mathrm{vol}(b))$ retaining internal links $W_{aa}$, gated by anchor locks and an anchor room bound. To eliminate the benchmark 50/50 split-ratio assumption, MNG uses a lightweight two-pass estimator ($\hat{r}_{\mathrm{2p}}$) from an initial room-free pass ($\text{MNG}^-$) reusing the same micro-prototypes and graph. Across six benchmarks, four trained hosts (BaCon, SimGCD, SelEx, RLCD), and frozen DINOv2, MNG outperforms the strongest of seven post-hoc baselines on 19/24 trained $D_U$ settings ($+1.9$ pp mean; 15/20 held-out, $+1.6$ pp) and 17/20 inductive Test settings ($+1.8$ pp mean), while controlled validation isolates $W_{aa}$ ($+9.4$ pp), mutual/volume synergy (34/34 wins, $12\times$ faster than AvgLink-5C), and an epoch-1 fine-tuning shock explaining frozen DINOv2 performance.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_discussion_conclusion}
+
+\clearpage
+%% =========================================================================
+%% Special unnumbered sections (placed on the References pages per IJCAI-27)
+%% =========================================================================
+\section*{Ethical Statement}
+This work studies a post-hoc clustering algorithm evaluated exclusively on standard, publicly available visual recognition benchmarks (ImageNet-100, CIFAR-100, Herbarium 19, Stanford Cars, FGVC-Aircraft, and CUB-200). No human subjects, private personal data, or high-risk deployment pipelines are involved. Improving category discovery on long-tailed datasets can help reduce accuracy disparities across underrepresented classes, though as our experiments show, gains on rare novel categories under heavy imbalance remain limited on $D_U$ and warrant careful auditing before real-world use.
+
+\section*{Use of AI}
+Generative AI coding and writing assistants were used to assist in developing evaluation, ablation, and plotting scripts and in editing manuscript prose. All experimental runs, numerical tables, algorithmic implementations, and empirical claims were verified directly against raw experiment outputs and logs.
+
+%% IJCAI-27 mandatory bibliography style
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

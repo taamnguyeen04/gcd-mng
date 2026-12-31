@@ -1,0 +1,28 @@
+\begin{table}[tb]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{0.88}
+    \setlength{\tabcolsep}{3.0pt}
+    \begin{tabular}{lrrrr}
+        \toprule
+        & \multicolumn{2}{c}{$D_U$ ($\Delta$ pp)} & \multicolumn{2}{c}{Test ($\Delta$ pp)} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+        Ablated Component / Variant & High-IR & FG & High-IR & FG \\
+        \midrule
+        \textbf{Single-pass MNG (50/50 ref.)} & \textbf{62.6} & \textbf{57.2} & \textbf{75.8} & \textbf{61.7} \\
+        $-$ Multi-Prototype ($C$ vs.\ $5C$) & -2.3 & -2.3 & -2.9 & -2.9 \\
+        $-$ Volume Ratio (raw links) & -5.8 & -4.1 & -8.7 & -8.0 \\
+        $-$ Internal Vol ($W_{aa}$ omitted) & -4.9 & -3.8 & -6.9 & -7.3 \\
+        $-$ Anchors \& Room (K/N off) & -7.8 & -5.4 & -2.5 & -2.5 \\
+        $-$ Anchor Room only (MNG$^-$) & -3.4 & -1.5 & -1.8 & -1.6 \\
+        $-$ Jaccard Sharing (unit links) & -0.1 & -0.0 & -0.3 & -0.5 \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Room-ratio estimator ablation (Test columns = Inductive Test)}} \\
+        \textbf{Two-Pass MNG ($\hat{r}_{\mathrm{2p}}$, default)} & \textbf{62.4} & \textbf{57.0} & \textbf{70.8} & \textbf{56.2} \\
+        Fixed 50/50 prior ($\hat{r}{=}1.0$) & +0.2 & +0.0 & -0.1 & +0.0 \\
+        Link-ratio ($\hat{r}_{\mathrm{link}}$, Eq.~\ref{eq:rlink}) & -4.3 & +0.5 & -4.8 & +0.4 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Leave-one-out structural ablation (top, transductive Test) and room-ratio estimator ablation (bottom, inductive Test) averaged over 3 plain hosts (BaCon, SimGCD, SelEx). Omitting $W_{aa}$ drops $D_U$ by $-4.3$ pp; Two-Pass $\hat{r}_{\mathrm{2p}}$ matches the 50/50 prior within $0.2$ pp while outperforming link-ratio $\hat{r}_{\mathrm{link}}$ by $+4.3$ pp on High-IR $D_U$ and $+4.8$ pp on High-IR inductive Test.}
+    \label{tab:ablation_main}
+\end{table}

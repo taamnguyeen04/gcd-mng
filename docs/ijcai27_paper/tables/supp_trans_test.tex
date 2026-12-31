@@ -1,0 +1,43 @@
+\begin{table*}[t]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{0.92}
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{llrrrrrrr}
+        \toprule
+        Dataset (IR) & Host & HEAD & $k$-means & SSKM & CW-2C & CW-5C & MNG$^-$ & MNG (trans.) \\
+        \midrule
+        \multirow{5}{*}{IN100-LT (213)} & BaCon & 60.3$\pm$0.6 & 77.5$\pm$0.8 & 73.7$\pm$0.4 & 79.9$\pm$0.6 & 78.4$\pm$1.1 & \underline{81.9$\pm$1.2} & \textbf{82.3$\pm$0.8} \\
+         & SimGCD & 56.6$\pm$1.7 & 66.2$\pm$0.4 & 63.8$\pm$0.7 & 63.9$\pm$1.0 & 62.9$\pm$0.7 & \underline{71.2$\pm$1.8} & \textbf{73.6$\pm$0.8} \\
+         & SelEx & -- & 72.8$\pm$3.5 & 70.8$\pm$3.5 & 75.3$\pm$3.5 & 75.2$\pm$3.7 & \underline{77.4$\pm$3.7} & \textbf{78.3$\pm$2.9} \\
+         & RLCD & 61.6$\pm$1.8 & 67.2$\pm$1.0 & 66.0$\pm$2.0 & 65.3$\pm$1.7 & 65.0$\pm$1.3 & \underline{73.5$\pm$0.9} & \textbf{74.7$\pm$2.1} \\
+         & DINOv2 (0ep) & -- & 82.6 & 81.3 & 83.4 & 81.0 & \underline{85.4} & \textbf{90.2} \\
+        \midrule
+        \multirow{5}{*}{C100-LT (100)} & BaCon & 61.5$\pm$1.0 & 70.2$\pm$0.2 & 69.2$\pm$0.8 & 71.5$\pm$1.5 & 71.2$\pm$1.5 & \underline{74.4$\pm$0.5} & \textbf{76.1$\pm$0.4} \\
+         & SimGCD & 58.1$\pm$0.9 & 67.3$\pm$0.7 & 65.7$\pm$0.5 & 66.2$\pm$1.3 & 66.7$\pm$1.2 & \underline{69.3$\pm$0.3} & \textbf{72.7$\pm$0.7} \\
+         & SelEx & -- & 65.7$\pm$1.3 & 65.8$\pm$2.4 & 66.3$\pm$1.6 & 66.7$\pm$1.6 & \underline{69.2$\pm$2.3} & \textbf{71.2$\pm$2.9} \\
+         & RLCD & 61.9$\pm$1.8 & 63.9$\pm$1.3 & 63.2$\pm$1.5 & 63.0$\pm$1.5 & 62.9$\pm$1.6 & \underline{69.0$\pm$0.2} & \textbf{70.2$\pm$0.7} \\
+         & DINOv2 (0ep) & -- & 70.5 & 71.1 & 72.7 & 72.8 & \underline{77.4} & \textbf{79.2} \\
+        \midrule
+        \multirow{5}{*}{Cars (10)} & BaCon & 38.5$\pm$1.4 & 55.2$\pm$1.5 & 53.8$\pm$0.8 & 56.3$\pm$0.8 & 56.2$\pm$1.2 & \underline{61.8$\pm$1.8} & \textbf{63.0$\pm$1.5} \\
+         & SimGCD & 48.8$\pm$2.4 & 59.7$\pm$2.3 & 56.1$\pm$1.9 & 60.5$\pm$2.1 & 59.9$\pm$1.8 & \underline{63.6$\pm$2.2} & \textbf{65.2$\pm$2.2} \\
+         & SelEx & -- & 46.7$\pm$8.1 & 46.7$\pm$7.3 & 47.8$\pm$9.1 & 47.4$\pm$9.0 & \underline{50.4$\pm$9.4} & \textbf{51.4$\pm$10.1} \\
+         & RLCD & 49.3$\pm$14.1 & 54.5$\pm$11.0 & 53.5$\pm$9.2 & 56.0$\pm$11.4 & 55.3$\pm$11.0 & \underline{56.8$\pm$10.4} & \textbf{57.8$\pm$9.8} \\
+         & DINOv2 (0ep) & -- & 27.1 & 26.9 & 27.7 & 28.3 & \underline{33.6} & \textbf{33.7} \\
+        \midrule
+        \multirow{5}{*}{Aircraft (10)} & BaCon & 42.9$\pm$1.9 & 47.2$\pm$1.1 & 45.8$\pm$0.5 & 45.3$\pm$0.6 & 44.7$\pm$0.7 & \underline{49.6$\pm$1.5} & \textbf{51.0$\pm$1.1} \\
+         & SimGCD & 48.8$\pm$1.1 & 51.4$\pm$1.4 & 49.6$\pm$1.4 & 50.1$\pm$1.3 & 49.3$\pm$1.7 & \underline{52.8$\pm$1.4} & \textbf{53.3$\pm$1.1} \\
+         & SelEx & -- & 50.2$\pm$0.6 & 48.3$\pm$0.3 & 48.0$\pm$0.1 & 48.0$\pm$0.6 & \underline{51.7$\pm$1.0} & \textbf{54.1$\pm$1.2} \\
+         & RLCD & 51.4$\pm$2.4 & 54.2$\pm$1.7 & 52.3$\pm$1.8 & 53.4$\pm$1.3 & 52.8$\pm$1.1 & \underline{54.4$\pm$2.1} & \textbf{54.7$\pm$1.4} \\
+         & DINOv2 (0ep) & -- & 19.9 & 20.5 & 20.8 & 20.8 & \underline{22.4} & \textbf{22.6} \\
+        \midrule
+        \multirow{5}{*}{CUB-200 (10)} & BaCon & 39.3$\pm$0.8 & 65.5$\pm$1.0 & 61.8$\pm$1.3 & 68.3$\pm$1.1 & 67.3$\pm$0.6 & \underline{70.3$\pm$0.4} & \textbf{72.7$\pm$0.6} \\
+         & SimGCD & 54.0$\pm$1.5 & 66.6$\pm$0.6 & 62.7$\pm$1.1 & 67.6$\pm$0.2 & 66.7$\pm$0.3 & \underline{69.8$\pm$1.0} & \textbf{71.4$\pm$1.1} \\
+         & SelEx & -- & 67.6$\pm$0.2 & 63.7$\pm$0.3 & 69.5$\pm$0.5 & 69.5$\pm$0.9 & \underline{70.9$\pm$0.4} & \textbf{73.0$\pm$0.9} \\
+         & RLCD & 61.2$\pm$2.2 & 70.3$\pm$1.2 & 66.4$\pm$1.8 & 73.1$\pm$1.6 & 72.3$\pm$1.4 & \underline{73.7$\pm$0.8} & \textbf{75.3$\pm$1.0} \\
+         & DINOv2 (0ep) & -- & 69.5 & 67.1 & 73.4 & 73.2 & \underline{76.8} & \textbf{78.2} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Transductive Test clustering (clustering Test directly with $e_a{=}N/C$, mean$\pm$std with $\mathrm{ddof}{=}1$; Frozen DINOv2 has 1 run).}
+    \label{tab:supp_trans_test}
+\end{table*}
